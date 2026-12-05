@@ -64,6 +64,7 @@ details.tbl summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top
 .list td.d{white-space:nowrap;color:var(--text-secondary);font-variant-numeric:tabular-nums}
 .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--text-secondary);margin-left:6px;white-space:nowrap}
 .more{margin-top:12px;font:inherit;padding:8px 16px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--accent);cursor:pointer}
+.dem{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.9rem;color:var(--text-secondary,inherit);margin:6px 0 0}.dem b{color:var(--text-primary,inherit)}
 .vote{display:grid;gap:10px;margin-top:12px}
 .vote label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
 .vote textarea{font:inherit;width:100%;min-height:70px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);color:var(--text-primary)}
@@ -95,7 +96,7 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
 <body>
 <header class="top"><div class="wrap">
   <div class="brand">dinhtamduong.com <span class="draft">BẢN DEMO</span><small>Chỉ mục độc lập, do một người xem tự làm</small></div>
-  <nav aria-label="Mục lục"><a href="#so-lieu">Số liệu</a><a href="#chi-muc">Chỉ mục</a><a href="#theo-doan">Theo đoạn</a><a href="#binh-chon">Bình chọn</a><a href="#ca-phe">Mời cà phê</a><a href="sao-ke.html">Sao kê</a><a href="#mien-tru">Miễn trừ</a></nav>
+  <nav aria-label="Mục lục"><a href="#so-lieu">Số liệu</a><a href="#chi-muc">Chỉ mục</a><a href="#theo-doan">Theo đoạn</a><a href="#binh-chon">Bình chọn</a><a href="#ca-phe">Mời cà phê</a><a href="sao-ke.html">Sao kê</a><a href="thong-ke.html">Kết quả</a><a href="#mien-tru">Miễn trừ</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -164,10 +165,10 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
     <h2 id="h-binh-chon">Bình chọn: có nên đầu tư làm chỉ mục đầy đủ?</h2>
     <p class="lead">Chỉ mục đầy đủ nghĩa là chép lời hơn 1.100 giờ phát, chia đoạn theo chủ đề, gắn mốc phút để bấm là nghe đúng đoạn, và một sổ ghi chú đối chiếu cho các thông tin cần kiểm chứng. Việc này tốn nhiều công và chi phí máy, nên người làm muốn biết ý mọi người trước.</p>
     <form id="voteForm" class="vote">
-      <label><input type="radio" name="vote" value="Rất đáng, nên làm đầy đủ" required> <span><b>Rất đáng, nên làm đầy đủ</b><br><small>Tôi sẽ dùng để tra cứu thường xuyên.</small></span></label>
-      <label><input type="radio" name="vote" value="Chỉ nên làm phần Phật pháp, tu tập"> <span><b>Chỉ nên làm phần Phật pháp, tu tập</b><br><small>Bỏ qua phần bình luận vụ việc.</small></span></label>
-      <label><input type="radio" name="vote" value="Chỉ mục theo tiêu đề là đủ"> <span><b>Chỉ mục theo tiêu đề là đủ</b><br><small>Không cần làm sâu hơn.</small></span></label>
-      <label><input type="radio" name="vote" value="Không cần"> <span><b>Không cần</b></span></label>
+      <label><input type="radio" name="vote" value="1" data-ten="Rất đáng, nên làm đầy đủ" required> <span><b>Rất đáng, nên làm đầy đủ</b><br><small>Tôi sẽ dùng để tra cứu thường xuyên.</small></span></label>
+      <label><input type="radio" name="vote" value="2" data-ten="Chỉ nên làm phần Phật pháp, tu tập"> <span><b>Chỉ nên làm phần Phật pháp, tu tập</b><br><small>Bỏ qua phần bình luận vụ việc.</small></span></label>
+      <label><input type="radio" name="vote" value="3" data-ten="Chỉ mục theo tiêu đề là đủ"> <span><b>Chỉ mục theo tiêu đề là đủ</b><br><small>Không cần làm sâu hơn.</small></span></label>
+      <label><input type="radio" name="vote" value="4" data-ten="Không cần"> <span><b>Không cần</b></span></label>
       <label for="voteNote" style="display:block;border:0;padding:0;cursor:default">Bạn muốn tra cứu chủ đề nào nhất? (không bắt buộc)
         <textarea id="voteNote" name="note" maxlength="500" placeholder="Ví dụ: cách nhận biết lừa đảo nhân danh tâm linh…"></textarea></label>
       <div><button class="btn" type="submit">Gửi bình chọn</button></div>
@@ -202,13 +203,10 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
   </section>
 </main>
 
-<footer class="wrap">© 2026 Nguyễn Đức Dũng · Trang cá nhân, phi lợi nhuận · Liên hệ <a href="mailto:nddzungx@gmail.com">nddzungx@gmail.com</a></footer>
+<footer class="wrap">© 2026 Nguyễn Đức Dũng · Trang cá nhân, phi lợi nhuận · Liên hệ <a href="mailto:nddzungx@gmail.com">nddzungx@gmail.com</a><div class="dem" id="dem" data-site="home" hidden aria-live="off"></div></footer>
 <div class="tip" id="tip" role="tooltip"></div>
 
 <script>
-/* Bình chọn – nơi lưu: Google Form (xem KE_HOACH.md mục "Bình chọn").
-   Khi đã tạo form: điền formAction (…/formResponse) và mã entry của 2 câu hỏi. Để trống thì chỉ ghi trên máy người xem. */
-const VOTE = { formAction: '', entryVote: '', entryNote: '' };
 
 const fmt = n => n.toLocaleString('vi-VN');
 const fmtV = n => n >= 1e6 ? (n/1e6).toLocaleString('vi-VN',{maximumFractionDigits:2})+' triệu' : n >= 1e3 ? Math.round(n/1e3).toLocaleString('vi-VN')+' nghìn' : fmt(n);
@@ -311,16 +309,19 @@ fetch('data/kenh.json').then(r => r.json()).then(D => {
   render();
 }).catch(() => { document.getElementById('tiles').textContent = 'Không tải được dữ liệu (data/kenh.json). Hãy mở trang qua máy chủ web, không mở trực tiếp tệp.'; });
 
-/* Bình chọn */
+/* Bình chọn: lưu ở dịch vụ đếm (Cloudflare), mỗi trình duyệt một phiếu, gửi lại thì thay phiếu cũ. */
 const vm = document.getElementById('voteMsg'), prev = localStorage.getItem('dtd_vote');
-if (prev) vm.textContent = `Bạn đã chọn: “${prev}”. Có thể chọn lại nếu đổi ý.`;
+const tenChon = v => document.querySelector(`#voteForm input[value="${v}"]`)?.dataset.ten || v;
+const kq = ' <a href="thong-ke.html">Xem kết quả bình chọn</a>.';
+if (prev) vm.innerHTML = `Bạn đã chọn: “${tenChon(prev)}”. Có thể chọn lại nếu đổi ý.` + kq;
 document.getElementById('voteForm').addEventListener('submit', e => {
   e.preventDefault(); const f = new FormData(e.target), v = f.get('vote'), note = (f.get('note')||'').toString().slice(0,500);
-  localStorage.setItem('dtd_vote', v);
-  if (VOTE.formAction && VOTE.entryVote) {
-    const body = new URLSearchParams({[VOTE.entryVote]: v}); if (VOTE.entryNote && note) body.append(VOTE.entryNote, note);
-    fetch(VOTE.formAction, {method:'POST', mode:'no-cors', body}).then(()=>{ vm.textContent='Cảm ơn bạn, bình chọn đã được gửi.'; }).catch(()=>{ vm.textContent='Chưa gửi được, bạn thử lại sau nhé.'; });
-  } else vm.textContent = 'Cảm ơn bạn. (Bản nháp: nơi lưu bình chọn chưa được nối, lựa chọn mới chỉ ghi trên máy bạn.)';
+  const btn = e.target.querySelector('button'); btn.disabled = true; vm.textContent = 'Đang gửi…';
+  const D = window.DTD || {};
+  fetch((D.API||'https://dtd-dem.nddzungx.workers.dev') + '/binh-chon', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({vid: D.vid || localStorage.getItem('dtd_vid'), chon: Number(v), y_kien: note})})
+    .then(r => r.json()).then(j => { if (!j.ok) throw 0; localStorage.setItem('dtd_vote', v); vm.innerHTML = 'Cảm ơn bạn, bình chọn đã được ghi nhận.' + kq; })
+    .catch(() => { vm.textContent = 'Chưa gửi được, bạn thử lại sau nhé.'; })
+    .finally(() => { btn.disabled = false; });
 });
 
 /* Chỉ mục theo đoạn (data/doan.json, dựng bằng 99_Cong-cu/dung_chi_muc.py) */
@@ -352,5 +353,6 @@ fetch('data/doan.json').then(r => r.json()).then(G => {
   document.getElementById('segSrc').textContent = `${G.clip.length} clip mẫu, ${all.length} đoạn · dựng ${dmy(G.dung)}. ${G.ghi_chu}`;
 }).catch(() => { document.getElementById('segSrc').textContent = 'Chưa tải được chỉ mục theo đoạn.'; });
 </script>
+<script src="js/dem.js"></script>
 </body>
 </html>

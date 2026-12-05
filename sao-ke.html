@@ -91,12 +91,13 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
   .tag{display:none}
 }
 .bar2{height:10px;background:var(--grid);border-radius:99px;overflow:hidden;margin:6px 0 2px}.bar2 i{display:block;height:100%;background:var(--series-1)}
-.alloc td:last-child{width:34%}</style>
+.alloc td:last-child{width:34%}.dem{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.9rem;color:var(--text-secondary,inherit);margin:6px 0 0}.dem b{color:var(--text-primary,inherit)}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <div class="brand"><a href="./" style="text-decoration:none;color:inherit">dinhtamduong.com</a> <span class="draft">BẢN DEMO</span><small>Chỉ mục độc lập, do một người xem tự làm</small></div>
-  <nav aria-label="Mục lục"><a href="./">Trang chủ</a><a href="./#ca-phe">Mời cà phê</a><a href="#nhan">Đã nhận</a><a href="#phan-bo">Phân bổ</a><a href="./#mien-tru">Miễn trừ</a></nav>
+  <nav aria-label="Mục lục"><a href="./">Trang chủ</a><a href="./#ca-phe">Mời cà phê</a><a href="#nhan">Đã nhận</a><a href="#phan-bo">Phân bổ</a><a href="thong-ke.html">Kết quả</a><a href="./#mien-tru">Miễn trừ</a></nav>
 </div></header>
 <main class="wrap">
   <div class="notice" role="note"><strong>Lưu ý:</strong> Đây là trang cá nhân của một người xem, <strong>không phải kênh hay trang của ông Trương Dũng</strong>. Khoản mời cà phê là <strong>tự nguyện</strong>, gửi cho người làm trang, <strong>không phải quyên góp từ thiện</strong> và không gắn với chủ kênh.</div>
@@ -130,7 +131,7 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
     <p class="src">Chứng từ (hoá đơn Claude, tên miền…) được lưu và có thể cung cấp khi có người hỏi qua email <a href="mailto:nddzungx@gmail.com">nddzungx@gmail.com</a>.</p>
   </section>
 </main>
-<footer class="wrap">Trang cá nhân, không phải của ông Trương Dũng hay kênh “Trương Dũng – Con đường giác ngộ?” · Liên hệ <a href="mailto:nddzungx@gmail.com">nddzungx@gmail.com</a> · <a href="./#mien-tru">Tuyên bố miễn trừ</a></footer>
+<footer class="wrap">Trang cá nhân, không phải của ông Trương Dũng hay kênh “Trương Dũng – Con đường giác ngộ?” · Liên hệ <a href="mailto:nddzungx@gmail.com">nddzungx@gmail.com</a> · <a href="./#mien-tru">Tuyên bố miễn trừ</a><div class="dem" id="dem" data-site="saoke" hidden aria-live="off"></div></footer>
 <script>
 const vnd = n => n.toLocaleString('vi-VN') + ' đ';
 const dmy = s => s.split('-').reverse().join('/');
@@ -155,5 +156,6 @@ fetch('data/sao-ke.json').then(r=>r.json()).then(D => {
   D.chi.forEach(x => rc.append(row([[dmy(x.ngay),'d'],[x.khoan],[vnd(x.so_tien),'n']])));
 }).catch(() => { document.getElementById('capnhat').textContent = 'Chưa tải được dữ liệu sao kê.'; });
 </script>
+<script src="js/dem.js"></script>
 </body>
 </html>
