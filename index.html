@@ -72,6 +72,14 @@ details.tbl summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top
 .cf img{width:100%;max-width:220px;border-radius:10px;border:1px solid var(--line);background:#fff}
 .disc ol{padding-left:20px;margin:6px 0} .disc li{margin:4px 0}
 footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
+.seglist{list-style:none;padding:0;margin:8px 0 0}
+.seglist li{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.seglist a.t{font-variant-numeric:tabular-nums;font-weight:600;text-decoration:none}
+.seglist .q{color:var(--text-secondary);font-style:italic;display:block}
+.seglist .kw{color:var(--text-secondary);font-size:12px}
+.clipcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.clipcard summary{cursor:pointer;font-weight:600}
+.clipcard summary small{font-weight:400;color:var(--text-secondary)}
 .sr{position:absolute;left:-9999px}
 .tblwrap{overflow-x:auto}
 .list td a{overflow-wrap:anywhere}
@@ -86,8 +94,8 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="brand">dinhtamduong.com <span class="draft">BẢN NHÁP</span><small>Chỉ mục độc lập, do một người xem tự làm</small></div>
-  <nav aria-label="Mục lục"><a href="#so-lieu">Số liệu</a><a href="#chi-muc">Chỉ mục</a><a href="#binh-chon">Bình chọn</a><a href="#ca-phe">Mời cà phê</a><a href="#mien-tru">Miễn trừ</a></nav>
+  <div class="brand">dinhtamduong.com <span class="draft">BẢN DEMO</span><small>Chỉ mục độc lập, do một người xem tự làm</small></div>
+  <nav aria-label="Mục lục"><a href="#so-lieu">Số liệu</a><a href="#chi-muc">Chỉ mục</a><a href="#theo-doan">Theo đoạn</a><a href="#binh-chon">Bình chọn</a><a href="#ca-phe">Mời cà phê</a><a href="#mien-tru">Miễn trừ</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -141,6 +149,15 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
     <div class="tblwrap"><table class="list"><thead><tr><th>Ngày</th><th>Tiêu đề (giữ nguyên như trên kênh)</th><th class="n">Dài</th><th class="n">Lượt xem</th></tr></thead><tbody id="rows"></tbody></table></div>
     <button class="more" id="more" type="button">Xem thêm</button>
     <p class="src">Tiêu đề được chép nguyên văn từ kênh để tra cứu. Tiêu đề thể hiện cách gọi của chủ kênh, không phải nhận định của trang này về bất kỳ ai.</p>
+  </section>
+
+  <section id="theo-doan" aria-labelledby="h-theo-doan">
+    <h2 id="h-theo-doan">Chỉ mục theo đoạn <span class="tag">thử nghiệm 5 clip</span></h2>
+    <p class="lead">Mỗi clip được chia thành các đoạn theo chủ đề. Bấm mốc thời gian để mở clip trên YouTube <b>đúng đoạn đó</b>. Lọc theo nhóm để tìm nhanh phần Phật pháp hoặc hỏi đáp.</p>
+    <div class="chips" id="chipsSeg" role="group" aria-label="Nhóm đoạn"></div>
+    <div id="segClips"></div>
+    <p class="src" id="segSrc"></p>
+    <p class="src">Tóm tắt do máy gắn nhãn từ phụ đề tự động, <b>chưa có người duyệt</b>, có thể sai. Tóm tắt chỉ tường thuật “chủ kênh nói về…”, không phải nhận định của trang này. Với đoạn bình luận về người hoặc vụ việc cụ thể, trang <b>không tóm tắt lại</b> các nhận định đó; mời bạn nghe trực tiếp trong clip và tự suy xét. Lời chép đầy đủ không được đăng lên trang.</p>
   </section>
 
   <section id="binh-chon" aria-labelledby="h-binh-chon">
@@ -305,6 +322,35 @@ document.getElementById('voteForm').addEventListener('submit', e => {
     fetch(VOTE.formAction, {method:'POST', mode:'no-cors', body}).then(()=>{ vm.textContent='Cảm ơn bạn, bình chọn đã được gửi.'; }).catch(()=>{ vm.textContent='Chưa gửi được, bạn thử lại sau nhé.'; });
   } else vm.textContent = 'Cảm ơn bạn. (Bản nháp: nơi lưu bình chọn chưa được nối, lựa chọn mới chỉ ghi trên máy bạn.)';
 });
+
+/* Chỉ mục theo đoạn (data/doan.json, dựng bằng 99_Cong-cu/dung_chi_muc.py) */
+const SEGN = {'phat-phap':'Phật pháp, tu tập','hoi-dap':'Hỏi đáp','canh-bao':'Cảnh báo','binh-luan':'Bình luận vụ việc','doi-song':'Đời sống, trò chuyện','am-nhac':'Âm nhạc','khac':'Khác'};
+const hms = s => { const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0'); };
+fetch('data/doan.json').then(r => r.json()).then(G => {
+  let pick = null;
+  const all = G.clip.flatMap(c => c.doan.map(d => d.nhom));
+  const cnt = k => all.filter(x => x===k).length;
+  const chips = document.getElementById('chipsSeg');
+  const mk = (k, label) => { const b = el('button',{class:'chip',type:'button','aria-pressed':String(pick===k)}); b.append(label, el('i',{}, String(k?cnt(k):all.length))); b.onclick = () => { pick = k; draw(); }; return b; };
+  function draw(){
+    chips.replaceChildren(mk(null,'Tất cả'), ...Object.keys(SEGN).filter(cnt).map(k => mk(k, SEGN[k])));
+    const box = document.getElementById('segClips'); box.replaceChildren();
+    G.clip.forEach(c => {
+      const ds = c.doan.filter(d => !pick || d.nhom===pick); if (!ds.length) return;
+      const det = el('details',{class:'clipcard'}); if (pick) det.open = true;
+      const sum = el('summary'); sum.append(c.tieu_de_kenh+' ', el('small',{}, `· ${dmy(c.ngay)} · ${dur(c.thoi_luong)} · ${ds.length} đoạn · tiêu đề của kênh`)); det.append(sum);
+      const ul = el('ul',{class:'seglist'});
+      ds.forEach(d => { const li = el('li'); const a = el('a',{class:'t',href:`https://youtu.be/${c.id}?t=${d.bd}`,target:'_blank',rel:'noopener'}, hms(d.bd));
+        const tx = el('div'); tx.append(el('span',{class:'tag'}, SEGN[d.nhom]||d.nhom), ' ', d.tom_tat);
+        if (d.cau_hoi) tx.append(el('span',{class:'q'}, d.cau_hoi));
+        if (d.tu_khoa && d.tu_khoa.length) tx.append(el('div',{class:'kw'}, 'Từ khoá: '+d.tu_khoa.join(', ')));
+        li.append(a, tx); ul.append(li); });
+      det.append(ul); box.append(det);
+    });
+  }
+  draw();
+  document.getElementById('segSrc').textContent = `${G.clip.length} clip mẫu, ${all.length} đoạn · dựng ${dmy(G.dung)}. ${G.ghi_chu}`;
+}).catch(() => { document.getElementById('segSrc').textContent = 'Chưa tải được chỉ mục theo đoạn.'; });
 </script>
 </body>
 </html>
