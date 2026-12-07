@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Người xem nói gì · dinhtamduong.com</title><meta name="robots" content="noindex"><style>
+:root{
+  color-scheme:light;
+  --bg:#f6f7f9;--surface-1:#ffffff;--line:#e3e6ea;--text-primary:#191919;--text-secondary:#5c6168;
+  --accent:#1f5fae;--series-1:#257de0;--series-hover:#1a63b8;--grid:#e9ebee;--note-bg:#fff7e0;--note-line:#e8c766;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg:#121315;--surface-1:#191919;--line:#2c2f33;--text-primary:#efefef;--text-secondary:#9c9c9c;
+  --accent:#7fb2ef;--series-1:#338ced;--series-hover:#62a7f3;--grid:#26292d;--note-bg:#2a2414;--note-line:#7a6326;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--surface-1);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{font-weight:700;letter-spacing:.2px}
+.brand small{display:block;font-weight:400;color:var(--text-secondary);font-size:13px}
+nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+nav a{text-decoration:none;color:var(--text-secondary)} nav a:hover{color:var(--accent)}
+.draft{background:#b3261e;color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px}
+.notice{background:var(--note-bg);border:1px solid var(--note-line);border-radius:10px;padding:12px 16px;margin:18px 0;font-size:15px}
+section{background:var(--surface-1);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+h1{font-size:28px;line-height:1.25;margin:6px 0 8px} h2{font-size:21px;margin:0 0 6px} h3{font-size:16px;margin:18px 0 6px}
+.lead{color:var(--text-secondary);margin:0 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile b{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--text-secondary)}
+.src{font-size:13px;color:var(--text-secondary);margin-top:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.seg button{border:0;background:transparent;color:var(--text-secondary);padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--series-1);color:#fff}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .bar{fill:var(--series-1)} .chart .bar:hover,.chart .bar:focus{fill:var(--series-hover);outline:none}
+.cm{padding-left:1.2em}.cm li{margin:.35em 0}
+.chart text{fill:var(--text-secondary);font-size:11px;font-family:inherit}
+.chart .val{fill:var(--text-primary);font-size:11px}
+.chart line.g{stroke:var(--grid);stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap;display:none;z-index:5}
+.tip b{display:block;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px} @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--text-secondary);font-size:13px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details.tbl summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:8px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.filters input,.filters select{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);color:var(--text-primary)}
+.filters input{flex:1;min-width:220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--text-primary);border-radius:99px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--series-1);border-color:var(--series-1);color:#fff}
+.chip i{font-style:normal;color:inherit;opacity:.75;margin-left:4px}
+.list td.d{white-space:nowrap;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--text-secondary);margin-left:6px;white-space:nowrap}
+.more{margin-top:12px;font:inherit;padding:8px 16px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--accent);cursor:pointer}
+.dem{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.9rem;color:var(--text-secondary,inherit);margin:6px 0 0}.dem b{color:var(--text-primary,inherit)}
+.vote{display:grid;gap:10px;margin-top:12px}
+.vote label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.vote textarea{font:inherit;width:100%;min-height:70px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);color:var(--text-primary)}
+.btn{font:inherit;font-weight:600;background:var(--series-1);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+.cf{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start} @media(max-width:640px){.cf{grid-template-columns:1fr}}
+.cf img{width:100%;max-width:220px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.disc ol{padding-left:20px;margin:6px 0} .disc li{margin:4px 0}
+footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
+.seglist{list-style:none;padding:0;margin:8px 0 0}
+.seglist li{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.seglist a.t{font-variant-numeric:tabular-nums;font-weight:600;text-decoration:none}
+.seglist .q{color:var(--text-secondary);font-style:italic;display:block}
+.seglist .kw{color:var(--text-secondary);font-size:12px}
+.clipcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.clipcard summary{cursor:pointer;font-weight:600}
+.clipcard summary small{font-weight:400;color:var(--text-secondary)}
+.sr{position:absolute;left:-9999px}
+.tblwrap{overflow-x:auto}
+.list td a{overflow-wrap:anywhere}
+@media(max-width:600px){
+  section{padding:16px} h1{font-size:23px}
+  .tiles{grid-template-columns:1fr 1fr} .tile b{font-size:20px}
+  .list th:nth-child(3),.list td:nth-child(3){display:none}
+  .list td.d{white-space:normal;font-size:12px}
+  .tag{display:none}
+}
+
+:root{--s2:#d9661f}@media (prefers-color-scheme:dark){:root{--s2:#f0934f}}
+.hb{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;align-items:center;font-size:14px;margin:12px 0}
+.hb .l{color:var(--text-secondary)}.hb .r{display:grid;gap:3px}
+.hb .b{height:14px;border-radius:0 4px 4px 0;display:flex;align-items:center}.hb .b span{margin-left:calc(100% + 6px);white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+.b.td{background:var(--series-1)}.b.dvb{background:var(--s2)}
+.lg{display:flex;gap:16px;font-size:13px;color:var(--text-secondary)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cmp{width:100%}.cmp td.n{width:22%}
+</style></head><body><header class="top"><div class="wrap"><div class="brand"><a href="./" style="color:inherit;text-decoration:none">dinhtamduong.com</a> <span class="draft">BẢN DEMO</span><small>Quan sát độc lập, do một người xem tự làm</small></div>
+<nav aria-label="Mục lục"><a href="./">Trang chính</a><a href="#cach-lam">Cách làm</a><a href="van-chuong/">Văn chương</a></nav></div></header>
+<main class="wrap">
+<section><h1>Người xem nói gì</h1>
+<p class="lead">Bình luận của khán giả hai kênh “Trương Dũng – Con đường giác ngộ?” và kênh của ông Đoàn Văn Báu, đếm cùng một cách. Trang không nêu tên và không chép lại bình luận của ai. Bình luận là tiếng nói của người xem, không phải của chủ kênh, và nhiều hay ít không chứng minh nội dung clip đúng hay sai.</p>
+<div class="tiles">
+<div class="tile"><b>382.248</b><span>bình luận kênh Trương Dũng, 04/2025–12/2026</span></div>
+<div class="tile"><b>220.782</b><span>bình luận kênh Đoàn Văn Báu, 01–12/2026 (mới lấy một phần)</span></div>
+<div class="tile"><b>784</b><span>tài khoản bình luận ở cả hai kênh trong năm 2026</span></div>
+<div class="tile"><b>1.000</b><span>bình luận chọn ngẫu nhiên để đọc và phân loại</span></div></div></section>
+
+<section><h2>1. Ai đang bình luận</h2>
+<p class="lead">So trong cùng khoảng 01–11/2026, hai kênh nhận số bình luận gần bằng nhau. Khác biệt nằm ở số người viết.</p>
+<div class="tblwrap"><table class="cmp"><tr><th></th><th class="n">Trương Dũng</th><th class="n">Đoàn Văn Báu</th></tr><tr><td>Số bình luận (01–11/2026)</td><td class="n">204.754</td><td class="n">215.834</td></tr><tr><td>Số tài khoản có bình luận</td><td class="n">3.650</td><td class="n">17.869</td></tr><tr><td>Bình luận của 1% tài khoản tích cực nhất</td><td class="n">54,8%</td><td class="n">34,1%</td></tr><tr><td>Bình luận của 10% tài khoản tích cực nhất</td><td class="n">85,4%</td><td class="n">74,8%</td></tr><tr><td>Tài khoản viết từ 100 bình luận trở lên</td><td class="n">279</td><td class="n">379</td></tr><tr><td>…và phần bình luận họ viết</td><td class="n">81,8%</td><td class="n">46,5%</td></tr><tr><td>Tài khoản chỉ viết 1 bình luận</td><td class="n">32,1%</td><td class="n">42,8%</td></tr><tr><td>Số bình luận trung vị mỗi tài khoản</td><td class="n">4</td><td class="n">2</td></tr></table></div>
+<p>Ở kênh Trương Dũng, khoảng 3.650 tài khoản viết hơn 200 nghìn bình luận; 279 tài khoản viết từ 100 bình luận trở lên và chiếm hơn 80% tổng số. Kênh Đoàn Văn Báu có số người viết gấp gần năm lần, bình luận dàn đều hơn. Nói cách khác, phần bình luận của kênh Trương Dũng chủ yếu là tiếng nói của một nhóm khán giả quen thuộc, rất tích cực; của kênh Đoàn Văn Báu là của một đám đông rộng hơn, mỗi người viết ít hơn.</p>
+<h3>Số tài khoản có bình luận mỗi tháng</h3><div class="lg"><span><i style="background:var(--series-1)"></i>Kênh Trương Dũng</span><span><i style="background:var(--s2)"></i>Kênh Đoàn Văn Báu</span></div><div class="chart"><svg viewBox="0 0 960 260" role="img" aria-label="Số tài khoản bình luận mỗi tháng"><line class="g" x1="46" x2="960" y1="226" y2="226"/><text x="40" y="230" text-anchor="end">0</text><line class="g" x1="46" x2="960" y1="172" y2="172"/><text x="40" y="176" text-anchor="end">2.000</text><line class="g" x1="46" x2="960" y1="118" y2="118"/><text x="40" y="122" text-anchor="end">4.000</text><line class="g" x1="46" x2="960" y1="64" y2="64"/><text x="40" y="68" text-anchor="end">6.000</text><line class="g" x1="46" x2="960" y1="10" y2="10"/><text x="40" y="14" text-anchor="end">8.000</text><rect x="49.0" y="166.7" width="18.9" height="59.3" fill="var(--series-1)"><title>2025-04: 2.195 tài khoản</title></rect><text x="69" y="242" text-anchor="middle">04/25</text><rect x="94.7" y="127.8" width="18.9" height="98.2" fill="var(--series-1)"><title>2025-05: 3.637 tài khoản</title></rect><rect x="140.4" y="37.5" width="18.9" height="188.5" fill="var(--series-1)"><title>2025-06: 6.982 tài khoản</title></rect><text x="160" y="242" text-anchor="middle">06/25</text><rect x="186.1" y="86.1" width="18.9" height="139.9" fill="var(--series-1)"><title>2025-07: 5.183 tài khoản</title></rect><rect x="231.8" y="44.5" width="18.9" height="181.5" fill="var(--series-1)"><title>2025-08: 6.724 tài khoản</title></rect><text x="252" y="242" text-anchor="middle">08/25</text><rect x="277.5" y="116.7" width="18.9" height="109.3" fill="var(--series-1)"><title>2025-09: 4.049 tài khoản</title></rect><rect x="323.2" y="122.4" width="18.9" height="103.6" fill="var(--series-1)"><title>2025-10: 3.838 tài khoản</title></rect><text x="343" y="242" text-anchor="middle">10/25</text><rect x="368.9" y="132.0" width="18.9" height="94.0" fill="var(--series-1)"><title>2025-11: 3.481 tài khoản</title></rect><rect x="414.6" y="168.8" width="18.9" height="57.2" fill="var(--series-1)"><title>2025-12: 2.119 tài khoản</title></rect><text x="434" y="242" text-anchor="middle">12/25</text><rect x="460.3" y="191.3" width="18.9" height="34.7" fill="var(--series-1)"><title>2026-01: 1.287 tài khoản</title></rect><rect x="480.2" y="171.3" width="18.9" height="54.7" fill="var(--s2)"><title>2026-01: 2.026 tài khoản</title></rect><rect x="506.0" y="190.0" width="18.9" height="36.0" fill="var(--series-1)"><title>2026-02: 1.335 tài khoản</title></rect><rect x="525.9" y="108.0" width="18.9" height="118.0" fill="var(--s2)"><title>2026-02: 4.369 tài khoản</title></rect><text x="526" y="242" text-anchor="middle">02/26</text><rect x="551.7" y="185.9" width="18.9" height="40.1" fill="var(--series-1)"><title>2026-03: 1.485 tài khoản</title></rect><rect x="571.6" y="63.5" width="18.9" height="162.5" fill="var(--s2)"><title>2026-03: 6.020 tài khoản</title></rect><rect x="597.4" y="186.8" width="18.9" height="39.1" fill="var(--series-1)"><title>2026-04: 1.450 tài khoản</title></rect><rect x="617.3" y="87.0" width="18.9" height="139.0" fill="var(--s2)"><title>2026-04: 5.147 tài khoản</title></rect><text x="617" y="242" text-anchor="middle">04/26</text><rect x="643.1" y="187.5" width="18.9" height="38.5" fill="var(--series-1)"><title>2026-05: 1.425 tài khoản</title></rect><rect x="663.0" y="95.1" width="18.9" height="130.9" fill="var(--s2)"><title>2026-05: 4.847 tài khoản</title></rect><rect x="688.8" y="192.8" width="18.9" height="33.2" fill="var(--series-1)"><title>2026-06: 1.231 tài khoản</title></rect><rect x="708.7" y="135.9" width="18.9" height="90.1" fill="var(--s2)"><title>2026-06: 3.337 tài khoản</title></rect><text x="709" y="242" text-anchor="middle">06/26</text><rect x="734.5" y="193.4" width="18.9" height="32.6" fill="var(--series-1)"><title>2026-07: 1.208 tài khoản</title></rect><rect x="754.4" y="136.8" width="18.9" height="89.2" fill="var(--s2)"><title>2026-07: 3.305 tài khoản</title></rect><rect x="780.2" y="196.8" width="18.9" height="29.2" fill="var(--series-1)"><title>2026-08: 1.082 tài khoản</title></rect><rect x="800.1" y="109.4" width="18.9" height="116.6" fill="var(--s2)"><title>2026-08: 4.320 tài khoản</title></rect><text x="800" y="242" text-anchor="middle">08/26</text><rect x="825.9" y="200.2" width="18.9" height="25.8" fill="var(--series-1)"><title>2026-09: 955 tài khoản</title></rect><rect x="845.8" y="137.9" width="18.9" height="88.1" fill="var(--s2)"><title>2026-09: 3.263 tài khoản</title></rect><rect x="871.6" y="205.6" width="18.9" height="20.4" fill="var(--series-1)"><title>2026-10: 754 tài khoản</title></rect><rect x="891.5" y="114.3" width="18.9" height="111.7" fill="var(--s2)"><title>2026-10: 4.137 tài khoản</title></rect><text x="891" y="242" text-anchor="middle">10/26</text><rect x="917.3" y="205.2" width="18.9" height="20.8" fill="var(--series-1)"><title>2026-11: 769 tài khoản</title></rect><rect x="937.2" y="58.4" width="18.9" height="167.6" fill="var(--s2)"><title>2026-11: 6.208 tài khoản</title></rect></svg></div>
+<p class="src">Kênh Trương Dũng: số người bình luận mỗi tháng cao nhất khoảng 7.000 (06/2025), giảm dần còn khoảng 770 (11/2026), trong khi số bình luận mỗi tháng vẫn giữ khoảng 16–20 nghìn. Kênh Đoàn Văn Báu chỉ mới có dữ liệu từ 01/2026.</p></section>
+
+<section><h2>2. Bình luận nói gì</h2>
+<p class="lead">Lấy ngẫu nhiên 500 bình luận mỗi kênh, trộn lẫn và giấu tên kênh rồi mới phân loại, để cùng một thước đo áp cho cả hai bên.</p><div class="lg"><span><i style="background:var(--series-1)"></i>Kênh Trương Dũng</span><span><i style="background:var(--s2)"></i>Kênh Đoàn Văn Báu</span></div>
+<div class="hb"><div class="l">Chỉ chào hỏi, thả tim</div><div class="r"><div class="b td" style="width:77.3%"><span>34,8%</span></div><div class="b dvb" style="width:75.6%"><span>34,0%</span></div></div><div class="l">Khen, cảm ơn</div><div class="r"><div class="b td" style="width:68.4%"><span>30,8%</span></div><div class="b dvb" style="width:68.0%"><span>30,6%</span></div></div><div class="l">Có lý lẽ, câu hỏi</div><div class="r"><div class="b td" style="width:23.6%"><span>10,6%</span></div><div class="b dvb" style="width:10.2%"><span>4,6%</span></div></div><div class="l">Kể chuyện, chia sẻ tin</div><div class="r"><div class="b td" style="width:5.8%"><span>2,6%</span></div><div class="b dvb" style="width:11.6%"><span>5,2%</span></div></div><div class="l">Chủ yếu là chửi</div><div class="r"><div class="b td" style="width:19.6%"><span>8,8%</span></div><div class="b dvb" style="width:11.6%"><span>5,2%</span></div></div><div class="l">Khác</div><div class="r"><div class="b td" style="width:27.6%"><span>12,4%</span></div><div class="b dvb" style="width:45.3%"><span>20,4%</span></div></div></div>
+<h3>Bình luận có lời xúc phạm (dù chỉ một phần)</h3>
+<div class="hb"><div class="l">Có lời xúc phạm</div><div class="r"><div class="b td" style="width:24.4%"><span>11,0%</span></div><div class="b dvb" style="width:13.3%"><span>6,0%</span></div></div></div>
+<p>Ở cả hai kênh, khoảng hai phần ba bình luận là chào hỏi, thả tim, khen và cảm ơn. Kênh Trương Dũng có tỷ lệ bình luận đưa lý lẽ hoặc đặt câu hỏi cao hơn (khoảng 11% so với 5%), nhưng cũng có tỷ lệ bình luận chứa lời xúc phạm cao hơn (khoảng 11% so với 6%, sai số khoảng ±2–3 điểm). Ở kênh Trương Dũng, lời xúc phạm gần như đều nhắm vào những người bị bàn tới trong clip. Ở kênh Đoàn Văn Báu, lời xúc phạm phân tán hơn: có lời nhắm vào người bị bàn tới, có lời nhắm vào khán giả phe kia, và khoảng 1/6 là của người phản đối vào chửi chính chủ kênh.</p>
+<p>Lời tôn sùng tuyệt đối (gọi là Phật sống, thánh, “theo đến cùng”) rất hiếm trong mẫu: 1 trên 500 ở kênh Trương Dũng và 0 ở kênh Đoàn Văn Báu. Mẫu nhỏ nên con số này chỉ cho biết đó không phải giọng chủ đạo.</p></section>
+
+<section id="cach-lam" class="disc"><h2>Cách làm và giới hạn</h2><ol>
+<li><b>Nguồn:</b> bình luận công khai trên YouTube của 1.103 clip kênh Trương Dũng và 1.230 clip kênh Đoàn Văn Báu (khoảng một nửa số clip của kênh này, đang lấy tiếp). Mỗi bình luận chỉ đếm một lần.</li>
+<li><b>Ẩn danh:</b> mã tài khoản được băm một chiều trước khi đếm; trang không lưu, không hiện tên hay nội dung bình luận.</li>
+<li><b>Phân loại:</b> 1.000 bình luận ngẫu nhiên (500 mỗi kênh) được AI đọc từng câu theo một bảng tiêu chí, khi đó không biết bình luận thuộc kênh nào. Sai số mẫu khoảng ±2–4 điểm phần trăm.</li>
+<li><b>Điều số liệu không nói được:</b> kênh có thể ẩn hoặc xóa bình luận, và YouTube có thể tự lọc bình luận, nên những gì còn lại chưa chắc là tất cả những gì người xem đã viết. Người hay bình luận cũng không đại diện cho mọi người xem. Một tài khoản có thể là nhiều người, và một người có thể có nhiều tài khoản.</li>
+<li>Số liệu sẽ được cập nhật khi lấy xong bình luận kênh Đoàn Văn Báu. Góp ý về cách đếm xin gửi <a href="mailto:nddzungx@gmail.com">nddzungx@gmail.com</a>.</li></ol>
+<p class="src">Cập nhật 07/12/2026.</p></section></main>
+<footer class="wrap">© 2026 Nguyễn Đức Dũng · Trang cá nhân, phi lợi nhuận<div class="dem" id="dem" data-site="home" hidden aria-live="off"></div></footer>
+<script src="js/dem.js"></script></body></html>
