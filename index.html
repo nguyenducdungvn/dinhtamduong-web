@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chỉ mục độc lập kênh “Trương Dũng – Con đường giác ngộ” (bản nháp) · dinhtamduong.com</title>
-<meta name="description" content="Trang cá nhân, không chính thức: số liệu công khai và chỉ mục sơ bộ theo tiêu đề các clip của một kênh YouTube, để người xem dễ tra cứu. Không phải trang của chủ kênh.">
+<title>Định Tâm Đường · quan sát độc lập · dinhtamduong.com</title>
+<meta name="description" content="Trang cá nhân, quan sát độc lập: số liệu công khai, chỉ mục clip, bình luận người xem và văn chương trào phúng quanh các kênh YouTube bàn chuyện tu hành.">
 <meta name="robots" content="noindex">
 <style>
 :root{
@@ -43,7 +43,7 @@ h1{font-size:28px;line-height:1.25;margin:6px 0 8px} h2{font-size:21px;margin:0 
 .chart{position:relative;width:100%}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart .bar{fill:var(--series-1)} .chart .bar:hover,.chart .bar:focus{fill:var(--series-hover);outline:none}
-.cm{padding-left:1.2em}.cm li{margin:.35em 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}.card{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text-primary)}a.card:hover{border-color:var(--accent)}.card b{display:block;font-size:17px;color:var(--accent)}.card span{font-size:14px;color:var(--text-secondary)}.card.sap{opacity:.65}.card.sap b{color:var(--text-primary)}
 .chart text{fill:var(--text-secondary);font-size:11px;font-family:inherit}
 .chart .val{fill:var(--text-primary);font-size:11px}
 .chart line.g{stroke:var(--grid);stroke-width:1}
@@ -96,16 +96,29 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="brand">dinhtamduong.com <span class="draft">BẢN DEMO</span><small>Quan sát độc lập, do một người xem tự làm</small></div>
-  <nav aria-label="Mục lục"><a href="#so-lieu">Số liệu</a><a href="#chi-muc">Chỉ mục</a><a href="#theo-doan">Theo đoạn</a><a href="#binh-chon">Bình chọn</a><a href="thong-ke.html">Kết quả</a><a href="#chuyen-muc">Chuyên mục</a><a href="nguoi-xem.html">Người xem</a><a href="van-chuong/">Văn chương</a><a href="#mien-tru">Miễn trừ</a></nav>
+  <div class="brand">dinhtamduong.com<small>Quan sát độc lập, do một người xem tự làm</small></div>
+  <nav aria-label="Mục lục"><a href="#so-lieu">Số liệu</a><a href="#chi-muc">Chỉ mục</a><a href="#theo-doan">Theo đoạn</a><a href="#binh-chon">Bình chọn</a><a href="thong-ke.html">Kết quả</a><a href="nguoi-xem.html">Người xem</a><a href="van-chuong/">Văn chương</a><a href="#mien-tru">Miễn trừ</a></nav>
 </div></header>
 
 <main class="wrap">
   <div class="notice" role="note"><strong>Lưu ý:</strong> Đây là <strong>trang cá nhân</strong> của một người xem, <strong>không phải kênh hay trang của ông Trương Dũng</strong>, không do chủ kênh lập, duyệt hay tài trợ. Người làm trang là thành viên nhóm Facebook Định Tâm Đường và nói rõ điều này để bạn đọc tự cân nhắc. Trang gom số liệu công khai, dùng cùng một thước đo cho mọi kênh được nhắc tới. <a href="#mien-tru">Đọc tuyên bố miễn trừ</a>.</div>
 
+  <section aria-labelledby="h-trang" class="hero">
+    <h1 id="h-trang">Định Tâm Đường · quan sát độc lập</h1>
+    <p class="lead">Nơi gom lại số liệu công khai, lời người xem và những bài viết quanh các kênh YouTube bàn chuyện tu hành, tâm linh, để mỗi người tự nghe, tự đối chiếu và tự suy xét. Cùng một thước đo cho mọi bên.</p>
+    <div class="cards" id="chuyen-muc">
+      <a class="card" href="#chi-muc"><b>Chỉ mục clip</b><span>Tra hơn 1.000 buổi phát của kênh Trương Dũng theo tiêu đề và theo đoạn.</span></a>
+      <a class="card" href="nguoi-xem.html"><b>Người xem nói gì</b><span>Bình luận của khán giả hai kênh, đếm cùng một cách, không nêu tên.</span></a>
+      <a class="card" href="van-chuong/"><b>Văn chương</b><span>Giang Hồ Loạn Kê, truyện võ hiệp trào phúng: 7 hồi, nhân vật, ngoại truyện.</span></a>
+      <div class="card sap"><b>Tâm lý đám đông</b><span>Vì sao người xem bảo vệ thần tượng bất chấp. Sắp có.</span></div>
+      <div class="card sap"><b>An Tâm</b><span>Phật pháp bằng lời thường, dễ hiểu, dễ làm. Sắp có.</span></div>
+      <div class="card sap"><b>Đối chiếu nội dung</b><span>So cùng một chủ đề giữa các kênh qua lời nói trong clip. Sắp có.</span></div>
+    </div>
+  </section>
+
   <section aria-labelledby="h-gioi-thieu">
-    <h1 id="h-gioi-thieu">Tra cứu nhanh hơn 1.000 buổi phát của kênh “Trương Dũng – Con đường giác ngộ?”</h1>
-    <p class="lead">Kênh phát gần như mỗi ngày, phần lớn là buổi trực tiếp dài trên một giờ, nên rất khó tìm lại một chủ đề đã nói. Trang này thử lập <strong>chỉ mục sơ bộ theo tiêu đề</strong>. Nếu nhiều người thấy cần, bước tiếp theo là chỉ mục theo nội dung, có mốc phút để mở đúng đoạn.</p>
+    <h2 id="h-gioi-thieu">Kênh “Trương Dũng – Con đường giác ngộ?” trong số liệu</h2>
+    <p class="lead">Kênh phát gần như mỗi ngày, phần lớn là buổi trực tiếp dài trên một giờ, nên rất khó tìm lại một chủ đề đã nói. Bên dưới là số liệu công khai của kênh và chỉ mục theo tiêu đề; chỉ mục theo nội dung, có mốc phút, đang được làm dần.</p>
     <div class="tiles" id="tiles" aria-live="polite"></div>
     <p class="src" id="src1"></p>
   </section>
@@ -175,19 +188,6 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
       <div><button class="btn" type="submit">Gửi bình chọn</button></div>
       <p class="src" id="voteMsg" aria-live="polite"></p>
     </form>
-  </section>
-
-  <section id="chuyen-muc" aria-labelledby="h-chuyen-muc">
-    <h2 id="h-chuyen-muc">Các chuyên mục</h2>
-    <p class="lead">Trang đang mở rộng từ chỉ mục clip thành nơi quan sát độc lập. Mục nào có ghi “đang làm” sẽ lần lượt được đưa lên.</p>
-    <ul class="cm">
-      <li><b>Chỉ mục clip</b> · tra cứu theo tiêu đề và theo đoạn (đang có, ở ngay trang này)</li>
-      <li><b><a href="van-chuong/">Văn chương</a></b> · truyện võ hiệp trào phúng Giang Hồ Loạn Kê, 7 hồi và các nhân vật</li>
-      <li><b><a href="nguoi-xem.html">Người xem nói gì</a></b> · số liệu bình luận ẩn danh của hai kênh, cùng một cách đếm (bản đầu, dữ liệu kênh Đoàn Văn Báu mới được một nửa)</li>
-      <li><b>Tâm lý đám đông</b> · vì sao người xem bảo vệ thần tượng bất chấp, kèm câu hỏi tự soi (đang làm)</li>
-      <li><b>An Tâm</b> · Phật pháp bằng lời thường, dễ hiểu, dễ áp dụng (đang làm)</li>
-      <li><b>Đối chiếu nội dung</b> · so cùng một chủ đề giữa các kênh, dựa trên lời nói trong clip (chờ lời chép)</li>
-    </ul>
   </section>
 
   <section id="mien-tru" class="disc" aria-labelledby="h-mien-tru">
