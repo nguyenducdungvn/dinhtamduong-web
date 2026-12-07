@@ -35,7 +35,7 @@ h1{font-size:28px;line-height:1.25;margin:6px 0 8px} h2{font-size:21px;margin:0 
 .chart{position:relative;width:100%}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart .bar{fill:var(--series-1)} .chart .bar:hover,.chart .bar:focus{fill:var(--series-hover);outline:none}
-.cm{padding-left:1.2em}.cm li{margin:.35em 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}.card{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text-primary)}a.card:hover{border-color:var(--accent)}.card b{display:block;font-size:17px;color:var(--accent)}.card span{font-size:14px;color:var(--text-secondary)}.card.sap{opacity:.65}.card.sap b{color:var(--text-primary)}
 .chart text{fill:var(--text-secondary);font-size:11px;font-family:inherit}
 .chart .val{fill:var(--text-primary);font-size:11px}
 .chart line.g{stroke:var(--grid);stroke-width:1}
@@ -91,7 +91,8 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
 .hb .b{height:14px;border-radius:0 4px 4px 0;display:flex;align-items:center}.hb .b span{margin-left:calc(100% + 6px);white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
 .b.td{background:var(--series-1)}.b.dvb{background:var(--s2)}
 .lg{display:flex;gap:16px;font-size:13px;color:var(--text-secondary)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.cmp{width:100%}.cmp td.n{width:22%}
+.b.tq{background:var(--text-secondary);opacity:.55}.b.tn{background:var(--series-1)}
+.cmp{width:100%}.cmp.q td.n,.cmp.q th.n{width:16%;text-align:right}.cmp td.n{width:22%}
 </style></head><body><header class="top"><div class="wrap"><div class="brand"><a href="./" style="color:inherit;text-decoration:none">dinhtamduong.com</a><small>Quan sát độc lập, do một người xem tự làm</small></div>
 <nav aria-label="Mục lục"><a href="./">Trang chính</a><a href="#cach-lam">Cách làm</a><a href="van-chuong/">Văn chương</a></nav></div></header>
 <main class="wrap">
@@ -101,7 +102,7 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
 <div class="tile"><b>382.248</b><span>bình luận kênh Trương Dũng, 04/2025–12/2026</span></div>
 <div class="tile"><b>220.782</b><span>bình luận kênh Đoàn Văn Báu, 01–12/2026 (mới lấy một phần)</span></div>
 <div class="tile"><b>784</b><span>tài khoản bình luận ở cả hai kênh trong năm 2026</span></div>
-<div class="tile"><b>1.000</b><span>bình luận chọn ngẫu nhiên để đọc và phân loại</span></div></div></section>
+<div class="tile"><b>2.180</b><span>bình luận chọn ra để đọc và phân loại</span></div></div></section>
 
 <section><h2>1. Ai đang bình luận</h2>
 <p class="lead">So trong cùng khoảng 01–11/2026, hai kênh nhận số bình luận gần bằng nhau. Khác biệt nằm ở số người viết.</p>
@@ -118,10 +119,37 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
 <p>Ở cả hai kênh, khoảng hai phần ba bình luận là chào hỏi, thả tim, khen và cảm ơn. Kênh Trương Dũng có tỷ lệ bình luận đưa lý lẽ hoặc đặt câu hỏi cao hơn (khoảng 11% so với 5%), nhưng cũng có tỷ lệ bình luận chứa lời xúc phạm cao hơn (khoảng 11% so với 6%, sai số khoảng ±2–3 điểm). Ở kênh Trương Dũng, lời xúc phạm gần như đều nhắm vào những người bị bàn tới trong clip. Ở kênh Đoàn Văn Báu, lời xúc phạm phân tán hơn: có lời nhắm vào người bị bàn tới, có lời nhắm vào khán giả phe kia, và khoảng 1/6 là của người phản đối vào chửi chính chủ kênh.</p>
 <p>Lời tôn sùng tuyệt đối (gọi là Phật sống, thánh, “theo đến cùng”) rất hiếm trong mẫu: 1 trên 500 ở kênh Trương Dũng và 0 ở kênh Đoàn Văn Báu. Mẫu nhỏ nên con số này chỉ cho biết đó không phải giọng chủ đạo.</p></section>
 
+<section><h2>3. Bình luận nhắc tới ai</h2>
+<p class="lead">Tỷ lệ bình luận có gọi tên mỗi người hoặc chủ đề, đếm trên toàn bộ bình luận 01–11/2026.</p>
+<div class="tblwrap"><table class="cmp"><tr><th></th><th class="n">Kênh Trương Dũng</th><th class="n">Kênh Đoàn Văn Báu</th></tr><tr><td>Ông Trương Dũng</td><td class="n">14,3%</td><td class="n">1,3%</td></tr><tr><td>Ông Đoàn Văn Báu</td><td class="n">2,7%</td><td class="n">32,4%</td></tr><tr><td>Ông Lê Khả Giáp</td><td class="n">0,1%</td><td class="n">1,1%</td></tr><tr><td>Công an, pháp luật</td><td class="n">0,8%</td><td class="n">1,0%</td></tr><tr><td>Phật pháp, chánh pháp</td><td class="n">0,5%</td><td class="n">0,2%</td></tr><tr><td>Tiền, sao kê, từ thiện</td><td class="n">0,4%</td><td class="n">0,3%</td></tr><tr><td>Thầy Minh Tuệ, đoàn bộ hành</td><td class="n">0,2%</td><td class="n">0,2%</td></tr></table></div>
+<p>Người xem kênh Trương Dũng nhắc tới ông Đoàn Văn Báu nhiều gấp đôi so với chiều ngược lại (khoảng 2,7% so với 1,3% số bình luận). Ở kênh Trương Dũng, tỷ lệ bình luận gọi tên chính chủ kênh giảm dần, từ khoảng 22% (01/2026) xuống khoảng 10% (11/2026). Ở kênh Đoàn Văn Báu, tên ông Lê Khả Giáp gần như vắng mặt suốt năm rồi bật lên 8,6% trong tháng 11/2026.</p>
+<p class="src">Đếm theo từ khoá tên, có dấu và không dấu. Có lẫn từ trùng âm (như “quý báu”, “dũng cảm”), nên các con số chỉ dùng để so hai kênh với nhau và so giữa các tháng, không phải số đếm chính xác.</p></section>
+
+<section><h2>4. Trò chuyện hay chỉ để lại lời</h2>
+<div class="tblwrap"><table class="cmp"><tr><th></th><th class="n">Trương Dũng</th><th class="n">Đoàn Văn Báu</th></tr>
+<tr><td>Bình luận là lời trả lời người khác</td><td class="n">40,4%</td><td class="n">15,4%</td></tr>
+<tr><td>Chuỗi trao đổi có hơn 20 lời trả lời</td><td class="n">428</td><td class="n">148</td></tr>
+<tr><td>Bình luận dán lại cùng một nội dung (từ 3 lần)</td><td class="n">4,5%</td><td class="n">4,1%</td></tr>
+<tr><td>Bình luận không ai thích</td><td class="n">38,1%</td><td class="n">34,5%</td></tr>
+<tr><td>Lượt thích của bình luận đứng top 1%</td><td class="n">từ 29</td><td class="n">từ 56</td></tr></table></div>
+<p>Ở kênh Trương Dũng, cứ năm bình luận thì hai là lời đáp lại người khác, và có hơn 400 chuỗi tranh luận dài. Ở kênh Đoàn Văn Báu, khoảng 85% bình luận đứng riêng, không đáp lại ai. Tỷ lệ dán đi dán lại cùng một câu ở hai kênh tương đương nhau (khoảng 4–5%).</p>
+<p class="src">Tính trên toàn bộ bình luận đã lấy được của mỗi kênh.</p></section>
+
+<section><h2>5. Bình luận nào được thích nhiều</h2>
+<p class="lead">So 150 bình luận được thích nhiều nhất mỗi kênh với 440 bình luận bất kỳ cùng kênh, phân loại cùng cách, giấu tên kênh.</p><div class="lg"><span><i style="background:var(--text-secondary)"></i>Bình luận bất kỳ</span><span><i style="background:var(--series-1)"></i>Bình luận được thích nhiều nhất</span></div>
+<h3>Kênh Trương Dũng</h3><div class="hb"><div class="l">Khen, cảm ơn</div><div class="r"><div class="b tq" style="width:27.9%"><span>20,9%</span></div><div class="b tn" style="width:56.0%"><span>42,0%</span></div></div><div class="l">Có lý lẽ, câu hỏi</div><div class="r"><div class="b tq" style="width:9.7%"><span>7,3%</span></div><div class="b tn" style="width:43.6%"><span>32,7%</span></div></div><div class="l">Kể chuyện, chia sẻ tin</div><div class="r"><div class="b tq" style="width:3.9%"><span>3,0%</span></div><div class="b tn" style="width:19.6%"><span>14,7%</span></div></div><div class="l">Chỉ chào hỏi, thả tim</div><div class="r"><div class="b tq" style="width:60.0%"><span>45,0%</span></div><div class="b tn" style="width:4.4%"><span>3,3%</span></div></div><div class="l">Có lời xúc phạm</div><div class="r"><div class="b tq" style="width:16.7%"><span>12,5%</span></div><div class="b tn" style="width:28.4%"><span>21,3%</span></div></div></div>
+<h3>Kênh Đoàn Văn Báu</h3><div class="hb"><div class="l">Khen, cảm ơn</div><div class="r"><div class="b tq" style="width:43.0%"><span>32,3%</span></div><div class="b tn" style="width:76.4%"><span>57,3%</span></div></div><div class="l">Có lý lẽ, câu hỏi</div><div class="r"><div class="b tq" style="width:9.4%"><span>7,0%</span></div><div class="b tn" style="width:10.7%"><span>8,0%</span></div></div><div class="l">Kể chuyện, chia sẻ tin</div><div class="r"><div class="b tq" style="width:3.3%"><span>2,5%</span></div><div class="b tn" style="width:17.8%"><span>13,3%</span></div></div><div class="l">Chỉ chào hỏi, thả tim</div><div class="r"><div class="b tq" style="width:37.3%"><span>28,0%</span></div><div class="b tn" style="width:15.1%"><span>11,3%</span></div></div><div class="l">Có lời xúc phạm</div><div class="r"><div class="b tq" style="width:11.2%"><span>8,4%</span></div><div class="b tn" style="width:11.6%"><span>8,7%</span></div></div></div>
+<p>Ở kênh Trương Dũng, bình luận được thích nhiều thường là bình luận có lý lẽ (khoảng một phần ba, so với 7% ở bình luận bất kỳ). Nhưng một phần năm trong số đó cũng có lời xúc phạm, cao hơn mức chung (khoảng 12%). Ở kênh Đoàn Văn Báu, bình luận được thích nhiều chủ yếu là lời khen, cảm ơn, và tỷ lệ có lời xúc phạm ngang mức chung (khoảng 9%).</p></section>
+
+<section><h2>6. Thay đổi trong năm 2026</h2>
+<p class="lead">Mỗi tháng lấy ngẫu nhiên 40 bình luận mỗi kênh, gộp theo quý (120 bình luận một ô, riêng tháng 10–11 là 80).</p>
+<div class="tblwrap"><table class="cmp q"><tr><th>Kênh</th><th class="n">Quý 1</th><th class="n">Quý 2</th><th class="n">Quý 3</th><th class="n">Tháng 10–11</th></tr><tr><td colspan="5"><b>Có lời xúc phạm</b></td></tr><tr><td style="padding-left:16px">Trương Dũng</td><td class="n">15,8%</td><td class="n">15,8%</td><td class="n">10,8%</td><td class="n">5,0%</td></tr><tr><td style="padding-left:16px">Đoàn Văn Báu</td><td class="n">9,2%</td><td class="n">9,2%</td><td class="n">9,2%</td><td class="n">5,0%</td></tr><tr><td colspan="5"><b>Có lý lẽ, câu hỏi</b></td></tr><tr><td style="padding-left:16px">Trương Dũng</td><td class="n">12,5%</td><td class="n">4,2%</td><td class="n">5,0%</td><td class="n">7,5%</td></tr><tr><td style="padding-left:16px">Đoàn Văn Báu</td><td class="n">10,0%</td><td class="n">10,0%</td><td class="n">1,7%</td><td class="n">6,2%</td></tr><tr><td colspan="5"><b>Chỉ chào hỏi, thả tim</b></td></tr><tr><td style="padding-left:16px">Trương Dũng</td><td class="n">37,5%</td><td class="n">45,8%</td><td class="n">40,0%</td><td class="n">62,5%</td></tr><tr><td style="padding-left:16px">Đoàn Văn Báu</td><td class="n">20,8%</td><td class="n">31,7%</td><td class="n">33,3%</td><td class="n">25,0%</td></tr></table></div>
+<p>Ở cả hai kênh, tỷ lệ bình luận có lời xúc phạm giảm vào cuối năm. Ở kênh Trương Dũng, phần bình luận chỉ chào hỏi, thả tim tăng lên khoảng 60% trong tháng 10–11. Mỗi ô chỉ dựa trên 80–120 bình luận nên sai số khoảng ±5–8 điểm; chỉ nên đọc chiều đi chung, không đọc từng con số.</p></section>
+
 <section id="cach-lam" class="disc"><h2>Cách làm và giới hạn</h2><ol>
 <li><b>Nguồn:</b> bình luận công khai trên YouTube của 1.103 clip kênh Trương Dũng và 1.230 clip kênh Đoàn Văn Báu (khoảng một nửa số clip của kênh này, đang lấy tiếp). Mỗi bình luận chỉ đếm một lần.</li>
 <li><b>Ẩn danh:</b> mã tài khoản được băm một chiều trước khi đếm; trang không lưu, không hiện tên hay nội dung bình luận.</li>
-<li><b>Phân loại:</b> 1.000 bình luận ngẫu nhiên (500 mỗi kênh) được AI đọc từng câu theo một bảng tiêu chí, khi đó không biết bình luận thuộc kênh nào. Sai số mẫu khoảng ±2–4 điểm phần trăm.</li>
+<li><b>Phân loại:</b> 1.000 bình luận ngẫu nhiên (500 mỗi kênh) cho mục 2, và thêm 1.180 bình luận (40 mỗi tháng mỗi kênh cùng 150 bình luận được thích nhiều nhất mỗi kênh) cho mục 5 và 6, được AI đọc từng câu theo một bảng tiêu chí, khi đó không biết bình luận thuộc kênh nào. Sai số mẫu khoảng ±2–4 điểm phần trăm.</li>
 <li><b>Điều số liệu không nói được:</b> kênh có thể ẩn hoặc xóa bình luận, và YouTube có thể tự lọc bình luận, nên những gì còn lại chưa chắc là tất cả những gì người xem đã viết. Người hay bình luận cũng không đại diện cho mọi người xem. Một tài khoản có thể là nhiều người, và một người có thể có nhiều tài khoản.</li>
 <li>Số liệu sẽ được cập nhật khi lấy xong bình luận kênh Đoàn Văn Báu. Góp ý về cách đếm xin gửi <a href="mailto:nddzungx@gmail.com">nddzungx@gmail.com</a>.</li></ol>
 <p class="src">Cập nhật 07/12/2026.</p></section></main>
