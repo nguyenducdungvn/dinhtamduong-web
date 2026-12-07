@@ -43,6 +43,7 @@ h1{font-size:28px;line-height:1.25;margin:6px 0 8px} h2{font-size:21px;margin:0 
 .chart{position:relative;width:100%}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart .bar{fill:var(--series-1)} .chart .bar:hover,.chart .bar:focus{fill:var(--series-hover);outline:none}
+.cm{padding-left:1.2em}.cm li{margin:.35em 0}
 .chart text{fill:var(--text-secondary);font-size:11px;font-family:inherit}
 .chart .val{fill:var(--text-primary);font-size:11px}
 .chart line.g{stroke:var(--grid);stroke-width:1}
@@ -95,12 +96,12 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <div class="brand">dinhtamduong.com <span class="draft">BẢN DEMO</span><small>Chỉ mục độc lập, do một người xem tự làm</small></div>
-  <nav aria-label="Mục lục"><a href="#so-lieu">Số liệu</a><a href="#chi-muc">Chỉ mục</a><a href="#theo-doan">Theo đoạn</a><a href="#binh-chon">Bình chọn</a><a href="thong-ke.html">Kết quả</a><a href="#mien-tru">Miễn trừ</a></nav>
+  <div class="brand">dinhtamduong.com <span class="draft">BẢN DEMO</span><small>Quan sát độc lập, do một người xem tự làm</small></div>
+  <nav aria-label="Mục lục"><a href="#so-lieu">Số liệu</a><a href="#chi-muc">Chỉ mục</a><a href="#theo-doan">Theo đoạn</a><a href="#binh-chon">Bình chọn</a><a href="thong-ke.html">Kết quả</a><a href="#chuyen-muc">Chuyên mục</a><a href="van-chuong/">Văn chương</a><a href="#mien-tru">Miễn trừ</a></nav>
 </div></header>
 
 <main class="wrap">
-  <div class="notice" role="note"><strong>Lưu ý:</strong> Đây là <strong>trang cá nhân</strong> của một người xem, <strong>không phải kênh hay trang của ông Trương Dũng</strong>, không do chủ kênh lập, duyệt hay tài trợ. Trang chỉ gom số liệu công khai và tiêu đề clip để mọi người dễ tra cứu. <a href="#mien-tru">Đọc tuyên bố miễn trừ</a>.</div>
+  <div class="notice" role="note"><strong>Lưu ý:</strong> Đây là <strong>trang cá nhân</strong> của một người xem, <strong>không phải kênh hay trang của ông Trương Dũng</strong>, không do chủ kênh lập, duyệt hay tài trợ. Người làm trang là thành viên nhóm Facebook Định Tâm Đường và nói rõ điều này để bạn đọc tự cân nhắc. Trang gom số liệu công khai, dùng cùng một thước đo cho mọi kênh được nhắc tới. <a href="#mien-tru">Đọc tuyên bố miễn trừ</a>.</div>
 
   <section aria-labelledby="h-gioi-thieu">
     <h1 id="h-gioi-thieu">Tra cứu nhanh hơn 1.000 buổi phát của kênh “Trương Dũng – Con đường giác ngộ?”</h1>
@@ -176,11 +177,24 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
     </form>
   </section>
 
+  <section id="chuyen-muc" aria-labelledby="h-chuyen-muc">
+    <h2 id="h-chuyen-muc">Các chuyên mục</h2>
+    <p class="lead">Trang đang mở rộng từ chỉ mục clip thành nơi quan sát độc lập. Mục nào có ghi “đang làm” sẽ lần lượt được đưa lên.</p>
+    <ul class="cm">
+      <li><b>Chỉ mục clip</b> · tra cứu theo tiêu đề và theo đoạn (đang có, ở ngay trang này)</li>
+      <li><b><a href="van-chuong/">Văn chương</a></b> · truyện võ hiệp trào phúng Giang Hồ Loạn Kê, 7 hồi và các nhân vật</li>
+      <li><b>Người xem nói gì</b> · số liệu bình luận ẩn danh của hai kênh, cùng một cách đếm (đang làm)</li>
+      <li><b>Tâm lý đám đông</b> · vì sao người xem bảo vệ thần tượng bất chấp, kèm câu hỏi tự soi (đang làm)</li>
+      <li><b>An Tâm</b> · Phật pháp bằng lời thường, dễ hiểu, dễ áp dụng (đang làm)</li>
+      <li><b>Đối chiếu nội dung</b> · so cùng một chủ đề giữa các kênh, dựa trên lời nói trong clip (chờ lời chép)</li>
+    </ul>
+  </section>
+
   <section id="mien-tru" class="disc" aria-labelledby="h-mien-tru">
     <h2 id="h-mien-tru">Tuyên bố miễn trừ</h2>
     <ol>
       <li><b>Trang cá nhân, không chính thức.</b> dinhtamduong.com do một người xem tự lập. Trang <b>không phải</b> kênh, trang web hay tài khoản của ông Trương Dũng hoặc kênh “Trương Dũng – Con đường giác ngộ?”, không được chủ kênh lập, duyệt hay tài trợ, và không dùng biểu trưng, hình ảnh hay nhận diện của kênh.</li>
-      <li><b>Không nhằm chỉ trích ai.</b> Trang không đứng về phía nào trong các tranh luận được nhắc tới trên kênh, không nhằm công kích, bôi nhọ hay ủng hộ bất kỳ cá nhân, tổ chức hay tôn giáo nào.</li>
+      <li><b>Quan sát độc lập, công khai vị trí.</b> Người làm trang là thành viên nhóm Định Tâm Đường. Trang cố gắng dùng cùng một thước đo cho mọi kênh, đánh giá phát ngôn và việc làm chứ không gán nhãn con người, không nhằm công kích hay bôi nhọ bất kỳ cá nhân, tổ chức hay tôn giáo nào. Bình luận của người xem chỉ được dùng dưới dạng số liệu gộp, không nêu tên.</li>
       <li><b>Tiêu đề và nội dung là của kênh gốc.</b> Tiêu đề được chép nguyên văn để tra cứu và dẫn về video gốc trên YouTube. Đó là cách diễn đạt của chủ kênh, không phải nhận định của trang này. Những thông tin về cá nhân hay vụ việc nêu trong clip chưa được trang này kiểm chứng; hãy tìm tới nguồn chính thống, cơ quan chức năng khi cần.</li>
       <li><b>Số liệu là ảnh chụp tại một thời điểm.</b> Số liệu lấy từ công cụ vidIQ (dữ liệu công khai của YouTube), ghi rõ ngày lấy, có thể đã thay đổi.</li>
       <li><b>Mong muốn của người làm trang:</b> giúp mọi người tìm lại đúng điều mình cần, tự nghe, tự suy xét, có được “viên thuốc giải u mê” là <b>kiến thức đúng đắn</b> và tỉnh táo trước mọi lời mời gọi nhân danh tâm linh.</li>
