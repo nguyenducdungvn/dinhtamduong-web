@@ -92,7 +92,7 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
   .list td.d{white-space:normal;font-size:12px}
   .tag{display:none}
 }
-</style>
+.vote-kq{margin-top:16px}.vote-kq .t{font-weight:600;margin-bottom:8px}.vote-kq .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:8px 0;font-size:14px}.vote-kq .bar{grid-column:1/-1;height:10px;border-radius:5px;background:var(--border,#e5e5e5);overflow:hidden}.vote-kq .bar i{display:block;height:100%;background:var(--series-1,#2a6f97)}.vote-kq .r.minh .bar i{background:#d9661f}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -188,6 +188,7 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
       <div><button class="btn" type="submit">Gửi bình chọn</button></div>
       <p class="src" id="voteMsg" aria-live="polite"></p>
     </form>
+    <div id="voteKq" class="vote-kq" aria-live="polite"></div>
   </section>
 
   <section id="mien-tru" class="disc" aria-labelledby="h-mien-tru">
@@ -315,12 +316,22 @@ const vm = document.getElementById('voteMsg'), prev = localStorage.getItem('dtd_
 const tenChon = v => document.querySelector(`#voteForm input[value="${v}"]`)?.dataset.ten || v;
 const kq = ' <a href="thong-ke.html">Xem kết quả bình chọn</a>.';
 if (prev) vm.innerHTML = `Bạn đã chọn: “${tenChon(prev)}”. Có thể chọn lại nếu đổi ý.` + kq;
+
+const voteKq = document.getElementById('voteKq');
+const taiKq = () => fetch(((window.DTD||{}).API||'https://dtd-dem.nddzungx.workers.dev') + '/binh-chon').then(r => r.json()).then(j => {
+  const t = j.tong || 0, mine = localStorage.getItem('dtd_vote');
+  voteKq.innerHTML = `<div class="t">${t.toLocaleString('vi-VN')} người đã bình chọn</div>` + j.ket_qua.map(x => {
+    const pc = t ? x.so * 100 / t : 0;
+    return `<div class="r${String(x.ma) === mine ? ' minh' : ''}"><span>${x.ten}${String(x.ma) === mine ? ' (bạn chọn)' : ''}</span><span><b>${pc.toFixed(1).replace('.', ',')}%</b> · ${x.so.toLocaleString('vi-VN')} người</span><div class="bar"><i style="width:${pc.toFixed(1)}%"></i></div></div>`;
+  }).join('');
+}).catch(() => {});
+taiKq();
 document.getElementById('voteForm').addEventListener('submit', e => {
   e.preventDefault(); const f = new FormData(e.target), v = f.get('vote'), note = (f.get('note')||'').toString().slice(0,500);
   const btn = e.target.querySelector('button'); btn.disabled = true; vm.textContent = 'Đang gửi…';
   const D = window.DTD || {};
   fetch((D.API||'https://dtd-dem.nddzungx.workers.dev') + '/binh-chon', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({vid: D.vid || localStorage.getItem('dtd_vid'), chon: Number(v), y_kien: note})})
-    .then(r => r.json()).then(j => { if (!j.ok) throw 0; localStorage.setItem('dtd_vote', v); vm.innerHTML = 'Cảm ơn bạn, bình chọn đã được ghi nhận.' + kq; })
+    .then(r => r.json()).then(j => { if (!j.ok) throw 0; localStorage.setItem('dtd_vote', v); vm.innerHTML = 'Cảm ơn bạn, bình chọn đã được ghi nhận.' + kq; taiKq(); })
     .catch(() => { vm.textContent = 'Chưa gửi được, bạn thử lại sau nhé.'; })
     .finally(() => { btn.disabled = false; });
 });
