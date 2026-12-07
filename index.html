@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Định Tâm Đường · quan sát độc lập · dinhtamduong.com</title>
+<meta name="description" content="Trang cá nhân, quan sát độc lập: số liệu công khai, chỉ mục clip, bình luận người xem và văn chương trào phúng quanh các kênh YouTube bàn chuyện tu hành.">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f7f9;--surface-1:#ffffff;--line:#e3e6ea;--text-primary:#191919;--text-secondary:#5c6168;
+  --accent:#1f5fae;--series-1:#257de0;--series-hover:#1a63b8;--grid:#e9ebee;--note-bg:#fff7e0;--note-line:#e8c766;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg:#121315;--surface-1:#191919;--line:#2c2f33;--text-primary:#efefef;--text-secondary:#9c9c9c;
+  --accent:#7fb2ef;--series-1:#338ced;--series-hover:#62a7f3;--grid:#26292d;--note-bg:#2a2414;--note-line:#7a6326;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--surface-1);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{font-weight:700;letter-spacing:.2px}
+.brand small{display:block;font-weight:400;color:var(--text-secondary);font-size:13px}
+nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+nav a{text-decoration:none;color:var(--text-secondary)} nav a:hover{color:var(--accent)}
+.draft{background:#b3261e;color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px}
+.notice{background:var(--note-bg);border:1px solid var(--note-line);border-radius:10px;padding:12px 16px;margin:18px 0;font-size:15px}
+section{background:var(--surface-1);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+h1{font-size:28px;line-height:1.25;margin:6px 0 8px} h2{font-size:21px;margin:0 0 6px} h3{font-size:16px;margin:18px 0 6px}
+.lead{color:var(--text-secondary);margin:0 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile b{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--text-secondary)}
+.src{font-size:13px;color:var(--text-secondary);margin-top:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.seg button{border:0;background:transparent;color:var(--text-secondary);padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--series-1);color:#fff}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .bar{fill:var(--series-1)} .chart .bar:hover,.chart .bar:focus{fill:var(--series-hover);outline:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}.card{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--text-primary)}a.card:hover{border-color:var(--accent)}.card b{display:block;font-size:17px;color:var(--accent)}.card span{font-size:14px;color:var(--text-secondary)}.card.sap{opacity:.65}.card.sap b{color:var(--text-primary)}
+.chart text{fill:var(--text-secondary);font-size:11px;font-family:inherit}
+.chart .val{fill:var(--text-primary);font-size:11px}
+.chart line.g{stroke:var(--grid);stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap;display:none;z-index:5}
+.tip b{display:block;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px} @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--text-secondary);font-size:13px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details.tbl summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:8px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.filters input,.filters select{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);color:var(--text-primary)}
+.filters input{flex:1;min-width:220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--text-primary);border-radius:99px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--series-1);border-color:var(--series-1);color:#fff}
+.chip i{font-style:normal;color:inherit;opacity:.75;margin-left:4px}
+.list td.d{white-space:nowrap;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--text-secondary);margin-left:6px;white-space:nowrap}
+.more{margin-top:12px;font:inherit;padding:8px 16px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--accent);cursor:pointer}
+.dem{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.9rem;color:var(--text-secondary,inherit);margin:6px 0 0}.dem b{color:var(--text-primary,inherit)}
+.vote{display:grid;gap:10px;margin-top:12px}
+.vote label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.vote textarea{font:inherit;width:100%;min-height:70px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);color:var(--text-primary)}
+.btn{font:inherit;font-weight:600;background:var(--series-1);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+.cf{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start} @media(max-width:640px){.cf{grid-template-columns:1fr}}
+.cf img{width:100%;max-width:220px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.disc ol{padding-left:20px;margin:6px 0} .disc li{margin:4px 0}
+footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
+.seglist{list-style:none;padding:0;margin:8px 0 0}
+.seglist li{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.seglist a.t{font-variant-numeric:tabular-nums;font-weight:600;text-decoration:none}
+.seglist .q{color:var(--text-secondary);font-style:italic;display:block}
+.seglist .kw{color:var(--text-secondary);font-size:12px}
+.clipcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.clipcard summary{cursor:pointer;font-weight:600}
+.clipcard summary small{font-weight:400;color:var(--text-secondary)}
+.sr{position:absolute;left:-9999px}
+.tblwrap{overflow-x:auto}
+.list td a{overflow-wrap:anywhere}
+@media(max-width:600px){
+  section{padding:16px} h1{font-size:23px}
+  .tiles{grid-template-columns:1fr 1fr} .tile b{font-size:20px}
+  .list th:nth-child(3),.list td:nth-child(3){display:none}
+  .list td.d{white-space:normal;font-size:12px}
+  .tag{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">dinhtamduong.com<small>Quan sát độc lập, do một người xem tự làm</small></div>
+  <nav aria-label="Mục lục"><a href="#so-lieu">Số liệu</a><a href="#chi-muc">Chỉ mục</a><a href="#theo-doan">Theo đoạn</a><a href="#binh-chon">Bình chọn</a><a href="thong-ke.html">Kết quả</a><a href="nguoi-xem.html">Người xem</a><a href="van-chuong/">Văn chương</a><a href="#mien-tru">Miễn trừ</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="notice" role="note"><strong>Lưu ý:</strong> Đây là <strong>trang cá nhân</strong> của một người xem, <strong>không phải kênh hay trang của ông Trương Dũng</strong>, không do chủ kênh lập, duyệt hay tài trợ. Người làm trang là thành viên nhóm Facebook Định Tâm Đường và nói rõ điều này để bạn đọc tự cân nhắc. Trang gom số liệu công khai, dùng cùng một thước đo cho mọi kênh được nhắc tới. <a href="#mien-tru">Đọc tuyên bố miễn trừ</a>.</div>
+
+  <section aria-labelledby="h-trang" class="hero">
+    <h1 id="h-trang">Định Tâm Đường · quan sát độc lập</h1>
+    <p class="lead">Nơi gom lại số liệu công khai, lời người xem và những bài viết quanh các kênh YouTube bàn chuyện tu hành, tâm linh, để mỗi người tự nghe, tự đối chiếu và tự suy xét. Cùng một thước đo cho mọi bên.</p>
+    <div class="cards" id="chuyen-muc">
+      <a class="card" href="#chi-muc"><b>Chỉ mục clip</b><span>Tra hơn 1.000 buổi phát của kênh Trương Dũng theo tiêu đề và theo đoạn.</span></a>
+      <a class="card" href="nguoi-xem.html"><b>Người xem nói gì</b><span>Bình luận của khán giả hai kênh, đếm cùng một cách, không nêu tên.</span></a>
+      <a class="card" href="van-chuong/"><b>Văn chương</b><span>Giang Hồ Loạn Kê, truyện võ hiệp trào phúng: 7 hồi, nhân vật, ngoại truyện.</span></a>
+      <div class="card sap"><b>Tâm lý đám đông</b><span>Vì sao người xem bảo vệ thần tượng bất chấp. Sắp có.</span></div>
+      <div class="card sap"><b>An Tâm</b><span>Phật pháp bằng lời thường, dễ hiểu, dễ làm. Sắp có.</span></div>
+      <div class="card sap"><b>Đối chiếu nội dung</b><span>So cùng một chủ đề giữa các kênh qua lời nói trong clip. Sắp có.</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-gioi-thieu">
+    <h2 id="h-gioi-thieu">Kênh “Trương Dũng – Con đường giác ngộ?” trong số liệu</h2>
+    <p class="lead">Kênh phát gần như mỗi ngày, phần lớn là buổi trực tiếp dài trên một giờ, nên rất khó tìm lại một chủ đề đã nói. Bên dưới là số liệu công khai của kênh và chỉ mục theo tiêu đề; chỉ mục theo nội dung, có mốc phút, đang được làm dần.</p>
+    <div class="tiles" id="tiles" aria-live="polite"></div>
+    <p class="src" id="src1"></p>
+  </section>
+
+  <section id="so-lieu" aria-labelledby="h-so-lieu">
+    <h2 id="h-so-lieu">Số liệu kênh</h2>
+    <p class="lead">Theo tháng đăng clip. Chọn chỉ số để xem.</p>
+    <div class="seg" role="group" aria-label="Chọn chỉ số">
+      <button type="button" data-m="n" aria-pressed="true">Số clip</button>
+      <button type="button" data-m="h" aria-pressed="false">Giờ nội dung</button>
+      <button type="button" data-m="v" aria-pressed="false">Lượt xem</button>
+    </div>
+    <div class="chart" id="chMonths"></div>
+    <p class="src" id="noteMonths"></p>
+    <details class="tbl"><summary>Xem bảng số liệu theo tháng</summary><div id="tblMonths"></div></details>
+
+    <div class="grid2">
+      <div>
+        <h3>Clip theo nhóm chủ đề (sơ bộ)</h3>
+        <div class="chart" id="chTopics"></div>
+        <p class="src">Nhóm gắn tự động bằng từ khoá trong tiêu đề, chưa nghe nội dung, nên sẽ có clip xếp chưa đúng.</p>
+      </div>
+      <div>
+        <h3>10 clip nhiều lượt xem nhất</h3>
+        <div id="top10"></div>
+      </div>
+    </div>
+    <p class="src" id="src2"></p>
+  </section>
+
+  <section id="chi-muc" aria-labelledby="h-chi-muc">
+    <h2 id="h-chi-muc">Chỉ mục sơ bộ theo tiêu đề</h2>
+    <p class="lead">Gõ từ cần tìm (có dấu hay không dấu đều được), lọc theo nhóm hoặc loạt bài. Bấm tiêu đề để mở clip trên YouTube.</p>
+    <div class="filters">
+      <label class="sr" for="q">Tìm trong tiêu đề</label>
+      <input id="q" type="search" placeholder="Ví dụ: chánh pháp, đa cấp, hỏi đáp…">
+      <label class="sr" for="sort">Sắp xếp</label>
+      <select id="sort"><option value="d">Mới nhất trước</option><option value="o">Cũ nhất trước</option><option value="v">Nhiều lượt xem</option><option value="s">Dài nhất</option></select>
+    </div>
+    <div class="chips" id="chipsTopic" role="group" aria-label="Nhóm chủ đề"></div>
+    <div class="chips" id="chipsSeries" role="group" aria-label="Loạt bài"></div>
+    <p class="src" id="count" aria-live="polite"></p>
+    <div class="tblwrap"><table class="list"><thead><tr><th>Ngày</th><th>Tiêu đề (giữ nguyên như trên kênh)</th><th class="n">Dài</th><th class="n">Lượt xem</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <button class="more" id="more" type="button">Xem thêm</button>
+    <p class="src">Tiêu đề được chép nguyên văn từ kênh để tra cứu. Tiêu đề thể hiện cách gọi của chủ kênh, không phải nhận định của trang này về bất kỳ ai.</p>
+  </section>
+
+  <section id="theo-doan" aria-labelledby="h-theo-doan">
+    <h2 id="h-theo-doan">Chỉ mục theo đoạn <span class="tag">thử nghiệm 5 clip</span></h2>
+    <p class="lead">Mỗi clip được chia thành các đoạn theo chủ đề. Bấm mốc thời gian để mở clip trên YouTube <b>đúng đoạn đó</b>. Lọc theo nhóm để tìm nhanh phần Phật pháp hoặc hỏi đáp.</p>
+    <div class="chips" id="chipsSeg" role="group" aria-label="Nhóm đoạn"></div>
+    <div id="segClips"></div>
+    <p class="src" id="segSrc"></p>
+    <p class="src">Tóm tắt do máy gắn nhãn từ phụ đề tự động, <b>chưa có người duyệt</b>, có thể sai. Tóm tắt chỉ tường thuật “chủ kênh nói về…”, không phải nhận định của trang này. Với đoạn bình luận về người hoặc vụ việc cụ thể, trang <b>không tóm tắt lại</b> các nhận định đó; mời bạn nghe trực tiếp trong clip và tự suy xét. Lời chép đầy đủ không được đăng lên trang.</p>
+  </section>
+
+  <section id="binh-chon" aria-labelledby="h-binh-chon">
+    <h2 id="h-binh-chon">Bình chọn: có nên đầu tư làm chỉ mục đầy đủ?</h2>
+    <p class="lead">Chỉ mục đầy đủ nghĩa là chép lời hơn 1.100 giờ phát, chia đoạn theo chủ đề, gắn mốc phút để bấm là nghe đúng đoạn, và một sổ ghi chú đối chiếu cho các thông tin cần kiểm chứng. Việc này tốn nhiều công và chi phí máy, nên người làm muốn biết ý mọi người trước.</p>
+    <form id="voteForm" class="vote">
+      <label><input type="radio" name="vote" value="1" data-ten="Rất đáng, nên làm đầy đủ" required> <span><b>Rất đáng, nên làm đầy đủ</b><br><small>Tôi sẽ dùng để tra cứu thường xuyên.</small></span></label>
+      <label><input type="radio" name="vote" value="2" data-ten="Chỉ nên làm phần Phật pháp, tu tập"> <span><b>Chỉ nên làm phần Phật pháp, tu tập</b><br><small>Bỏ qua phần bình luận vụ việc.</small></span></label>
+      <label><input type="radio" name="vote" value="3" data-ten="Chỉ mục theo tiêu đề là đủ"> <span><b>Chỉ mục theo tiêu đề là đủ</b><br><small>Không cần làm sâu hơn.</small></span></label>
+      <label><input type="radio" name="vote" value="4" data-ten="Không cần"> <span><b>Không cần</b></span></label>
+      <label for="voteNote" style="display:block;border:0;padding:0;cursor:default">Bạn muốn tra cứu chủ đề nào nhất? (không bắt buộc)
+        <textarea id="voteNote" name="note" maxlength="500" placeholder="Ví dụ: cách nhận biết lừa đảo nhân danh tâm linh…"></textarea></label>
+      <div><button class="btn" type="submit">Gửi bình chọn</button></div>
+      <p class="src" id="voteMsg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="mien-tru" class="disc" aria-labelledby="h-mien-tru">
+    <h2 id="h-mien-tru">Tuyên bố miễn trừ</h2>
+    <ol>
+      <li><b>Trang cá nhân, không chính thức.</b> dinhtamduong.com do một người xem tự lập. Trang <b>không phải</b> kênh, trang web hay tài khoản của ông Trương Dũng hoặc kênh “Trương Dũng – Con đường giác ngộ?”, không được chủ kênh lập, duyệt hay tài trợ, và không dùng biểu trưng, hình ảnh hay nhận diện của kênh.</li>
+      <li><b>Quan sát độc lập, công khai vị trí.</b> Người làm trang là thành viên nhóm Định Tâm Đường. Trang cố gắng dùng cùng một thước đo cho mọi kênh, đánh giá phát ngôn và việc làm chứ không gán nhãn con người, không nhằm công kích hay bôi nhọ bất kỳ cá nhân, tổ chức hay tôn giáo nào. Bình luận của người xem chỉ được dùng dưới dạng số liệu gộp, không nêu tên.</li>
+      <li><b>Tiêu đề và nội dung là của kênh gốc.</b> Tiêu đề được chép nguyên văn để tra cứu và dẫn về video gốc trên YouTube. Đó là cách diễn đạt của chủ kênh, không phải nhận định của trang này. Những thông tin về cá nhân hay vụ việc nêu trong clip chưa được trang này kiểm chứng; hãy tìm tới nguồn chính thống, cơ quan chức năng khi cần.</li>
+      <li><b>Số liệu là ảnh chụp tại một thời điểm.</b> Số liệu lấy từ công cụ vidIQ (dữ liệu công khai của YouTube), ghi rõ ngày lấy, có thể đã thay đổi.</li>
+      <li><b>Mong muốn của người làm trang:</b> giúp mọi người tìm lại đúng điều mình cần, tự nghe, tự suy xét, có được “viên thuốc giải u mê” là <b>kiến thức đúng đắn</b> và tỉnh táo trước mọi lời mời gọi nhân danh tâm linh.</li>
+      <li>Nếu bạn là chủ kênh hoặc người được nhắc tới và muốn góp ý, đính chính hay đề nghị gỡ nội dung, xin gửi thư tới <a href="mailto:nddzungx@gmail.com">nddzungx@gmail.com</a>. Người làm trang sẽ xem xét sớm.</li>
+      <li><b>Sẵn sàng chuyển giao.</b> Nếu ông Trương Dũng muốn sử dụng trang này, người làm trang sẵn sàng chuyển giao trang và tên miền dinhtamduong.com cho ông. Xin liên hệ qua email trên.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="wrap">© 2026 Nguyễn Đức Dũng · Trang cá nhân, phi lợi nhuận · Liên hệ <a href="mailto:nddzungx@gmail.com">nddzungx@gmail.com</a><div class="dem" id="dem" data-site="home" hidden aria-live="off"></div></footer>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+
+const fmt = n => n.toLocaleString('vi-VN');
+const fmtV = n => n >= 1e6 ? (n/1e6).toLocaleString('vi-VN',{maximumFractionDigits:2})+' triệu' : n >= 1e3 ? Math.round(n/1e3).toLocaleString('vi-VN')+' nghìn' : fmt(n);
+const dmy = s => s.split('-').reverse().join('/');
+const dur = s => { const h=Math.floor(s/3600), m=Math.floor(s%3600/60); return h ? `${h}:${String(m).padStart(2,'0')}` : `${m}′`; };
+const fold = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const el = (tag, attrs={}, text) => { const e=document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text!=null) e.textContent=text; return e; };
+const NS='http://www.w3.org/2000/svg', sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const tip = document.getElementById('tip');
+function showTip(ev, big, small){ tip.replaceChildren(el('b',{},big), document.createTextNode(small)); tip.style.display='block';
+  const x = ev.clientX ?? (ev.target.getBoundingClientRect().left), y = ev.clientY ?? (ev.target.getBoundingClientRect().top);
+  tip.style.left = Math.min(x + window.scrollX + 12, document.documentElement.clientWidth + window.scrollX - tip.offsetWidth - 8) + 'px';
+  tip.style.top = (y + window.scrollY - tip.offsetHeight - 10) + 'px'; }
+const hideTip = () => tip.style.display='none';
+
+fetch('data/kenh.json').then(r => r.json()).then(D => {
+  const T = D.totals, S = D.source;
+  const tiles = [[fmt(T.clips),'clip có trong dữ liệu'],[fmt(T.hours)+' giờ','tổng thời lượng'],[fmtV(T.views),'lượt xem cộng dồn'],[fmt(T.over1h),'clip dài trên 1 giờ'],[dmy(T.first),'clip đầu tiên trong dữ liệu']];
+  document.getElementById('tiles').replaceChildren(...tiles.map(([b,s]) => { const d=el('div',{class:'tile'}); d.append(el('b',{},b), el('span',{},s)); return d; }));
+  const srcTxt = `Nguồn: ${S.tool}, lấy lúc ${S.fetched}. ${S.note}`;
+  document.getElementById('src1').textContent = `Nguồn: ${S.tool}, dữ liệu công khai của kênh ${D.channel.handle}, lấy lúc ${S.fetched}. Clip mới nhất: ${dmy(T.last)}.`;
+  document.getElementById('src2').textContent = srcTxt;
+
+  /* Biểu đồ cột theo tháng (một trục, một chuỗi) */
+  const MLAB = {n:['clip','Số clip'], h:['giờ','Giờ nội dung'], v:['lượt xem','Lượt xem']};
+  const NOTE = {n:'Số clip đăng trong tháng.', h:'Tổng thời lượng các clip đăng trong tháng.', v:'Lượt xem hiện tại (tới ngày lấy số liệu) của các clip đăng trong tháng, không phải lượt xem phát sinh trong tháng. Tháng gần đây thấp hơn một phần vì clip còn mới.'};
+  function drawMonths(metric){
+    const box = document.getElementById('chMonths'), M = D.months, W=960, H=280, L=54, B=34, R=8, Tp=12;
+    const max = Math.max(...M.map(m=>m[metric])), step = niceStep(max/4), top = Math.ceil(max/step)*step;
+    const svg = sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':`${MLAB[metric][1]} theo tháng`});
+    for (let v=0; v<=top; v+=step){ const y = H-B-(H-B-Tp)*v/top; svg.append(sv('line',{class:'g',x1:L,x2:W-R,y1:y,y2:y})); const t=sv('text',{x:L-6,y:y+4,'text-anchor':'end'}); t.textContent = metric==='v'?fmtV(v):fmt(v); svg.append(t); }
+    const bw = (W-L-R)/M.length;
+    M.forEach((m,i) => {
+      const h=(H-B-Tp)*m[metric]/top, x=L+i*bw+2, w=Math.max(2,bw-4), y=H-B-h, r=Math.min(4,w/2,h);
+      const p = sv('path',{class:'bar',tabindex:0,d:`M${x},${H-B}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${H-B}Z`});
+      const [mm,yy] = [m.m.slice(5), m.m.slice(0,4)], label = `Tháng ${+mm}/${yy}`;
+      const big = metric==='v'?fmt(m.v)+' lượt xem':metric==='h'?fmt(m.h)+' giờ':fmt(m.n)+' clip';
+      p.addEventListener('pointermove', e=>showTip(e,big,label)); p.addEventListener('pointerleave',hideTip);
+      p.addEventListener('focus', e=>{const r=e.target.getBoundingClientRect(); showTip({clientX:r.left,clientY:r.top},big,label);}); p.addEventListener('blur',hideTip);
+      svg.append(p);
+      if (mm==='01' || i===0 || i%3===0){ const t=sv('text',{x:x+w/2,y:H-B+15,'text-anchor':'middle'}); t.textContent = `${+mm}/${yy.slice(2)}`; svg.append(t); }
+    });
+    box.replaceChildren(svg);
+    document.getElementById('noteMonths').textContent = NOTE[metric] + ` Tháng đầu (từ ${dmy(D.totals.first)}) và tháng cuối (tới ${dmy(D.totals.last)}) chưa trọn tháng.`;
+  }
+  function niceStep(x){ const p=Math.pow(10,Math.floor(Math.log10(x))), f=x/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p; }
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x===b)); drawMonths(b.dataset.m); }));
+  drawMonths('n');
+  const tb = el('table'); const hr = el('tr'); ['Tháng','Số clip','Giờ','Lượt xem'].forEach((h,i)=>hr.append(el('th',i?{class:'n'}:{},h))); tb.createTHead().append(hr);
+  const tbb = tb.createTBody(); D.months.forEach(m => { const r=el('tr'); r.append(el('td',{},`${+m.m.slice(5)}/${m.m.slice(0,4)}`), el('td',{class:'n'},fmt(m.n)), el('td',{class:'n'},fmt(m.h)), el('td',{class:'n'},fmt(m.v))); tbb.append(r); });
+  document.getElementById('tblMonths').replaceChildren(tb);
+
+  /* Biểu đồ thanh ngang: chủ đề */
+  (function(){
+    const box=document.getElementById('chTopics'), X=[...D.topics].sort((a,b)=>b.n-a.n), W=480, rowH=34, L=0, H=X.length*rowH, max=Math.max(...X.map(t=>t.n));
+    const svg = sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Số clip theo nhóm chủ đề'});
+    X.forEach((t,i)=>{ const y=i*rowH, w=Math.max(3,(W-60)*t.n/max), r=Math.min(4,w/2);
+      const lab=sv('text',{x:0,y:y+11}); lab.textContent=t.name; lab.setAttribute('style','fill:var(--text-primary);font-size:12px'); svg.append(lab);
+      const p=sv('path',{class:'bar',tabindex:0,d:`M0,${y+16}H${w-r}Q${w},${y+16} ${w},${y+16+r}V${y+28-r}Q${w},${y+28} ${w-r},${y+28}H0Z`});
+      const big=fmt(t.n)+' clip', small=`${t.name} · ${fmt(t.v)} lượt xem`;
+      p.addEventListener('pointermove',e=>showTip(e,big,small)); p.addEventListener('pointerleave',hideTip);
+      p.addEventListener('focus',e=>{const r=e.target.getBoundingClientRect(); showTip({clientX:r.left,clientY:r.top},big,small);}); p.addEventListener('blur',hideTip);
+      svg.append(p); const v=sv('text',{class:'val',x:w+6,y:y+26}); v.textContent=fmt(t.n); svg.append(v); });
+    box.replaceChildren(svg);
+  })();
+
+  /* Top 10 */
+  (function(){ const t=el('table'), b=t.createTBody();
+    [...D.clips].sort((a,b)=>b.v-a.v).slice(0,10).forEach((c,i)=>{ const r=el('tr'), td=el('td'); const a=el('a',{href:'https://youtu.be/'+c.id,target:'_blank',rel:'noopener'},c.t); td.append(a);
+      r.append(el('td',{class:'n'},String(i+1)), td, el('td',{class:'n'},fmtV(c.v))); b.append(r); });
+    document.getElementById('top10').replaceChildren(t); })();
+
+  /* Chỉ mục */
+  const state = {q:'', topic:'', series:'', sort:'d', shown:30};
+  const chipBox = (id, items, key) => { const box=document.getElementById(id);
+    const all = [{key:'',name: key==='topic'?'Tất cả nhóm':'Mọi loạt bài', n:null}, ...items];
+    all.forEach(it => { const b=el('button',{type:'button',class:'chip','aria-pressed':String(it.key===''),'data-k':it.key}); b.append(document.createTextNode(it.name)); if(it.n!=null) b.append(el('i',{},String(it.n)));
+      b.addEventListener('click',()=>{ state[key]=it.key; state.shown=30; box.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed', x===b)); render(); }); box.append(b); }); };
+  chipBox('chipsTopic', D.topics, 'topic');
+  chipBox('chipsSeries', D.series.filter(s=>s.n>=3), 'series');
+  const TN = Object.fromEntries(D.topics.map(t=>[t.key,t.name]));
+  D.clips.forEach(c => c.f = fold(c.t));
+  function render(){
+    const q = fold(state.q.trim()), words = q.split(/\s+/).filter(Boolean);
+    let L = D.clips.filter(c => (!state.topic || c.c===state.topic) && (!state.series || c.sr===state.series) && words.every(w => c.f.includes(w)));
+    const cmp = {d:(a,b)=>b.d.localeCompare(a.d), o:(a,b)=>a.d.localeCompare(b.d), v:(a,b)=>b.v-a.v, s:(a,b)=>b.s-a.s}[state.sort];
+    L = L.sort(cmp);
+    const tb = document.getElementById('rows'); tb.replaceChildren();
+    L.slice(0,state.shown).forEach(c => { const r=el('tr'), td=el('td');
+      td.append(el('a',{href:'https://youtu.be/'+c.id,target:'_blank',rel:'noopener'},c.t), el('span',{class:'tag'},TN[c.c]||'Khác'));
+      if (c.k==='Short') td.append(el('span',{class:'tag'},'Short'));
+      r.append(el('td',{class:'d'},dmy(c.d)), td, el('td',{class:'n'},dur(c.s)), el('td',{class:'n'},fmt(c.v))); tb.append(r); });
+    document.getElementById('count').textContent = `${fmt(L.length)} clip phù hợp${L.length>state.shown?`, đang hiện ${fmt(state.shown)}`:''}.`;
+    document.getElementById('more').style.display = L.length>state.shown ? '' : 'none';
+  }
+  document.getElementById('q').addEventListener('input', e=>{state.q=e.target.value; state.shown=30; render();});
+  document.getElementById('sort').addEventListener('change', e=>{state.sort=e.target.value; render();});
+  document.getElementById('more').addEventListener('click', ()=>{state.shown+=100; render();});
+  render();
+}).catch(() => { document.getElementById('tiles').textContent = 'Không tải được dữ liệu (data/kenh.json). Hãy mở trang qua máy chủ web, không mở trực tiếp tệp.'; });
+
+/* Bình chọn: lưu ở dịch vụ đếm (Cloudflare), mỗi trình duyệt một phiếu, gửi lại thì thay phiếu cũ. */
+const vm = document.getElementById('voteMsg'), prev = localStorage.getItem('dtd_vote');
+const tenChon = v => document.querySelector(`#voteForm input[value="${v}"]`)?.dataset.ten || v;
+const kq = ' <a href="thong-ke.html">Xem kết quả bình chọn</a>.';
+if (prev) vm.innerHTML = `Bạn đã chọn: “${tenChon(prev)}”. Có thể chọn lại nếu đổi ý.` + kq;
+document.getElementById('voteForm').addEventListener('submit', e => {
+  e.preventDefault(); const f = new FormData(e.target), v = f.get('vote'), note = (f.get('note')||'').toString().slice(0,500);
+  const btn = e.target.querySelector('button'); btn.disabled = true; vm.textContent = 'Đang gửi…';
+  const D = window.DTD || {};
+  fetch((D.API||'https://dtd-dem.nddzungx.workers.dev') + '/binh-chon', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({vid: D.vid || localStorage.getItem('dtd_vid'), chon: Number(v), y_kien: note})})
+    .then(r => r.json()).then(j => { if (!j.ok) throw 0; localStorage.setItem('dtd_vote', v); vm.innerHTML = 'Cảm ơn bạn, bình chọn đã được ghi nhận.' + kq; })
+    .catch(() => { vm.textContent = 'Chưa gửi được, bạn thử lại sau nhé.'; })
+    .finally(() => { btn.disabled = false; });
+});
+
+/* Chỉ mục theo đoạn (data/doan.json, dựng bằng 99_Cong-cu/dung_chi_muc.py) */
+const SEGN = {'phat-phap':'Phật pháp, tu tập','hoi-dap':'Hỏi đáp','canh-bao':'Cảnh báo','binh-luan':'Bình luận vụ việc','doi-song':'Đời sống, trò chuyện','am-nhac':'Âm nhạc','khac':'Khác'};
+const hms = s => { const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0'); };
+fetch('data/doan.json').then(r => r.json()).then(G => {
+  let pick = null;
+  const all = G.clip.flatMap(c => c.doan.map(d => d.nhom));
+  const cnt = k => all.filter(x => x===k).length;
+  const chips = document.getElementById('chipsSeg');
+  const mk = (k, label) => { const b = el('button',{class:'chip',type:'button','aria-pressed':String(pick===k)}); b.append(label, el('i',{}, String(k?cnt(k):all.length))); b.onclick = () => { pick = k; draw(); }; return b; };
+  function draw(){
+    chips.replaceChildren(mk(null,'Tất cả'), ...Object.keys(SEGN).filter(cnt).map(k => mk(k, SEGN[k])));
+    const box = document.getElementById('segClips'); box.replaceChildren();
+    G.clip.forEach(c => {
+      const ds = c.doan.filter(d => !pick || d.nhom===pick); if (!ds.length) return;
+      const det = el('details',{class:'clipcard'}); if (pick) det.open = true;
+      const sum = el('summary'); sum.append(c.tieu_de_kenh+' ', el('small',{}, `· ${dmy(c.ngay)} · ${dur(c.thoi_luong)} · ${ds.length} đoạn · tiêu đề của kênh`)); det.append(sum);
+      const ul = el('ul',{class:'seglist'});
+      ds.forEach(d => { const li = el('li'); const a = el('a',{class:'t',href:`https://youtu.be/${c.id}?t=${d.bd}`,target:'_blank',rel:'noopener'}, hms(d.bd));
+        const tx = el('div'); tx.append(el('span',{class:'tag'}, SEGN[d.nhom]||d.nhom), ' ', d.tom_tat);
+        if (d.cau_hoi) tx.append(el('span',{class:'q'}, d.cau_hoi));
+        if (d.tu_khoa && d.tu_khoa.length) tx.append(el('div',{class:'kw'}, 'Từ khoá: '+d.tu_khoa.join(', ')));
+        li.append(a, tx); ul.append(li); });
+      det.append(ul); box.append(det);
+    });
+  }
+  draw();
+  document.getElementById('segSrc').textContent = `${G.clip.length} clip mẫu, ${all.length} đoạn · dựng ${dmy(G.dung)}. ${G.ghi_chu}`;
+}).catch(() => { document.getElementById('segSrc').textContent = 'Chưa tải được chỉ mục theo đoạn.'; });
+</script>
+<script src="js/dem.js"></script>
+</body>
+</html>

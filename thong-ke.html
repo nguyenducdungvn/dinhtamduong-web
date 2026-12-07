@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kết quả bình chọn và lượt xem · dinhtamduong.com</title>
+<meta name="description" content="Kết quả bình chọn và số lượt xem trang dinhtamduong.com.">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f7f9;--surface-1:#ffffff;--line:#e3e6ea;--text-primary:#191919;--text-secondary:#5c6168;
+  --accent:#1f5fae;--series-1:#257de0;--series-hover:#1a63b8;--grid:#e9ebee;--note-bg:#fff7e0;--note-line:#e8c766;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg:#121315;--surface-1:#191919;--line:#2c2f33;--text-primary:#efefef;--text-secondary:#9c9c9c;
+  --accent:#7fb2ef;--series-1:#338ced;--series-hover:#62a7f3;--grid:#26292d;--note-bg:#2a2414;--note-line:#7a6326;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{background:var(--surface-1);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{font-weight:700;letter-spacing:.2px}
+.brand small{display:block;font-weight:400;color:var(--text-secondary);font-size:13px}
+nav{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+nav a{text-decoration:none;color:var(--text-secondary)} nav a:hover{color:var(--accent)}
+.draft{background:#b3261e;color:#fff;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px}
+.notice{background:var(--note-bg);border:1px solid var(--note-line);border-radius:10px;padding:12px 16px;margin:18px 0;font-size:15px}
+section{background:var(--surface-1);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+h1{font-size:28px;line-height:1.25;margin:6px 0 8px} h2{font-size:21px;margin:0 0 6px} h3{font-size:16px;margin:18px 0 6px}
+.lead{color:var(--text-secondary);margin:0 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile b{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--text-secondary)}
+.src{font-size:13px;color:var(--text-secondary);margin-top:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.seg button{border:0;background:transparent;color:var(--text-secondary);padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--series-1);color:#fff}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .bar{fill:var(--series-1)} .chart .bar:hover,.chart .bar:focus{fill:var(--series-hover);outline:none}
+.chart text{fill:var(--text-secondary);font-size:11px;font-family:inherit}
+.chart .val{fill:var(--text-primary);font-size:11px}
+.chart line.g{stroke:var(--grid);stroke-width:1}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap;display:none;z-index:5}
+.tip b{display:block;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px} @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--text-secondary);font-size:13px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details.tbl summary{cursor:pointer;color:var(--accent);font-size:14px;margin-top:8px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.filters input,.filters select{font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);color:var(--text-primary)}
+.filters input{flex:1;min-width:220px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--text-primary);border-radius:99px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--series-1);border-color:var(--series-1);color:#fff}
+.chip i{font-style:normal;color:inherit;opacity:.75;margin-left:4px}
+.list td.d{white-space:nowrap;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--text-secondary);margin-left:6px;white-space:nowrap}
+.more{margin-top:12px;font:inherit;padding:8px 16px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--accent);cursor:pointer}
+.vote{display:grid;gap:10px;margin-top:12px}
+.vote label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.vote textarea{font:inherit;width:100%;min-height:70px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);color:var(--text-primary)}
+.btn{font:inherit;font-weight:600;background:var(--series-1);color:#fff;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+.cf{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start} @media(max-width:640px){.cf{grid-template-columns:1fr}}
+.cf img{width:100%;max-width:220px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.disc ol{padding-left:20px;margin:6px 0} .disc li{margin:4px 0}
+footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
+.seglist{list-style:none;padding:0;margin:8px 0 0}
+.seglist li{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.seglist a.t{font-variant-numeric:tabular-nums;font-weight:600;text-decoration:none}
+.seglist .q{color:var(--text-secondary);font-style:italic;display:block}
+.seglist .kw{color:var(--text-secondary);font-size:12px}
+.clipcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.clipcard summary{cursor:pointer;font-weight:600}
+.clipcard summary small{font-weight:400;color:var(--text-secondary)}
+.sr{position:absolute;left:-9999px}
+.tblwrap{overflow-x:auto}
+.list td a{overflow-wrap:anywhere}
+@media(max-width:600px){
+  section{padding:16px} h1{font-size:23px}
+  .tiles{grid-template-columns:1fr 1fr} .tile b{font-size:20px}
+  .list th:nth-child(3),.list td:nth-child(3){display:none}
+  .list td.d{white-space:normal;font-size:12px}
+  .tag{display:none}
+}
+.bar2{height:10px;background:var(--grid);border-radius:99px;overflow:hidden;margin:6px 0 2px}.bar2 i{display:block;height:100%;background:var(--series-1)}
+.alloc td:last-child{width:34%}.dem{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.9rem;color:var(--text-secondary,inherit);margin:6px 0 0}.dem b{color:var(--text-primary,inherit)}
+
+section{background:var(--surface-1);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+h1{font-size:1.6rem;margin:22px 0 4px} h2{font-size:1.15rem;margin:0 0 10px}
+.muted{color:var(--text-secondary);font-size:.92rem}
+.bar{display:grid;grid-template-columns:minmax(150px,1.2fr) 3fr auto;gap:10px;align-items:center;margin:10px 0}
+.bar .track{background:var(--grid);border-radius:6px;height:14px;overflow:hidden}
+.bar .fill{background:var(--series-1);height:100%;border-radius:6px 0 0 6px}
+.bar b{font-variant-numeric:tabular-nums;min-width:5.5em;text-align:right}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile b{display:block;font-size:1.6rem;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.bar{grid-template-columns:1fr auto}.bar .track{grid-column:1/-1;order:3}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><a href="./" style="text-decoration:none;color:inherit">dinhtamduong.com</a><small>Quan sát độc lập, do một người xem tự làm</small></div>
+  <nav aria-label="Mục lục"><a href="./">Trang chủ</a><a href="./#binh-chon">Bình chọn</a><a href="./#mien-tru">Miễn trừ</a></nav>
+</div></header>
+<main class="wrap">
+  <h1>Kết quả bình chọn và lượt xem</h1>
+  <p class="muted">Số liệu cập nhật trực tiếp mỗi khi bạn mở trang. Mỗi trình duyệt tính một phiếu; gửi lại thì phiếu mới thay phiếu cũ. Trang không thu thập tên, email hay địa chỉ IP.</p>
+  <section aria-labelledby="h-bc">
+    <h2 id="h-bc">Có nên đầu tư làm chỉ mục đầy đủ?</h2>
+    <div id="bc"><p class="muted">Đang tải…</p></div>
+    <p class="muted" id="bcTong"></p>
+    <p><a href="./#binh-chon">Gửi hoặc đổi bình chọn của bạn</a></p>
+  </section>
+  <section aria-labelledby="h-lx">
+    <h2 id="h-lx">Lượt xem</h2>
+    <div class="tiles" id="lx"><p class="muted">Đang tải…</p></div>
+    <p class="muted">“Đang xem” là số người mở trang trong 5 phút gần nhất. “Người xem hôm nay” tính theo giờ Việt Nam, mỗi trình duyệt một lần. “Lượt xem cộng dồn” là tổng số lần mở các trang từ khi có bộ đếm.</p>
+  </section>
+</main>
+<footer class="wrap">Trang cá nhân, không phải của ông Trương Dũng hay kênh “Trương Dũng – Con đường giác ngộ?” · Liên hệ <a href="mailto:nddzungx@gmail.com">nddzungx@gmail.com</a> · <a href="./#mien-tru">Tuyên bố miễn trừ</a><div class="dem" id="dem" data-site="home" hidden aria-live="off"></div></footer>
+<script>
+const API='https://dtd-dem.nddzungx.workers.dev', f=n=>Number(n||0).toLocaleString('vi-VN');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+fetch(API+'/binh-chon').then(r=>r.json()).then(d=>{
+  const max=Math.max(1,...d.ket_qua.map(x=>x.so));
+  document.getElementById('bc').innerHTML=d.ket_qua.map(x=>{const p=d.tong?Math.round(x.so*100/d.tong):0;return `<div class="bar"><span>${esc(x.ten)}</span><div class="track" role="img" aria-label="${p}%"><div class="fill" style="width:${x.so*100/max}%"></div></div><b>${f(x.so)} · ${p}%</b></div>`}).join('');
+  document.getElementById('bcTong').textContent=`Tổng ${f(d.tong)} phiếu, ${f(d.so_y_kien)} người góp ý chủ đề muốn tra cứu.`;
+}).catch(()=>{document.getElementById('bc').innerHTML='<p class="muted">Chưa tải được kết quả, bạn thử lại sau nhé.</p>'});
+fetch(API+'/stats?site=home').then(r=>r.json()).then(s=>{
+  document.getElementById('lx').innerHTML=[['Đang xem',s.dang_xem],['Người xem hôm nay',s.hom_nay],['Lượt xem trang chủ',s.trang_nay],['Lượt xem cộng dồn',s.tong]].map(([k,v])=>`<div class="tile"><b>${f(v)}</b>${k}</div>`).join('');
+}).catch(()=>{document.getElementById('lx').innerHTML='<p class="muted">Chưa tải được số liệu.</p>'});
+</script>
+<script src="js/dem.js"></script>
+</body>
+</html>
