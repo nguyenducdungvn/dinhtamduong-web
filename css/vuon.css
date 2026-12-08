@@ -146,6 +146,11 @@ figure.mh svg{box-shadow:0 6px 20px rgba(31,42,35,.10)}
 @media print{header.dau,footer.cuoi,.nut-so-do,.ban-do-nho,.so-do,figure.mh,#k1,#k1+p,#k2,.kh-form,#k4,#k4+ul,.tiep,.kh-nut,.mo,article.bai>h1,.lead,.ve-so-do{display:none!important}
 body{background:#fff}.kh-tuan{break-inside:avoid}.kh-dau{background:#fff;border:1px solid #ccc}}
 
+.bai-hat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0 6px}
+.the-bai-hat{display:flex;flex-direction:column;border:1px solid var(--vien);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--chu);background:var(--be-mat)}
+.the-bai-hat img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover;background:#2B3A4A}.the-bai-hat span{padding:10px 14px 12px}
+.the-bai-hat b{display:block;font-family:Lora,serif;font-size:18px}.the-bai-hat small{display:block;color:var(--chu-2);font-size:13.5px}.the-bai-hat em{display:inline-block;margin-top:6px;font-style:normal;font-weight:600;color:var(--sen)}
+
 .cot{margin:10px 0 18px}.dong{display:grid;grid-template-columns:minmax(120px,240px) 1fr;gap:10px;align-items:center;margin:5px 0;font-size:14.5px}
 .dong .nh{color:var(--chu-2)}.dong .th{position:relative;display:flex;align-items:center;gap:8px;min-width:0}.dong .th i{display:block;height:14px;border-radius:0 5px 5px 0;min-width:2px;flex:none;max-width:70%}
 .dong .th em{font-style:normal;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
