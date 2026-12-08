@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><link rel="stylesheet" href="../css/phong.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Trò chơi chương hồi giúp mỗi người tìm lại sự an vui tự thân, dựa trên tinh thần Phật pháp nhập môn, kể bằng ngôn ngữ đời thường cho mọi lứa tuổi.">
+<meta name="theme-color" content="#C2577A">
+<title>Đường Về An Vui</title>
+<style>
+
+:root{
+  --bg:#ECEBF6; --bg2:#FFFFFF; --ink:#23254A; --muted:#5C5F86; --line:rgba(35,37,74,.14);
+  --gold:#A87A06; --glow:#F2C14E; --lotus:#C2577A; --leaf:#2F7A5B; --wrong:#A8463A;
+  --fogc:120,124,160;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --serif:"Lora", "Lora","Noto Serif", Georgia, serif;
+  --sans:"Be Vietnam Pro", "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15182E; --bg2:#1F2342; --ink:#ECEAF7; --muted:#A3A7C9; --line:rgba(236,234,247,.14);
+    --gold:#F2C14E; --glow:#F2C14E; --lotus:#EB9DB5; --leaf:#88C6A8; --wrong:#F09A8C;
+    --fogc:70,74,110; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15182E; --bg2:#1F2342; --ink:#ECEAF7; --muted:#A3A7C9; --line:rgba(236,234,247,.14);
+  --gold:#F2C14E; --glow:#F2C14E; --lotus:#EB9DB5; --leaf:#88C6A8; --wrong:#F09A8C;
+  --fogc:70,74,110; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+button,input,textarea{font:inherit;color:inherit}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:6px}
+
+/* Sương mù: dày đặc lúc đầu, tan dần theo ánh sáng */
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.dawn{position:absolute;inset:-20%;background:radial-gradient(60% 45% at 50% 100%, rgba(242,193,78,.55), transparent 70%);opacity:var(--light,0);transition:opacity 2.4s ease}
+.fog{position:absolute;inset:-30%;opacity:calc(.25 + (1 - var(--light,0)) * .75);transition:opacity 2.4s ease}
+.fog span{position:absolute;border-radius:50%;filter:blur(60px);background:rgba(var(--fogc),.55)}
+.fog span:nth-child(1){width:70vmax;height:40vmax;left:-10%;top:10%;animation:drift 38s ease-in-out infinite alternate}
+.fog span:nth-child(2){width:60vmax;height:45vmax;right:-15%;top:35%;animation:drift 46s ease-in-out infinite alternate-reverse}
+.fog span:nth-child(3){width:80vmax;height:35vmax;left:5%;bottom:-5%;animation:drift 52s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8vw,-4vh) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.fog span{animation:none}}
+
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-size:1.25rem;font-weight:600;background:none;border:0;padding:0;cursor:pointer}
+.meter{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+.meter .track{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.meter .fill{height:100%;width:0;background:linear-gradient(90deg,var(--lotus),var(--glow));transition:width 1.6s ease}
+.meter small{color:var(--muted);white-space:nowrap;font-size:.8rem}
+
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:24px 18px 80px}
+.screen{display:none}
+.screen.on{display:block}
+
+/* Màn mở đầu */
+.hero{text-align:center;padding-top:6vh}
+.lamp{width:min(220px,60vw);height:auto;display:block;margin:0 auto 8px}
+.lamp .halo{transition:r 2s ease, opacity 2s ease}
+h1.title{font-family:var(--serif);font-weight:600;font-size:clamp(2.6rem,10vw,4.2rem);line-height:1.02;margin:.2em 0 .25em;letter-spacing:-.01em}
+.lede{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--muted);max-width:30ch;margin:0 auto 28px;line-height:1.4}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:13px 26px;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer;transition:transform .15s ease, opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.gold{background:var(--glow);color:#2a2100}
+.who{color:var(--muted);font-size:.9rem;margin-top:18px}
+
+/* Khung chung */
+.panel{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px 20px;margin:18px 0}
+h2{font-family:var(--serif);font-weight:600;font-size:1.9rem;line-height:1.15;margin:0 0 .4em}
+h3{font-family:var(--serif);font-weight:600;font-size:1.4rem;margin:0 0 .5em}
+p{margin:0 0 .9em}
+.muted{color:var(--muted)}
+label.field{display:block;margin:14px 0 6px;font-weight:500}
+input[type=text],textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;outline:none}
+textarea{min-height:120px;resize:vertical;line-height:1.55}
+input[type=text]:focus,textarea:focus{border-color:var(--glow)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scale{display:flex;gap:8px;margin:8px 0 4px}
+.scale button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 0;cursor:pointer;font-size:1.05rem}
+.scale button[aria-pressed="true"]{background:var(--glow);color:#2a2100;border-color:var(--glow)}
+.scale-legend{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+
+/* Bản đồ */
+.lotusbox{text-align:center;margin:8px 0 4px}
+.lotusbox svg{width:180px;height:auto}
+.petal{transition:fill 1.2s ease, stroke 1.2s ease}
+.path{position:relative;margin:26px 0 0;padding:0}
+.path::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;border-left:2px dashed var(--line)}
+.station{position:relative;display:flex;gap:16px;align-items:flex-start;padding:12px 0;background:none;border:0;width:100%;text-align:left;cursor:pointer}
+.station[disabled]{cursor:default}
+.dot{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:1.6rem;font-weight:600;background:var(--bg2);border:2px solid var(--line);position:relative;z-index:1}
+.station.done .dot{background:var(--lotus);border-color:var(--lotus);color:var(--bg2)}
+.station.now .dot{border-color:var(--glow);box-shadow:0 0 0 6px color-mix(in srgb,var(--glow) 25%,transparent)}
+.station .txt{padding-top:4px;min-width:0}
+.station .hoi{font-size:.85rem;color:var(--muted)}
+.station .name{font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.2}
+.station.locked .name{filter:blur(5px);opacity:.6;user-select:none}
+.station .tease{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:1.05rem;line-height:1.35;margin-top:4px}
+
+/* Hồi */
+.hoi-head{text-align:center;padding:10px 0 4px}
+.hoi-head .num{color:var(--muted);font-size:.95rem}
+.couplet{font-family:var(--serif);font-style:italic;font-size:1.35rem;line-height:1.35;margin:10px auto 0;max-width:30ch}
+.couplet span{display:block}
+.gate{border-radius:20px;border:1px solid var(--line);background:var(--bg2);margin:18px 0;overflow:hidden}
+.gate > .gh{display:flex;align-items:center;gap:12px;padding:16px 20px}
+.gate .gi{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);font-size:.95rem}
+.gate.done .gi{background:var(--leaf);border-color:var(--leaf);color:var(--bg2)}
+.gate .gt{font-family:var(--serif);font-size:1.3rem;font-weight:600}
+.gate .gs{font-size:.85rem;color:var(--muted)}
+.gate .gb{padding:0 20px 20px}
+.gate.locked{opacity:.45}
+.gate.locked .gb,.gate.done .gb{display:none}
+.gate.done.open .gb{display:block}
+.story p{font-family:var(--serif);font-size:1.22rem;line-height:1.55}
+.story p:first-child::first-letter{font-size:3.1em;float:left;line-height:.85;padding:4px 8px 0 0;color:var(--lotus);font-weight:600}
+.src{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.src a{display:block;margin-top:4px}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer;line-height:1.45}
+.opt.right{border-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 14%,var(--bg))}
+.opt.wrong{border-color:var(--wrong)}
+.fb{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--bg);border-left:3px solid var(--line)}
+.fb.ok{border-left-color:var(--leaf)}
+.fb.no{border-left-color:var(--wrong)}
+.task{background:var(--bg);border-radius:14px;padding:14px;margin:12px 0}
+.task b{display:block;font-family:var(--serif);font-size:1.15rem;margin-bottom:4px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--leaf)}
+.guide{margin-top:12px;padding:14px;border-radius:14px;border:1px dashed var(--line);font-family:var(--serif);font-size:1.15rem;line-height:1.5;white-space:pre-wrap;display:none}
+.guide.on{display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+/* Trò chơi nhỏ */
+.mini{margin:14px 0;padding:16px;border-radius:16px;background:var(--bg)}
+.mini h4{margin:0 0 6px;font-family:var(--serif);font-size:1.2rem}
+.bag{display:flex;flex-wrap:wrap;gap:8px;min-height:60px}
+.item{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:8px 12px;cursor:pointer;transition:transform .9s ease, opacity .9s ease}
+.item.gone{transform:translateY(-70px) rotate(-6deg);opacity:0;pointer-events:none}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.mc{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:10px;cursor:pointer;text-align:center}
+.mc.sel{border-color:var(--glow);box-shadow:0 0 0 3px color-mix(in srgb,var(--glow) 30%,transparent)}
+.mc.ok{border-color:var(--leaf);background:color-mix(in srgb,var(--leaf) 14%,var(--bg2));cursor:default}
+.mc small{display:block;color:var(--leaf);font-size:.8rem}
+.breath{display:grid;place-items:center;padding:10px 0}
+.orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,var(--glow),color-mix(in srgb,var(--glow) 20%,transparent) 70%);transform:scale(.6);transition:transform 4s ease-in-out;display:grid;place-items:center}
+.orb.in{transform:scale(1)}
+.breath p{margin-top:12px;font-family:var(--serif);font-size:1.25rem}
+.keyline{display:none;text-align:center;font-family:var(--serif);font-size:1.25rem}
+.keyline.on{display:block}
+.scene{width:100%;height:auto;border-radius:14px;display:block;background:#0e1022}
+.lamps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.lamps button{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:10px 4px;cursor:pointer}
+.lamps button[aria-pressed="true"]{background:var(--glow);color:#2a2100;border-color:var(--glow)}
+.contemp{font-family:var(--serif);font-size:1.15rem;line-height:1.5;margin-top:10px;min-height:3em}
+.flames{display:flex;justify-content:center;gap:60px;padding:10px 0}
+.flame{width:30px;height:46px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:var(--line);transition:background 1.4s ease, box-shadow 1.4s ease}
+.flame.lit{background:var(--glow);box-shadow:0 0 30px 10px color-mix(in srgb,var(--glow) 45%,transparent)}
+
+/* Hồi kết của mỗi hồi */
+.veil{position:fixed;inset:0;z-index:40;display:none;align-items:flex-end;justify-content:center;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.veil.on{display:flex}
+.sheet{max-width:560px;width:100%;max-height:calc(100% - env(safe-area-inset-top,0px) - 20px);overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:24px 22px;text-align:center}
+.sheet .petalwin svg{width:90px;height:auto}
+.teaser{font-family:var(--serif);font-size:1.35rem;line-height:1.45;margin:16px 0 8px;min-height:4em}
+.close-line{font-family:var(--serif);font-style:italic;color:var(--lotus);font-size:1.15rem;opacity:0;transition:opacity 1.2s ease}
+.close-line.on{opacity:1}
+.recap{text-align:left}
+.recap .ref{border-left:3px solid var(--lotus);padding:4px 0 4px 12px;margin:12px 0;font-family:var(--serif);font-size:1.1rem}
+.recap .ref small{display:block;font-family:var(--sans);color:var(--muted);font-size:.8rem}
+.compare{display:flex;justify-content:center;gap:28px;margin:12px 0}
+.compare div{font-family:var(--serif);font-size:2.4rem;font-weight:600;line-height:1}
+.compare small{display:block;font-family:var(--sans);font-size:.8rem;color:var(--muted);font-weight:400;margin-top:6px}
+footer.note{font-size:.82rem;color:var(--muted);text-align:center;margin-top:36px}
+
+.talk{display:flex;flex-direction:column;gap:12px;margin:4px 0 8px}
+.bub{display:flex;gap:10px;align-items:flex-end;max-width:100%}
+.bub .ava{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;background:color-mix(in srgb,var(--glow) 22%,var(--bg));border:1px solid var(--line)}
+.bub .say{background:var(--bg);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:10px 14px;font-family:var(--serif);font-size:1.2rem;line-height:1.45;min-width:0}
+.panel .bub .say,.mini .bub .say{background:var(--bg2)}
+.bub .who{display:block;margin-top:0;font-family:var(--sans);font-size:.75rem;font-weight:600;color:var(--lotus);margin-bottom:2px}
+.bub.pop{animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.gb > .bub{margin:6px 0 12px}
+.agecards{display:grid;gap:10px;margin:8px 0}
+.agecard{display:grid;grid-template-columns:48px 1fr;gap:4px 12px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 14px;cursor:pointer;align-items:center}
+.agecard[aria-pressed="true"]{border-color:var(--glow);box-shadow:0 0 0 3px color-mix(in srgb,var(--glow) 30%,transparent)}
+.agecard .ai{grid-row:span 2;font-size:2rem;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--glow) 18%,var(--bg2))}
+.agecard .at b{font-family:var(--serif);font-size:1.25rem;font-weight:600;margin-right:8px}
+.agecard .at small{color:var(--muted)}
+.agecard .ac{font-size:.88rem;color:var(--muted);line-height:1.4}
+.agecard .ac i{display:block;font-style:normal;color:var(--ink);font-weight:500}
+#preview{margin:16px 0 0;min-height:10px}
+.teaserwrap{margin:16px 0 8px;text-align:left}
+.teaserwrap .say{font-size:1.25rem}
+.keep{margin:0;padding-left:1.4em;font-family:var(--serif);font-size:1.2rem;line-height:1.6}
+#mapIntro{margin:8px 0 4px}
+#mapTools{justify-content:center;margin-top:22px}
+
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="An Vui">
+<link rel="icon" href="icons/favicon-32.png">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="dawn"></div><div class="fog"><span></span><span></span><span></span></div></div>
+<header class="bar">
+  <button class="brand" id="homeBtn" aria-label="Về bản đồ">Đường Về An Vui</button>
+  <div class="meter" aria-label="Ánh sáng"><div class="track"><div class="fill" id="meterFill"></div></div><small id="meterTxt">Ánh sáng 0%</small></div>
+</header>
+<main>
+  <section class="screen on" id="sWelcome">
+    <div class="hero">
+      <svg class="lamp" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><radialGradient id="hg"><stop offset="0" stop-color="#F2C14E" stop-opacity=".9"/><stop offset="1" stop-color="#F2C14E" stop-opacity="0"/></radialGradient></defs>
+        <circle class="halo" id="halo" cx="100" cy="92" r="30" fill="url(#hg)"/>
+        <path d="M100 66 C 91 80, 92 94, 100 100 C 108 94, 109 80, 100 66Z" fill="#F2C14E"/>
+        <path d="M60 120 C 70 108, 86 104, 100 112 C 114 104, 130 108, 140 120 C 128 136, 112 140, 100 140 C 88 140, 72 136, 60 120Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M78 118 C 86 112, 94 112, 100 116 C 106 112, 114 112, 122 118" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".6"/>
+        <path d="M84 140 L 80 156 L 120 156 L 116 140" fill="none" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <h1 class="title">Đường Về<br>An Vui</h1>
+      <p class="lede">Một xứ sở chìm trong sương, một người bạn đồng hành, bảy hồi truyện. Mỗi cửa bạn đi qua, sương trong lòng tan bớt một phần. Như chuyện kể rằng Đức Phật bước đi bảy bước, mỗi bước nở một đóa sen, hành trình này có bảy hồi, mỗi hồi một cánh sen nở trong lòng bạn.</p>
+      <p class="muted" style="font-size:.9rem">Dựa trên bài <a href="../hoc-phap/tu-buoc.html">Tự mình bước trên con đường</a> của <a href="../">Định Tâm Đường</a>.</p>
+      <div id="welcomeAction"></div>
+      <p class="who" id="whoLine"></p>
+    </div>
+  </section>
+
+  <section class="screen" id="sStart">
+    <h2 id="startTitle">Trước khi lên đường</h2>
+    <p class="muted">Chọn người bạn đồng hành hợp với mình. Câu chuyện, ví dụ và cách xưng hô sẽ đổi theo lựa chọn của bạn.</p>
+    <div class="panel">
+      <label class="field" for="nameIn">Bạn muốn được gọi là gì?</label>
+      <input type="text" id="nameIn" maxlength="40" autocomplete="nickname" placeholder="Tên hoặc biệt danh">
+      <label class="field">Giới tính</label>
+      <div class="chips" id="genderChips"></div>
+      <label class="field">Lứa tuổi và bạn đồng hành</label>
+      <div class="agecards" id="ageCards"></div>
+      <div id="preview"></div>
+      <label class="field">Điều gì đang nặng trong lòng bạn? <span class="muted">(không bắt buộc)</span></label>
+      <div class="chips" id="burdenChips"></div>
+      <div id="calmWrap">
+        <label class="field">Lòng bạn lúc này an đến đâu?</label>
+        <div class="scale" id="calmStart"></div>
+        <div class="scale-legend"><span>Rất rối</span><span>Rất an</span></div>
+      </div>
+      <div class="row" style="margin-top:22px"><button class="btn" id="startGo" disabled>Lên đường</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="sMap">
+    <h2 id="mapHello">Bản đồ của bạn</h2>
+    <div id="mapIntro"></div>
+    <div class="lotusbox" id="lotusBox"></div>
+    <div class="path" id="path"></div>
+    <div class="row" id="mapTools"></div>
+    <footer class="note">Câu chuyện được kể lại bằng lời đời thường, dựa trên tinh thần bộ Giáo Pháp Nhập Môn của tác giả Lý Tứ (lytu.vn) và bài Tự mình bước trên con đường của Định Tâm Đường.<br>Nếu lòng bạn đang quá nặng, hãy nói với một người thân tin cậy hoặc một chuyên gia, song song với hành trình này.</footer>
+  </section>
+
+  <section class="screen" id="sHoi"></section>
+  <section class="screen" id="sEnd"></section>
+</main>
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="veilTitle"><div class="sheet" id="sheet"></div></div>
+<script>
+/* ===================== NHÂN VẬT ĐỒNG HÀNH ===================== */
+const AGES = {
+  nhi:  { label:"Nhí", range:"7 đến 11 tuổi", comp:"Đom Đóm Lấp Lánh", icon:"✨",
+          T:"tớ", B:{nam:"cậu",nu:"cậu",khac:"cậu"},
+          bio:"Một chú đom đóm nhỏ xíu nhưng sáng ơi là sáng, thích đố vui và hay cười khúc khích.",
+          hello:"Chào {B}! {Tc} là Đom Đóm Lấp Lánh. Xứ Sương Mù tối lắm, nhưng có {T} soi đường rồi, {B} đừng sợ nhé!" },
+  teen: { label:"Tuổi teen", range:"12 đến 17 tuổi", comp:"Mèo Mây", icon:"🐈",
+          T:"tui", B:{nam:"bạn",nu:"bạn",khac:"bạn"},
+          bio:"Con mèo lười biết đi xuyên sương mù. Nói chuyện hơi lầy nhưng nhìn người cực chuẩn.",
+          hello:"Yo {N}! Tui là Mèo Mây, chuyên gia ngủ trưa và đi xuyên sương mù. Đường này hơi mờ, đi chung với tui cho vui hông?" },
+  tre:  { label:"Người trẻ", range:"18 đến 30 tuổi", comp:"Tiểu Lém", icon:"🧒",
+          T:"em", B:{nam:"anh",nu:"chị",khac:"bạn"},
+          bio:"Chú tiểu tinh nghịch, ham ăn chè, hay kể chuyện cười nhưng câu nào cũng có ý.",
+          hello:"Dạ chào {B} {N}! Em là Tiểu Lém, chú tiểu chùa trên đồi. Thầy sai em dẫn {B} qua Xứ Sương Mù. Đi thôi {B}, xong việc em được thưởng chè!" },
+  trung:{ label:"Trung niên", range:"31 đến 55 tuổi", comp:"Bác Lái Đò", icon:"🛶",
+          T:"tôi", B:{nam:"anh",nu:"chị",khac:"bạn"},
+          bio:"Người lái đò già trên con sông sương. Ít nói, kể chuyện chậm rãi, đôi khi pha trò rất duyên.",
+          hello:"Chào {B} {N}. Tôi chèo đò trên sông sương này bốn mươi năm rồi. Mời {B} lên đò, ta đi chậm thôi mà chắc." },
+  cao:  { label:"Tuổi vàng", range:"từ 56 tuổi", comp:"Bé Sen", icon:"🌸",
+          T:"cháu", B:{nam:"ông",nu:"bà",khac:"bác"},
+          bio:"Cô bé hàng xóm tám tuổi, lanh lợi, hay hỏi han và rất thích nghe người lớn kể chuyện.",
+          hello:"Dạ cháu chào {B} {N} ạ! Cháu là Bé Sen. Cô giáo bảo cháu tìm đường ra khỏi Xứ Sương Mù, mà cháu sợ đi một mình. {Bc} đi cùng cháu nhé?" }
+};
+const GENDERS = [["nam","Nam"],["nu","Nữ"],["khac","Không muốn nói"]];
+
+/* ===================== SÁU HỒI: PHẦN CHUNG ===================== */
+const HOI = [
+{ num:"Hồi thứ nhất", name:"Tấm bản đồ của anh Bờm",
+  couplet:["Lạc giữa phố đông, chạy theo người quên hỏi đích","Dừng chân bên suối, lữ khách tự hỏi lòng mình"],
+  lines:[
+    "{Tc} kể {B} nghe chuyện anh Bờm đau lưng nhé.",
+    "Anh Bờm đau lưng mấy năm trời. Nghe đồn trên phố có lớp “chữa lành” đông lắm, anh khăn gói đi liền, chẳng hỏi han gì.",
+    "Học miệt mài ba năm. Ngày tốt nghiệp, anh nhận được tấm bằng… cắt tóc, sơn móng. Còn cái lưng thì vẫn đau y như cũ! 😅",
+    "Nghe buồn cười nhỉ? Nhưng nhiều người đi tìm bình an cũng y như anh Bờm: chạy theo đám đông mà chưa hỏi mình đau ở đâu, mình thật sự cần gì.",
+    "Con đường mình sắp đi không có phép màu, cũng không đổi vận giùm ai. Nó chỉ dạy một điều: tự mình sống nhẹ nhàng, vui vẻ hơn, rồi giúp người khác cũng được như vậy.",
+    "Và phải đi từng bước, như đi học từ lớp một lên. Ai nhảy cóc ôm sách đại học thì chỉ thêm rối thôi."
+  ],
+  mini:null, petal:"Biết mình đi về đâu",
+  prompt:"Điều gì đang làm {B} mệt hay rối nhất dạo này? Nếu nó được gỡ ra, {B} muốn mình sống ra sao?",
+  task:"Hôm nay, trước mỗi việc lớn, hỏi nhanh một câu: việc này làm mình và người quanh mình nhẹ hơn hay nặng hơn?",
+  teaser:"Bản đồ giờ đã có đích. Nhưng {T} để ý thấy trên vai {B} có đeo một cái bị. To lắm, nặng lắm. {Bc} mang nó bao lâu rồi? Và bên trong… có những gì?",
+  close:"Muốn biết trong bị có gì, xem hồi sau sẽ rõ."
+},
+{ num:"Hồi thứ hai", name:"Ông Nhặt và cái bị rác",
+  couplet:["Kẻ vác bị lang thang, ngày nhặt rác khắp chợ","Người buông tay thong thả, đêm về ngủ ngon lành"],
+  lines:[
+    "Ở Xứ Sương Mù có ông Nhặt. Ông đeo một cái bị to tướng, đi đâu cũng cúi xuống nhặt.",
+    "Một câu chê: nhặt. Một cái liếc mắt: nhặt. Một tin đồn: nhặt luôn! Cái bị nặng tới mức ông đi khom cả lưng.",
+    "Tối về, ông đổ hết ra sàn, ngồi ngắm từng món: “Câu này người ta nói vậy là có ý gì đây…”. Thức tới khuya.",
+    "Sáng ra, ông lại xách ra quán nước khoe: “Hôm qua tôi nhặt được câu này hay lắm nè!”. Thế là rác được rải ra khắp xóm.",
+    "Nhặt rác mang về nhà, rồi đem rác đi rải khắp nơi. Người xưa gọi lối sống ấy là “điên đảo”: ngược hẳn với cách sống của người sáng suốt.",
+    "Bí quyết đơn giản thôi: không mang rác về nhà, cũng không xả rác ra đường. Chuyện đã qua thì để nó qua."
+  ],
+  mini:"bag", petal:"Đặt bị xuống",
+  prompt:"Món “rác” nào {B} đã mang trong bị lâu nhất? Nếu đặt nó xuống, {B} nghĩ mình sẽ thấy thế nào?",
+  task:"Tối nay trước khi ngủ, đếm xem hôm nay mình đã nhặt bao nhiêu món rác. Không tự trách, chỉ đếm thôi.",
+  teaser:"Bị đã nhẹ hơn rồi. Nhưng {T} vừa phát hiện trong người {B} có một nhân vật bí ẩn, chuyên nói thêm nói bớt, làm {B} giận oan, buồn oan suốt bao năm. Nhân vật đó là ai?",
+  close:"Muốn biết kẻ nói thêm nói bớt là ai, xem hồi sau sẽ rõ."
+},
+{ num:"Hồi thứ ba", name:"Ba cánh cửa và anh Phiên Dịch",
+  couplet:["Chữ nghĩa hiểu sai, càng đi càng lạc lối","Nhận mặt người nhà, lòng tự sáng như gương"],
+  lines:[
+    "Có người đọc câu tiếng Anh “I go to…” thành “Ai đi tu”, rồi cãi nhau ầm ĩ rằng mình hiểu đúng. Ha!",
+    "Hiểu sai một chữ là đi sai cả con đường. Nên hồi này {T} giới thiệu với {B} ba nhân vật sống ngay trong người mình.",
+    "Thứ nhất là Cánh Cửa: mắt, tai, mũi, lưỡi, làn da và cái đầu biết nghĩ. Sáu cánh cửa mở ra thế giới.",
+    "Thứ hai là Vị Khách: hình ảnh, âm thanh, mùi, vị, cái chạm, và những ý nghĩ ghé qua. Khách gõ cửa suốt ngày.",
+    "Thứ ba là anh Phiên Dịch: khách vừa bước qua cửa, anh đã lập tức “dịch” ra: cái này đẹp, cái kia đáng ghét, người này coi thường mình…",
+    "Khổ nỗi, anh Phiên Dịch rất hay dịch quá lời! Nhà Phật gọi ba nhân vật này là căn, trần và thức. Nhận mặt được họ, {B} sẽ thôi tin ngay mọi bản dịch."
+  ],
+  mini:"match", petal:"Nhận mặt anh Phiên Dịch",
+  prompt:"Kể một lần anh Phiên Dịch trong {B} dịch quá lời. Chuyện thật ra là gì?",
+  task:"Hôm nay, mỗi lần cảm xúc dâng lên, hỏi nhỏ: Cửa nào? Khách nào? Anh Phiên Dịch đang dịch gì vậy?",
+  teaser:"{Bc} đã nhận mặt được những người trong nhà. Nhưng có một chuyện lạ: bao năm qua {B} đi tìm bình an khắp nơi, mà chiếc chìa khóa có khi chưa bao giờ rời khỏi tay {B}…",
+  close:"Chìa khóa ấy nằm ở đâu, xem hồi sau sẽ rõ."
+},
+{ num:"Hồi thứ tư", name:"Chiếc chìa khóa trong tay",
+  couplet:["Chìa khóa trong tay, cả đời tìm ngoài ngõ","Ngồi xuống thở đều, mở tay thấy cửa nhà"],
+  lines:[
+    "Sáng nay {T} thấy một người lục tung cả nhà tìm chìa khóa xe. Lật gối, lục tủ, mắng cả con mèo.",
+    "Mười lăm phút sau mới phát hiện: chìa khóa đang nằm trong… chính tay mình! 🗝️",
+    "Bình an cũng y như vậy. Nó vốn ở sẵn trong mình. Chỉ vì mình cuống lên, tự dựng chuyện trong đầu, nên tưởng là mất.",
+    "Có hai thứ cần giữ: An và Ổn. An là ở bên trong: đừng tự vẽ thêm chuyện trong đầu. Ổn là ở bên ngoài: đừng đòi mọi người, mọi việc phải theo ý mình.",
+    "Muốn tìm lại chìa khóa thì đừng chạy thêm nữa. Ngồi xuống, thở vài hơi, rồi mở bàn tay ra nhìn."
+  ],
+  mini:"breath", petal:"Mở bàn tay",
+  prompt:"Điều gì đang làm {B} bất an nhất lúc này? Trong đó phần nào là chuyện thật, phần nào là “lỡ như” do mình tự vẽ ra?",
+  task:"Mỗi khi bất an, dừng lại ba hơi thở và hỏi: Mình đang tự vẽ thêm chuyện gì? Mình đang đòi điều gì phải theo ý mình?",
+  teaser:"Lòng {B} đã yên hơn rồi. Nhưng {T} để ý: thỉnh thoảng {B} vẫn bị giật đi đâu đó, nhanh như có ai kéo. Hình như trên mũi {B} có… mấy sợi dây?",
+  close:"Ai đang cầm dây, xem hồi sau sẽ rõ."
+},
+{ num:"Hồi thứ năm", name:"Năm sợi dây xỏ mũi", couplet:["Trâu bị xỏ mũi, cả đời theo dây đi mãi", "Người nhìn ra dây, một bước đã thong dong"], lines:["Ở Xứ Sương Mù có một chú trâu to khỏe, sừng cong, kéo cày giỏi nhất làng.", "Vậy mà một đứa trẻ cầm sợi dây nhỏ xíu cũng dắt chú đi đâu tùy thích. Vì sao? Vì sợi dây xỏ qua mũi.", "Người cũng có những sợi dây như thế. Ai nắm được dây là kéo được mình: một lời khen, một món hời, một câu khích, một nỗi sợ.", "Nhà Phật gọi chúng là kiết sử. Năm sợi quen nhất: Tham (muốn nữa), Sân (giận ghét), Si (mê mờ, thấy không rõ), Mạn (so hơn thua, cả tự ti cũng là so) và Nghi (ngờ vực mà không chịu tìm hiểu).", "Đêm thành đạo, quân Ma kéo tới quấy Đức Phật cũng chính là mấy sợi dây này: thèm muốn, chán nản, sợ hãi, nghi ngờ, danh lợi, tự cao.", "Ngài không vật lộn với chúng. Ngài nhìn chúng rõ tới mức chúng hết sức kéo. Bí quyết là: gọi đúng tên sợi dây ngay lúc nó đang kéo."], mini:"rope", petal:"Gọi tên sợi dây", prompt:"Sợi dây nào hay kéo {B} đi nhất? Lần gần nhất nó kéo, chuyện gì đã xảy ra?", task:"Hôm nay, mỗi lần thấy mình bị kéo, gọi nhỏ tên nó: “À, tham đây”, “À, mạn đây”. Chỉ gọi tên, chưa cần sửa.", teaser:"Đêm nay ở Xứ Sương Mù cúp điện. Trong góc bếp có một thứ gì đó cuộn tròn… Ai thấy cũng hét lên. {Bc} có dám lại gần cùng {T} không?",   close:"Thứ cuộn tròn ấy là gì, xem hồi sau sẽ rõ."
+},
+{ num:"Hồi thứ sáu", name:"Sợi dây hay con rắn",
+  couplet:["Đêm tối ngỡ rắn, run sợ suốt bao mùa","Thắp đèn soi kỹ, hóa ra sợi dây phơi"],
+  lines:[
+    "Đêm cúp điện, một người thấy trong góc bếp có con gì cuộn tròn. Rắn! Người ấy hét lên, leo tót lên ghế, run cầm cập suốt nửa tiếng.",
+    "Rồi có điện. Hóa ra… đó là sợi dây phơi đồ rớt xuống. 🙈",
+    "Từ lúc thấy rõ, chẳng ai còn sợ sợi dây ấy nữa. Không cần đánh, không cần đuổi. Chỉ cần ánh sáng.",
+    "Trong lòng mỗi người cũng có những “con rắn” như thế. Muốn thấy rõ, hãy rọi đèn vào bốn chỗ: thân thể, cảm giác, tâm trạng, và những ý niệm, quan niệm mình đang ôm chặt.",
+    "Nhà Phật gọi bốn chỗ này là Tứ Niệm Xứ. Nghe thì to tát, nhưng bắt đầu chỉ là: ngồi yên, nhìn kỹ, đừng vội phán xét."
+  ],
+  mini:"lamp", petal:"Thắp đèn",
+  prompt:"Có “con rắn” nào trong đời {B} mà khi soi kỹ có thể chỉ là sợi dây? Viết về nó nhé.",
+  task:"Mỗi ngày dành vài phút ngồi yên, lần lượt nhìn vào thân thể, cảm giác, tâm trạng và những điều mình đang “chắc chắn”. Chỉ nhìn, không sửa.",
+  teaser:"Đèn trong {B} đã sáng. Nhưng {T} vừa nghe tiếng ai đó khóc trong sương, ngay gần đây thôi. Có người vẫn đang đứng trên ghế, run sợ một sợi dây…",
+  close:"{Bc} sẽ làm gì với ngọn đèn của mình, xem hồi cuối sẽ rõ."
+},
+{ num:"Hồi thứ bảy", name:"Ngọn đèn truyền tay",
+  couplet:["Một đèn soi một nhà, đường về chưa trọn","Đèn truyền thành muôn ngọn, sáng cả dặm dài"],
+  lines:[
+    "Đèn trong {B} sáng thật rồi đó. {Tc} nhìn là thấy liền!",
+    "Nhưng nhìn quanh xem: còn bao người vẫn đang đứng trên ghế, run sợ sợi dây trong bóng tối của họ.",
+    "Họ không dở đâu. Họ chỉ chưa có đèn, giống {B} lúc mới bắt đầu thôi.",
+    "Thương người không phải là giảng cho họ một bài thật dài, cũng không phải ôm hết chuyện của họ vào mình.",
+    "Mà là ngồi cạnh, lắng nghe, rồi khẽ khàng thắp cho họ một ngọn đèn theo cách họ dễ đón nhận.",
+    "Điều kỳ diệu là: đèn của {B} chẳng tối đi chút nào khi thắp cho người khác."
+  ],
+  mini:"pass", petal:"Truyền đèn",
+  prompt:"Hôm nay {B} sẽ mang chút nhẹ nhõm đến cho ai, bằng một việc nhỏ cụ thể nào?",
+  task:"Làm một việc nhỏ để một người bên cạnh nhẹ lòng hơn, và không kể công.",
+  teaser:null, close:null
+}
+];
+
+/* Câu đố chung cho hồi thứ năm (người trẻ, trung niên, tuổi vàng) */
+const Q5 = { q:"Trong chuyện vừa rồi, điều gì làm nỗi sợ tan đi?", opts:[
+  ["Thắng được “con rắn”, cãi cho bằng được.",0,"Làm gì có con rắn nào để thắng! Thử lại nhé."],
+  ["Nhìn cho rõ chuyện thật đang xảy ra.",1,"Đúng vậy. Không cần chiến đấu với nỗi sợ, chỉ cần thấy đúng. Thấy đúng rồi, sợ tự tan."],
+  ["Né thật xa, không nhắc tới nữa.",0,"Né tránh thì “con rắn” vẫn nằm đó chờ dịp. Thử lại nhé."]]};
+
+/* ===================== PHẦN RIÊNG THEO LỨA TUỔI ===================== */
+const AGE_CONTENT = {
+nhi:[
+ { scene:["Giờ ra chơi, bạn Bin khoe: “Tớ học vẽ để tranh tớ đẹp nhất lớp, để ai cũng phải khen tớ!”"],
+   quiz:{q:"Theo cậu, tấm bản đồ của Bin có đúng hướng không?",opts:[
+     ["Đúng rồi, được khen là vui nhất!",0,"Được khen thì vui thật. Nhưng nếu chỉ vẽ để được khen, hôm nào không ai khen là Bin buồn thiu. Thử lại nhé!"],
+     ["Bin nên vẽ vì thấy vui khi vẽ, và vẽ tặng người khác cho họ vui.",1,"Đúng rồi! Niềm vui nằm ngay trong việc mình làm thì chẳng ai lấy đi được."],
+     ["Bin nên bỏ vẽ luôn cho đỡ mệt.",0,"Ôi không, vẽ là việc vui mà! Chỉ cần đổi lý do thôi. Thử lại nhé!"]]},
+   prompt:"Điều gì làm cậu buồn hay lo nhất dạo này? Nếu nó biến mất, cậu sẽ làm gì vui nhất?",
+   task:"Hôm nay, trước khi chơi hay làm bài, hỏi mình: việc này làm mình và mọi người vui hơn không?" },
+ { bag:["Bạn chê tranh mình xấu","Bị cô nhắc tên trước lớp","Bạn không cho chơi chung","Sợ mai kiểm tra","Bị anh chị trêu"],
+   scene:["Giờ ra chơi, Tũn bảo cậu: “Chạy chậm như rùa!”. Về nhà, cậu cứ nghĩ mãi câu đó, ăn cơm cũng không ngon."],
+   quiz:{q:"Tối nay, cậu làm gì với câu nói ấy?",opts:[
+     ["Mai trêu lại Tũn cho bõ tức.",0,"Vậy là mang rác đi rải tiếp rồi! Thử lại nhé."],
+     ["Nằm nghĩ cả đêm xem vì sao Tũn ghét mình.",0,"Thế là đổ rác ra sàn ngồi ngắm rồi! Thử lại nhé."],
+     ["Kể với bố mẹ là mình buồn cho nhẹ lòng, rồi thả câu đó đi, ngủ thật ngon.",1,"Tuyệt! Kể với người thương để lòng nhẹ, rồi đặt rác xuống. Câu nói đó chỉ nói có một lần thôi."]]},
+   prompt:"Món rác nào cậu mang trong bị lâu nhất? Đặt nó xuống thì cậu thấy sao?",
+   task:"Tối nay trước khi ngủ, đếm xem hôm nay mình nhặt mấy món rác. Rồi thổi phù một cái cho chúng bay đi!" },
+ { scene:["Cậu nghe mẹ gọi to: “Con ơiii!”. Anh Phiên Dịch trong đầu cậu dịch ngay: “Chết rồi, mẹ sắp mắng!”","Hóa ra mẹ gọi ra ăn bánh. 🍰"],
+   quiz:{q:"Trong chuyện này, “tiếng mẹ gọi” là ai trong ba nhân vật?",opts:[
+     ["Cánh Cửa",0,"Cánh cửa là cái tai của cậu đó. Thử lại nhé!"],
+     ["Vị Khách",1,"Đúng rồi! Tiếng gọi là vị khách. Còn “mẹ sắp mắng” là do anh Phiên Dịch tự nghĩ ra."],
+     ["Anh Phiên Dịch",0,"Anh Phiên Dịch là người nghĩ ra câu “mẹ sắp mắng”. Thử lại nhé!"]]},
+   prompt:"Có lần nào anh Phiên Dịch trong đầu cậu dịch sai không? Kể lại xem nào!",
+   task:"Hôm nay khi thấy giận hay sợ, hỏi nhỏ: “Anh Phiên Dịch ơi, anh có dịch quá lời không đó?”" },
+ { scene:["Mai kiểm tra Toán, cậu lo đến mức không ăn nổi cơm. Đầu cứ nghĩ: “Lỡ điểm kém, lỡ bạn cười…”"],
+   quiz:{q:"Chiếc chìa khóa trong tay cậu là gì?",opts:[
+     ["Xin mẹ cho nghỉ học mai.",0,"Trốn đi thì nỗi lo vẫn đứng chờ ở đó. Thử lại nhé."],
+     ["Thở chậm ba hơi, nhớ là mình đã ôn bài, rồi làm hết sức thôi.",1,"Đúng rồi! Những chữ “lỡ…” là chuyện chưa xảy ra. Chìa khóa là hơi thở và việc mình đang làm."],
+     ["Bắt cả lớp phải điểm kém giống mình.",0,"Haha, đòi mọi thứ theo ý mình là mất “Ổn” rồi! Thử lại nhé."]]},
+   prompt:"Điều gì làm cậu lo nhất? Phần nào là chuyện thật, phần nào là “lỡ như” do mình tưởng tượng?",
+   task:"Mỗi khi lo, đặt tay lên bụng, thở ba hơi thật chậm, rồi mở bàn tay ra: chìa khóa đây rồi!" },
+ { scene:["Bạn Tũn có hộp bút mới có cả đèn. Cậu về nằng nặc đòi mẹ mua cái y hệt, mẹ chưa mua là giận dỗi cả buổi."],
+   quiz:{q:"Sợi dây nào đang kéo cậu?",opts:[["Sợi Tham kéo trước: thấy bạn có là muốn có bằng được. Rồi sợi Sân kéo sau khi không được.", 1, "Đúng rồi! Tham kéo trước, Sân kéo sau. Nhìn ra dây là bớt bị kéo."], ["Chẳng có dây nào, hộp bút đó đẹp thật mà.", 0, "Hộp bút đẹp thật. Nhưng giận dỗi cả buổi là có dây kéo rồi đó. Thử lại nhé!"], ["Tại mẹ không mua chứ.", 0, "Mẹ đâu có cầm dây! Dây nằm ở chỗ mình muốn mãi. Thử lại nhé."]]},
+   prompt:"Hôm nay có lúc nào cậu thấy mình bị “kéo” đi không? Kể lại xem nào!",
+   task:"Mỗi lần thấy mình đòi bằng được, nói nhỏ: “A, sợi Tham!”, rồi hít một hơi thật sâu." },
+ { scene:["Tối đi ngủ, cậu thấy cái bóng trên tường giống y con quái vật. Tim đập thình thịch!"],
+   quiz:{q:"Cách nào giúp cậu hết sợ?",opts:[
+     ["Trùm chăn kín mít, không dám nhìn.",0,"Trốn thì con “quái vật” vẫn ở trong đầu. Thử lại nhé."],
+     ["Bật đèn lên, nhìn kỹ xem cái bóng là của cái gì.",1,"Đúng rồi! Hóa ra là cái áo treo trên móc. Ánh sáng làm nỗi sợ biến mất."],
+     ["Hét thật to cho quái vật sợ.",0,"Hét to chỉ làm cả nhà giật mình thôi! Thử lại nhé."]]},
+   prompt:"Cậu từng sợ điều gì, rồi sau đó thấy hóa ra nó không đáng sợ như mình nghĩ?",
+   task:"Mỗi tối, nằm yên một phút: cảm nhận cơ thể, cảm giác, ý nghĩ đang có. Chỉ nhìn thôi, như nhìn mây bay." },
+ { scene:["Bạn Na ngồi một mình ở góc lớp, mắt đỏ hoe."],
+   quiz:{q:"Cậu sẽ truyền đèn cho Na thế nào?",opts:[
+     ["Bảo Na: “Khóc gì mà khóc, nhè quá!”",0,"Ôi, vậy là thổi tắt đèn của bạn rồi. Thử lại nhé."],
+     ["Ngồi cạnh Na, hỏi nhỏ: “Cậu sao thế? Tớ ngồi đây với cậu nhé.”",1,"Tuyệt vời! Đôi khi ngọn đèn chỉ là có ai đó ngồi cạnh mình."],
+     ["Kể cho cả lớp biết Na đang khóc.",0,"Vậy là mang chuyện buồn của bạn đi rải rồi. Thử lại nhé."]]},
+   prompt:"Hôm nay cậu sẽ làm gì để một người vui hơn? Viết tên người đó và việc cậu sẽ làm nhé.",
+   task:"Làm một việc tốt nhỏ cho ai đó hôm nay, và giữ bí mật, không khoe." }
+],
+teen:[
+ { scene:["Đứa bạn thân bảo: “Tao tìm hiểu đạo Phật để có cái aura bình thản, đăng story cho ngầu.”"],
+   quiz:{q:"Theo bạn, bản đồ của nó lệch chỗ nào?",opts:[
+     ["Chẳng lệch gì, ngầu là được.",0,"Ngầu vài hôm rồi thôi. Bình an mà chỉ để khoe thì hết like là hết bình an. Thử lại nha."],
+     ["Lệch mục tiêu: tìm thứ để người khác thấy, thay vì thứ giúp mình nhẹ lòng thật.",1,"Chuẩn! Bình an thật thì không cần ai thấy, mà ai ở gần cũng cảm được."],
+     ["Phải đọc hết kinh sách mới đủ ngầu.",0,"Đọc nhiều mà sai hướng thì như học sinh lớp sáu ôm sách đại học, chỉ thêm rối. Thử lại nha."]]},
+   task:"Hôm nay, trước khi lướt mạng, hỏi nhanh: cái này làm mình nhẹ hơn hay nặng hơn?" },
+ { bag:["Comment cà khịa trên mạng","Bị so với “con nhà người ta”","Điểm kém bài kiểm tra","Nhóm bạn đi chơi không rủ","Người ấy “seen” không rep"],
+   scene:["Bạn đăng ảnh, có đứa comment: “Nhìn sương sương mà cũng đăng 🤡”.","Bạn chụp màn hình gửi cả nhóm chat để cùng bàn tán…"],
+   quiz:{q:"Cách nào là “không hốt rác, không xả rác”?",opts:[
+     ["Chụp màn hình gửi cả nhóm, cùng nhau “xử” đứa đó.",0,"Đây là xả rác ra đường, rác còn nhân bản thêm nữa. Thử lại nha."],
+     ["Đọc lại comment đó hai chục lần cho thấm.",0,"Đổ rác ra sàn ngồi ngắm rồi! Thử lại nha."],
+     ["Thấy rồi để nó trôi qua, xóa hoặc chặn nếu cần, rồi đi làm việc mình thích.",1,"Chuẩn bài! Comment đó chỉ được viết một lần. Đừng để nó sống trong đầu mình cả tuần."]]},
+   task:"Tối nay đếm số món rác đã nhặt trong ngày. Không tự trách, chỉ đếm, rồi úp điện thoại xuống đi ngủ." },
+ { scene:["Bạn nhắn một tin thật dài. Người ấy rep đúng hai chữ: “ok”.","Anh Phiên Dịch dịch ngay: “Người ta chán mình rồi.” Thật ra người ấy đang chạy xe. 🛵"],
+   quiz:{q:"Chữ “ok” trong tin nhắn là ai trong ba nhân vật?",opts:[
+     ["Cánh Cửa",0,"Cánh cửa là đôi mắt đọc tin nhắn. Thử lại nha."],
+     ["Vị Khách",1,"Chuẩn! “ok” chỉ là vị khách. “Chán mình rồi” là bản dịch tự chế của anh Phiên Dịch."],
+     ["Anh Phiên Dịch",0,"Anh Phiên Dịch là người dịch “ok” thành “chán mình rồi”. Thử lại nha."]]} },
+ { scene:["Mai thi học kỳ. Bạn ngồi lướt điện thoại cả tiếng vì lo quá không học nổi. Càng lướt càng lo."],
+   quiz:{q:"Chìa khóa trong tay bạn là gì?",opts:[
+     ["Lướt tiếp cho quên đi.",0,"Lướt là chạy ra ngoài tìm chìa khóa đó. Thử lại nha."],
+     ["Úp điện thoại, thở ba hơi, chọn một phần nhỏ để học ngay bây giờ.",1,"Chuẩn! Nỗi lo nằm ở ngày mai, còn chìa khóa nằm ở việc nhỏ ngay bây giờ."],
+     ["Đòi thầy cô phải cho đề dễ.",0,"Đòi mọi thứ theo ý mình là mất “Ổn” rồi. Thử lại nha."]]} },
+ { scene:["Đứa bạn đăng điểm thi cao hơn bạn nửa điểm. Bạn vào bình luận “ăn may thôi”, rồi ngồi so từng môn tới khuya."],
+   quiz:{q:"Hai sợi dây nào đang kéo bạn?",opts:[["Mạn và Sân: so hơn thua, thua thì khó chịu, buông lời khịa.", 1, "Chuẩn! So sánh là Mạn, khó chịu là Sân. Gọi được tên là gỡ được một nửa."], ["Không sao, cạnh tranh lành mạnh mà.", 0, "Cạnh tranh lành mạnh thì đâu cần khịa người ta. Thử lại nha."], ["Tham, vì muốn điểm cao.", 0, "Muốn học giỏi chưa hẳn là dây. Dây là lúc mình không yên vì người khác hơn mình. Thử lại nha."]]},
+   prompt:"Trên mạng xã hội, sợi dây nào hay kéo bạn nhất?",
+   task:"Hôm nay, trước khi bình luận dưới bài của ai, hỏi mình: sợi dây nào đang cầm tay mình gõ phím?" },
+ { scene:["Bạn chắc mẩm cả lớp đang nói xấu mình, vì vừa bước vào là thấy tụi nó cười rần rần.","Hóa ra tụi nó đang xem clip con mèo té ghế. 😹"],
+   quiz:{q:"Nỗi sợ tan đi nhờ đâu?",opts:[
+     ["Nhờ cãi nhau thắng tụi nó.",0,"Đâu có con rắn nào để thắng! Thử lại nha."],
+     ["Nhờ nhìn rõ chuyện thật sự đang xảy ra.",1,"Chuẩn! Ánh sáng là thấy đúng. Thấy đúng thì sợ tự tan."],
+     ["Nhờ tránh mặt cả lớp luôn.",0,"Né thì nỗi sợ vẫn ở đó chờ dịp. Thử lại nha."]]},
+   task:"Mỗi ngày dành ba phút không điện thoại: cảm nhận cơ thể, cảm giác, ý nghĩ, và những câu “chắc chắn là…” trong đầu." },
+ { scene:["Đứa bạn trong nhóm dạo này ít nói, hay đăng mấy câu buồn buồn lúc nửa đêm."],
+   quiz:{q:"Bạn truyền đèn thế nào?",opts:[
+     ["Comment “drama quá” cho nó tỉnh.",0,"Vậy là dập đèn của bạn ấy rồi. Thử lại nha."],
+     ["Nhắn riêng: “Dạo này ổn không? Có gì kể tui nghe nha”, rồi lắng nghe.",1,"Chuẩn! Một tin nhắn đúng lúc có thể là ngọn đèn. Nếu bạn ấy nhắc tới chuyện làm hại bản thân, hãy báo ngay cho người lớn tin cậy nha."],
+     ["Kệ, chuyện của nó.",0,"Kệ thì đèn của bạn chẳng tới được ai. Thử lại nha."]]},
+   task:"Làm một việc nhỏ cho ai đó vui hơn hôm nay, và không đăng lên mạng." }
+],
+tre:[
+ { scene:["Đồng nghiệp rủ {B}: “Đi khóa thiền ba ngày đi, nghe nói về là tăng ca không mệt, sếp mắng không đau, lương tự tăng!”"],
+   quiz:{q:"Theo {B}, tấm bản đồ này lệch chỗ nào?",opts:[
+     ["Chẳng lệch, thiền mà, kiểu gì cũng tốt.",0,"Mong phép màu thì ba ngày sau về dễ hụt hẫng lắm {B} ạ. Thử lại nha."],
+     ["Lệch mục tiêu: mong phép màu, thay vì học cách nhìn đời để tự nhẹ lòng.",1,"Chuẩn rồi {B}! Con đường này không đổi hoàn cảnh giùm mình. Nó đổi cách mình đứng trong hoàn cảnh."],
+     ["Phải đi khóa ba mươi ngày mới đủ.",0,"Dài hay ngắn không quan trọng bằng đi đúng hướng. Thử lại nha."]]} },
+ { bag:["Câu sếp chê trước cả phòng","Lương bạn cùng khóa cao hơn","Tin nhắn của người cũ","Deadline tuần sau","Lời bố mẹ hối chuyện cưới"],
+   scene:["Họp sáng, sếp phán: “Làm vậy mà cũng nộp à?”.","Trưa {B} kể cả phòng, tối kể người yêu, đêm nằm soạn sẵn bài cãi lại trong đầu."],
+   quiz:{q:"Cách nào là “không hốt rác”?",opts:[
+     ["Đăng status bóng gió về “những người sếp độc hại”.",0,"Xả rác ra đường rồi {B} ơi. Thử lại nha."],
+     ["Ghi lại phần góp ý có ích để sửa, còn giọng điệu khó nghe thì để nó ở lại phòng họp.",1,"Chuẩn! Lấy phần dùng được, bỏ phần rác lại. Câu nói chỉ diễn ra một lần thôi."],
+     ["Nằm soạn bài cãi lại tới hai giờ sáng.",0,"Đổ rác ra sàn ngồi ngắm rồi. Thử lại nha."]]} },
+ { scene:["{Bc} thấy bạn thân đăng ảnh đi Đà Lạt với nhóm khác, không rủ mình. Anh Phiên Dịch dịch ngay: “Mình bị cho ra rìa rồi.”","Thật ra đó là chuyến đi do công ty bạn ấy tổ chức."],
+   quiz:{q:"Tấm ảnh trên mạng là ai trong ba nhân vật?",opts:[
+     ["Cánh Cửa",0,"Cánh cửa là đôi mắt của {B}. Thử lại nha."],
+     ["Vị Khách",1,"Chuẩn! Tấm ảnh chỉ là vị khách. “Bị cho ra rìa” là bản dịch của anh Phiên Dịch."],
+     ["Anh Phiên Dịch",0,"Anh Phiên Dịch là giọng nói “mình bị bỏ rơi”. Thử lại nha."]]} },
+ { scene:["Gửi CV cho công ty mơ ước một tuần rồi chưa thấy hồi âm. {Bc} mở email bốn chục lần một ngày."],
+   quiz:{q:"Chìa khóa trong tay {B} là gì?",opts:[
+     ["Mở email thêm bốn chục lần nữa.",0,"Chạy ra ngoài tìm chìa khóa đó {B}. Thử lại nha."],
+     ["Hỏi mình: mình đang lấy chuyện này làm cả giá trị bản thân đến mức nào? Rồi làm tiếp việc trong tầm tay.",1,"Chuẩn! Kết quả nằm ngoài tay mình, còn bình an thì đang nằm trong tay."],
+     ["Kết luận mình vô dụng.",0,"Anh Phiên Dịch lại dịch quá lời rồi. Thử lại nha."]]} },
+ { scene:["Một tài khoản lạ nhắn: “Cơ hội đầu tư lãi 30% mỗi tháng, chỉ còn 3 suất, cả nhóm đều vào rồi.” {Bc} thấy tim đập nhanh, sợ lỡ mất."],
+   quiz:{q:"Những sợi dây nào đang bị nắm?",opts:[["Tham và Si: thấy lãi to là muốn, gấp gáp nên không kịp nhìn rõ.", 1, "Đúng rồi. Kẻ lừa đảo nào cũng giỏi nắm hai sợi này: lòng tham và sự vội vàng. Gọi được tên là thoát."], ["Không có dây nào, chỉ là thông tin đầu tư.", 0, "Lãi 30% mỗi tháng, chỉ còn 3 suất… đó chính là cách người ta kéo dây. Thử lại nhé."], ["Nghi, vì mình hơi ngờ ngợ.", 0, "Ngờ ngợ rồi đi kiểm tra là sáng suốt, không phải dây. Dây là cái đang kéo mình chuyển tiền. Thử lại nhé."]]},
+   prompt:"Gần đây có ai, hay quảng cáo nào, suýt nắm được sợi dây của {B} không? Sợi nào?",
+   task:"Hôm nay, gặp lời mời nào gấp gáp (“chỉ còn hôm nay”, “sắp hết suất”), để qua một đêm rồi mới quyết." },
+ { scene:["{Bc} tin chắc người yêu sắp chia tay vì dạo này nhắn ít hẳn.","Hóa ra người ấy đang ôn thi chứng chỉ, sợ {B} lo nên không kể."], quiz:Q5 },
+ { scene:["Đứa em ở quê nhắn cho {B}: “Lên thành phố mệt quá, muốn bỏ hết về.”"],
+   quiz:{q:"{Bc} truyền đèn thế nào?",opts:[
+     ["Giảng một tràng: “Đời ai chẳng khổ, cố lên!”",0,"Nghe xong em càng thấy cô đơn hơn đó {B}. Thử lại nha."],
+     ["Gọi điện, nghe em kể hết, rồi chia sẻ điều đã giúp mình qua giai đoạn tương tự.",1,"Chuẩn! Lắng nghe trước, thắp đèn sau."],
+     ["Gánh hết, bảo em cứ nghỉ việc, mình nuôi.",0,"Ôm hết thì cả hai cùng nặng. Thử lại nha."]]} }
+],
+trung:[
+ { scene:["Chị hàng xóm đi lễ khắp các chùa, cầu cho con đỗ đại học, chồng thăng chức, buôn bán có lời."],
+   quiz:{q:"Theo {B}, nếu chỉ đi lễ vì những điều ấy thì lệch ở đâu?",opts:[
+     ["Không lệch, ai chẳng cầu mong cho gia đình.",0,"Mong cho gia đình là thương. Nhưng nếu chỉ đi cầu, ta trao hết hạnh phúc của mình cho may rủi. Thử lại nhé."],
+     ["Lệch mục tiêu: tìm điều con đường này không hứa, mà quên điều nó trao là cách sống an vui ngay trong nhà mình.",1,"Đúng vậy. Con đỗ hay trượt, lòng mình vẫn có thể vững. Đó mới là món quà thật."],
+     ["Phải đi nhiều chùa hơn nữa.",0,"Đi nhiều mà sai hướng thì càng đi càng mỏi. Thử lại nhé."]]} },
+ { bag:["Lời bóng gió của họ hàng","Tiền trả góp tháng sau","Con cãi lại một câu","Bạn học cũ giàu hơn mình","Kết quả khám sức khỏe"],
+   scene:["Bữa giỗ, một người họ hàng nói: “Bằng tuổi mà người ta nhà lầu xe hơi, còn nhà này…”.","Về nhà, {B} cằn nhằn cả tuần với người trong nhà."],
+   quiz:{q:"Cách nào là “không hốt rác”?",opts:[
+     ["Để dành, lần giỗ sau nói lại cho bõ.",0,"Vậy là cất rác để dành đi rải. Thử lại nhé."],
+     ["Hiểu đó là câu nói của người ấy, không phải thước đo nhà mình, rồi để nó lại ở bữa giỗ.",1,"Đúng vậy. Câu nói chỉ diễn ra một lần, đừng để nó ăn cơm cùng nhà mình cả tuần."],
+     ["Ép cả nhà làm thêm cho bằng người ta.",0,"Đó là mang rác về rồi bắt cả nhà cùng vác. Thử lại nhé."]]} },
+ { scene:["Con đi học về, đóng cửa phòng cái rầm. Anh Phiên Dịch trong {B} dịch ngay: “Nó hỗn với mình.”","Thật ra con vừa bị bạn bắt nạt ở trường."],
+   quiz:{q:"Tiếng đóng cửa là ai trong ba nhân vật?",opts:[
+     ["Cánh Cửa",0,"Cánh cửa là đôi tai của {B}. Thử lại nhé."],
+     ["Vị Khách",1,"Đúng vậy. Tiếng đóng cửa chỉ là vị khách. “Nó hỗn” là bản dịch. Hỏi han trước khi tin bản dịch, có khi cứu được cả một ngày của con."],
+     ["Anh Phiên Dịch",0,"Anh Phiên Dịch là giọng nói “nó hỗn với mình”. Thử lại nhé."]]} },
+ { scene:["Công ty sắp cắt giảm nhân sự, tin đồn khắp nơi. {Bc} mất ngủ cả tuần dù danh sách còn chưa có."],
+   quiz:{q:"Chìa khóa trong tay {B} là gì?",opts:[
+     ["Dò hỏi khắp nơi xem ai bị cắt.",0,"Càng dò càng thêm rác. Thử lại nhé."],
+     ["Thở chậm lại, tách chuyện thật với chuyện “lỡ như”, rồi chuẩn bị những gì trong tầm tay.",1,"Đúng vậy. Chuẩn bị là việc của bàn tay, còn lo trước là việc của anh Phiên Dịch."],
+     ["Trách người nhà không chịu kiếm thêm.",0,"Đi tìm lỗi chỉ thêm một món rác. Thử lại nhé."]]} },
+ { scene:["Trong nhóm Zalo họ hàng, có người chia sẻ clip nói nếu không cúng giải hạn đầu năm thì cả nhà gặp nạn. Ai cũng hối nhau chuyển tiền."],
+   quiz:{q:"Sợi dây nào đang bị nắm?",opts:[["Nỗi sợ kéo theo sợi Si: sợ quá nên tin, không kịp xét lời ấy có căn cứ không.", 1, "Đúng vậy. Ai nắm được nỗi sợ của mình là dắt được mình đi. Điều gì làm tâm thêm sợ, thêm mê, thì nên dừng lại xét kỹ."], ["Không chuyển thì mất lòng họ hàng.", 0, "Đó lại là một sợi dây khác: sợ mất lòng. Thử lại nhé."], ["Từ nay nghi hết mọi thầy, mọi chùa.", 0, "Nghi tất cả mà không tìm hiểu cũng là một sợi dây. Cần xét kỹ, không phải gạt bỏ hết. Thử lại nhé."]]},
+   prompt:"Nỗi sợ nào trong {B} dễ bị người khác nắm nhất?",
+   task:"Lần tới nghe một lời đe dọa nhân danh tâm linh, hỏi ba câu: Ai được lợi? Có căn cứ gì? Nếu mình không làm, điều tệ nhất thật sự là gì?" },
+ { scene:["Thấy tim đập nhanh vài lần, {B} đọc trên mạng rồi tin chắc mình mắc bệnh nặng. Cả nhà lo theo.","Đi khám, bác sĩ bảo do thiếu ngủ và uống quá nhiều cà phê. ☕"], quiz:Q5 },
+ { scene:["Mẹ già ở quê gọi điện, kể đi kể lại mấy chuyện cũ, giọng buồn buồn."],
+   quiz:{q:"{Bc} truyền đèn thế nào?",opts:[
+     ["Bảo mẹ: “Con bận lắm, mẹ kể chuyện đó mãi.”",0,"Mẹ chỉ đang chờ một chút ấm áp thôi. Thử lại nhé."],
+     ["Dành mười phút ngồi nghe trọn, hỏi han, hẹn cuối tuần về thăm.",1,"Đúng vậy. Với người già, được lắng nghe đã là ánh đèn."],
+     ["Gửi thêm tiền cho mẹ là đủ.",0,"Tiền giúp được nhiều việc, nhưng không thay được tiếng con. Thử lại nhé."]]} }
+],
+cao:[
+ { scene:["Ông hàng xóm bảo: “Già rồi, đi chùa cho có phước, mai kia đỡ khổ.”"],
+   quiz:{q:"Theo {B}, con đường này muốn trao điều gì?",opts:[
+     ["Chỉ để dành phước cho mai sau.",0,"Phước mai sau thì tốt, nhưng an vui có thể có ngay hôm nay đó {B} ơi. Thử lại nhé."],
+     ["Giúp mình sống nhẹ lòng, vui vẻ ngay từ bây giờ, rồi lan niềm vui ấy cho con cháu.",1,"Đúng rồi ạ! Một người {B} an vui là món quà quý nhất cho cả nhà."],
+     ["Để biết nhiều kinh hơn người khác.",0,"Biết nhiều mà lòng chưa nhẹ thì cũng như mang thêm một cái bị. Thử lại nhé."]]},
+   task:"Hôm nay, mỗi khi làm một việc, {B} thử hỏi: việc này có làm mình và con cháu nhẹ lòng hơn không?" },
+ { bag:["Con cháu ít về thăm","Chuyện mất lòng hai chục năm trước","Lo chuyện chia đất cho các con","Đau nhức chân tay","Lời ra tiếng vào xóm giềng"],
+   scene:["Tết vừa rồi, con dâu lỡ nói một câu khó nghe.","Từ đó {B} cứ nhắc đi nhắc lại với hàng xóm, với các con."],
+   quiz:{q:"Cách nào là “không hốt rác”?",opts:[
+     ["Kể cho cả xóm nghe để ai cũng biết.",0,"Xả rác ra đường rồi {B} ơi. Thử lại nhé."],
+     ["Nhắc mãi với các con để chúng biết lỗi.",0,"Ngày nào cũng mở bị ra thì cả nhà cùng nặng. Thử lại nhé."],
+     ["Coi như một câu lỡ lời, đặt nó xuống, giữ lại tình thương trong nhà.",1,"Đúng rồi ạ. Câu nói chỉ nói một lần, đừng để nó ở lại trong nhà mình cả năm."]]} },
+ { scene:["{Bc} gọi điện cho đứa cháu. Cháu bảo: “Cháu đang bận, lát gọi lại ạ.” Anh Phiên Dịch dịch ngay: “Nó chẳng thương mình nữa.”","Thật ra lúc ấy cháu đang ở trong phòng thi."],
+   quiz:{q:"Câu “cháu đang bận” là ai trong ba nhân vật?",opts:[
+     ["Cánh Cửa",0,"Cánh cửa là đôi tai của {B} ạ. Thử lại nhé."],
+     ["Vị Khách",1,"Đúng rồi ạ! Câu nói chỉ là vị khách. “Chẳng thương mình” là bản dịch của anh Phiên Dịch thôi."],
+     ["Anh Phiên Dịch",0,"Anh Phiên Dịch là giọng nói “nó chẳng thương mình”. Thử lại nhé."]]} },
+ { scene:["Đêm nào {B} cũng trằn trọc: “Mai này mình yếu đi, ai lo cho mình, các con có hòa thuận không…”"],
+   quiz:{q:"Chìa khóa trong tay {B} là gì?",opts:[
+     ["Bắt các con hứa đủ điều cho yên tâm.",0,"Đòi mọi việc theo ý mình là mất “Ổn” rồi ạ. Thử lại nhé."],
+     ["Thở chậm, nhìn lại hôm nay mình vẫn còn sức, còn con cháu, rồi làm việc nhỏ trong tầm tay.",1,"Đúng rồi ạ. Ngày mai chưa tới, còn hôm nay là chiếc chìa khóa đang nằm trong tay {B}."],
+     ["Nghĩ tiếp cho thật kỹ mọi khả năng.",0,"Nghĩ thêm là lục tung nhà tìm chìa khóa đó ạ. Thử lại nhé."]]} },
+ { scene:["Con cháu góp ý {B} nên bớt ăn mặn vì huyết áp cao. {Bc} phật ý: “Tôi ăn uống thế này mấy chục năm rồi, chúng mày biết gì!”"],
+   quiz:{q:"Sợi dây nào vừa kéo?",opts:[["Mạn và Sân: tự ái vì bị người nhỏ tuổi hơn góp ý, nên giận.", 1, "Đúng rồi ạ. Sợi Mạn hay đổi lốt thành “tuổi tác”, “kinh nghiệm”. Gọi được tên nó là lòng nhẹ hẳn."], ["Không có dây, người lớn thì phải được nghe theo.", 0, "Lời góp ý ấy là vì thương {B} mà. Thử lại nhé."], ["Tham, vì thích ăn mặn.", 0, "Thích ăn mặn cũng là một chút tham thật, nhưng cái làm {B} giận lúc ấy là sợi khác. Thử lại nhé."]]},
+   prompt:"Có lời góp ý nào của con cháu mà {B} từng phật ý, giờ nghĩ lại thấy có lý không?",
+   task:"Hôm nay, khi thấy phật ý, chờ ba hơi thở rồi mới đáp, và gọi tên sợi dây trong lòng." },
+ { scene:["{Bc} giận người em ruột mấy chục năm vì chuyện đất đai, tin chắc em cố tình lấy phần.","Gần đây mới biết, hồi đó em chỉ làm theo lời cha mẹ dặn lại."], quiz:Q5 },
+ { scene:["Đứa cháu thi trượt, ngồi buồn thiu trong góc nhà."],
+   quiz:{q:"{Bc} truyền đèn cho cháu thế nào?",opts:[
+     ["Mắng cho một trận để lần sau cố gắng.",0,"Lúc buồn mà bị mắng, đèn của cháu tắt mất ạ. Thử lại nhé."],
+     ["Ngồi cạnh, kể cho cháu nghe một lần mình từng vấp ngã và đứng dậy thế nào.",1,"Đúng rồi ạ! Chuyện đời của {B} là ngọn đèn quý nhất."],
+     ["Hứa thưởng tiền nếu lần sau đỗ.",0,"Tiền thưởng không chữa được nỗi buồn hôm nay ạ. Thử lại nhé."]]} }
+]
+};
+
+/* Trò chơi chung */
+const MATCH = [["Mắt","Hình ảnh","“đẹp quá” hay “xấu quá”"],["Tai","Tiếng nói","“khen mình” hay “chê mình”"],["Mũi","Mùi hương","“thơm” hay “hôi”"],["Cái đầu","Ý nghĩ","“đúng” hay “sai”"]];
+const LAMPS = {
+  "Thân thể":"Thân này đang ngồi đây, thở vào, thở ra. Nó được góp lại từ cơm ăn, khí trời, cha mẹ, năm tháng. Cứ nhìn nó như nó đang là.",
+  "Cảm giác":"Một cảm giác đang có mặt: dễ chịu, khó chịu, hay chẳng rõ. Nó đến rồi đi. Mình biết nó mà không cần biến thành nó.",
+  "Tâm trạng":"Tâm đang thế nào: đang giận, đang ham, đang lo, hay đang lặng? Biết rõ tâm trạng như biết trời đang nắng hay mưa. Nó cũng đổi thay như mây trôi.",
+  "Quan niệm":"Những điều mình tin chắc như “phải thế này mới đúng”: chúng từ đâu ra? Là sự thật, hay chỉ là cách mình quen gọi tên?"
+};
+
+const DOC_LAI=[["b1","Bước 1. Biết mình đi về đâu","c3","Bốn cảnh và câu hỏi lớn"],["b2","Bước 2. Đặt cái bị rác xuống","c10","Bốn mươi lăm năm đi giữa đời"],["b3","Bước 3. Nhận mặt anh Phiên Dịch","c10","Mũi tên thứ hai"],["b4","Bước 4. An bên trong, ổn bên ngoài","c7","Ký ức dưới gốc cây hồng táo"],["b5","Bước 5. Tháo những sợi dây xỏ mũi","c8","Đêm dưới cội bồ đề"],["b6","Bước 6. Thắp đèn soi bốn chỗ","c12","Vậy con đường ấy là gì?"],["b7","Bước 7. Truyền đèn và chăm vườn","c11","Lời cuối: tự thắp đuốc"]];
+const LINK_ST="color:#8a5a00;text-decoration:underline;text-underline-offset:3px";
+function aLink(href,text){ return el("a",{href:href,target:"_blank",rel:"noopener",style:LINK_ST,text:text}); }
+function docLai(i,kieu){ const d=DOC_LAI[i]; if(!d) return null;
+  const w=el("p",{class:"doclai",style:"font-size:14px;margin:10px 0 0;line-height:1.6"}), T=t=>document.createTextNode(t);
+  if(kieu==="sai") w.append(T("Gợi ý: đọc lại "),aLink("../hoc-phap/tu-buoc.html#"+d[0],d[1]),T(" rồi chọn lại nhé."));
+  else if(kieu==="roi") w.append(T("Lòng còn rối cũng không sao. Trước khi đi tiếp, có thể đọc lại "),aLink("../hoc-phap/tu-buoc.html#"+d[0],d[1]),T(", hoặc chặng "),aLink("../hoc-phap/cuoc-doi-duc-phat.html#"+d[2],d[3]),T(" trong cuộc đời Đức Phật."));
+  else w.append(T("📖 Hồi này đi cùng "),aLink("../hoc-phap/tu-buoc.html#"+d[0],d[1]),T(". Muốn hiểu sâu hơn, đọc thêm chặng "),aLink("../hoc-phap/cuoc-doi-duc-phat.html#"+d[2],d[3]),T("."));
+  return w; }
+/* ===================== TRẠNG THÁI & LƯU TRỮ ===================== */
+const KEY="duong-ve-an-vui-v3";
+const fresh=()=>({name:"",gender:"",age:"",burdens:[],calm:[],hoi:{},started:false,updatedAt:0});
+let S=fresh();
+try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(fresh(),JSON.parse(raw));}catch(e){}
+let store={mode:"local",ref:null}, saveTimer=null, claudeName="", sampleFn=null;
+function H(i){ if(!S.hoi[i]) S.hoi[i]={gates:{},reflection:"",guide:"",mini:false,commit:false,done:false}; return S.hoi[i]; }
+function save(){
+  S.updatedAt=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  if(store.mode==="db"){
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>{ store.ref.set(JSON.parse(JSON.stringify(S))).catch(err=>{ if(err&&err.code==="invalid_argument") store.mode="local"; }); },700);
+  }
+}
+async function initCloud(){
+  if(!window.claude||!claude.use) return;
+  try{
+    const [user,db,smp]=await Promise.all([claude.use("user"),claude.use("db"),claude.use("sample")]);
+    if(smp) sampleFn=smp;
+    if(user){ try{const me=await user.me(); claudeName=(me&&me.name)||"";}catch(e){} }
+    if(user&&db){
+      const id=await user.id();
+      if(id){
+        store={mode:"db",ref:db.collection("data/users/"+id).doc("journey")};
+        const snap=await store.ref.get();
+        if(snap.exists){ const r=snap.data(); if((r.updatedAt||0)>(S.updatedAt||0)){ S=Object.assign(fresh(),r); try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} } }
+        else if(S.started){ save(); }
+      }
+    }
+  }catch(e){ store.mode="local"; }
+  if(current==="sWelcome") renderWelcome();
+  if(current==="sMap") renderMap();
+  if(current==="sHoi"&&curHoi!=null) renderHoi(curHoi);
+}
+
+/* ===================== XƯNG HÔ ===================== */
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+function P(){
+  const a=AGES[S.age]||AGES.tre, g=S.gender||"khac";
+  const B=a.B[g]||a.B.khac;
+  return {T:a.T,Tc:cap(a.T),B,Bc:cap(B),N:S.name||"bạn",C:a.comp};
+}
+function fx(str){ if(!str) return str; const p=P(); return str.replace(/\{(Tc|T|Bc|B|N|C)\}/g,(m,k)=>p[k]); }
+function C(i){
+  const base=HOI[i], extra=((AGE_CONTENT[S.age]||AGE_CONTENT.tre)[i])||{};
+  return Object.assign({},base,{scene:extra.scene||[],quiz:extra.quiz||Q5,prompt:extra.prompt||base.prompt,task:extra.task||base.task,bag:extra.bag||[]});
+}
+
+/* ===================== TIỆN ÍCH ===================== */
+const $=s=>document.querySelector(s);
+const el=(tag,attrs={},...kids)=>{const n=document.createElement(tag);for(const k in attrs){ if(k==="class") n.className=attrs[k]; else if(k==="text") n.textContent=attrs[k]; else if(k.startsWith("on")) n.addEventListener(k.slice(2),attrs[k]); else n.setAttribute(k,attrs[k]); } kids.flat().forEach(c=>{ if(c==null) return; n.append(c.nodeType?c:document.createTextNode(c)); }); return n;};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function gatesDone(){ let n=0; for(const i in S.hoi) for(const g in S.hoi[i].gates) if(S.hoi[i].gates[g]) n++; return n; }
+function hoiDone(i){ return !!(S.hoi[i]&&S.hoi[i].done); }
+function unlocked(i){ return i===0||hoiDone(i-1); }
+function hoiCount(){ return HOI.filter((_,i)=>hoiDone(i)).length; }
+function setLight(){
+  const pct=Math.round(gatesDone()/(HOI.length*3)*100);
+  document.documentElement.style.setProperty("--light",(pct/100).toFixed(3));
+  $("#meterFill").style.width=pct+"%";
+  $("#meterTxt").textContent="Ánh sáng "+pct+"%";
+  const halo=$("#halo"); if(halo) halo.setAttribute("r",30+pct*0.65);
+}
+function lotus(count){
+  const angles=[-66,-44,-22,0,22,44,66], ns="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(ns,"svg"); svg.setAttribute("viewBox","0 0 200 130"); svg.setAttribute("role","img"); svg.setAttribute("aria-label",count+" trên "+HOI.length+" cánh sen đã nở");
+  angles.forEach((a,k)=>{const p=document.createElementNS(ns,"path"); p.setAttribute("d","M0 0 C -15 -28, -11 -60, 0 -82 C 11 -60, 15 -28, 0 0Z"); p.setAttribute("transform","translate(100 118) rotate("+a+")"); p.setAttribute("class","petal"); p.setAttribute("fill",k<count?"var(--lotus)":"transparent"); p.setAttribute("stroke",k<count?"var(--lotus)":"var(--muted)"); p.setAttribute("stroke-width","1.5"); p.setAttribute("opacity",k<count?".9":".5"); svg.append(p);});
+  const c=document.createElementNS(ns,"circle"); c.setAttribute("cx","100"); c.setAttribute("cy","118"); c.setAttribute("r","7"); c.setAttribute("fill","var(--glow)"); svg.append(c);
+  return svg;
+}
+function bubble(text,who){
+  const a=AGES[S.age]||AGES.tre;
+  if(who==="me") return el("div",{class:"bub me"},el("div",{class:"say",text}));
+  return el("div",{class:"bub"},el("div",{class:"ava","aria-hidden":"true",text:a.icon}),el("div",{class:"say"},el("span",{class:"who",text:a.comp}),fx(text)));
+}
+
+/* ===================== ĐIỀU HƯỚNG ===================== */
+let current="sWelcome", curHoi=null;
+function show(id){ document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id)); current=id; window.scrollTo({top:0,behavior:reduce?"auto":"smooth"}); }
+$("#homeBtn").onclick=()=>{ if(S.started){ renderMap(); show("sMap"); } else { renderWelcome(); show("sWelcome"); } };
+
+/* ===================== MỞ ĐẦU ===================== */
+function renderWelcome(){
+  const box=$("#welcomeAction"); box.innerHTML="";
+  const who=$("#whoLine"); let t="";
+  if(S.started){
+    const next=HOI.findIndex((_,i)=>!hoiDone(i));
+    box.append(el("button",{class:"btn gold",onclick:()=>{ if(next<0){renderEnd();show("sEnd");} else {renderMap();show("sMap");} }}, next<0?"Xem lại hành trình":"Đi tiếp "+HOI[next].num.toLowerCase()));
+    t=fx(AGES[S.age].comp+" vẫn đang chờ {B} ở chỗ mình dừng chân.");
+  } else {
+    box.append(el("button",{class:"btn gold",onclick:()=>{ renderStart(); show("sStart"); }},"Bắt đầu hành trình"));
+  }
+  t+=(t?" ":"")+(store.mode==="db"?"Đã đăng nhập"+(claudeName?" với tên "+claudeName:"")+", hành trình được lưu riêng cho bạn.":"Hành trình được lưu ngay trên máy này, dùng được cả khi không có mạng.");
+  who.textContent=t;
+}
+
+/* ===================== CHỌN NHÂN VẬT ===================== */
+function renderStart(){
+  const editing=S.started;
+  $("#startTitle").textContent=editing?"Đổi bạn đồng hành":"Trước khi lên đường";
+  const nameIn=$("#nameIn"); nameIn.value=S.name||claudeName||"";
+  let age=S.age, gender=S.gender, pick=S.calm[0]||0;
+  const gbox=$("#genderChips"); gbox.innerHTML="";
+  GENDERS.forEach(([k,lab])=>{ const c=el("button",{class:"chip",type:"button","aria-pressed":String(gender===k),onclick:()=>{ gender=k; gbox.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x===c))); preview(); check(); }},lab); gbox.append(c); });
+  const abox=$("#ageCards"); abox.innerHTML="";
+  Object.entries(AGES).forEach(([k,a])=>{
+    const c=el("button",{class:"agecard",type:"button","aria-pressed":String(age===k),onclick:()=>{ age=k; abox.querySelectorAll(".agecard").forEach(x=>x.setAttribute("aria-pressed",String(x===c))); preview(); check(); }},
+      el("span",{class:"ai","aria-hidden":"true",text:a.icon}),
+      el("span",{class:"at"},el("b",{text:a.label}),el("small",{text:a.range})),
+      el("span",{class:"ac"},el("i",{text:"Đồng hành: "+a.comp}),el("span",{text:a.bio})));
+    abox.append(c);
+  });
+  const bbox=$("#burdenChips"); bbox.innerHTML="";
+  ["Lo âu","Buồn bã","Giận hờn","Mệt mỏi","Trống rỗng","Cô đơn","Chỉ là tò mò"].forEach(b=>{ const c=el("button",{class:"chip","aria-pressed":String(S.burdens.includes(b)),type:"button",onclick:()=>{ const on=!S.burdens.includes(b); S.burdens=on?[...S.burdens,b]:S.burdens.filter(x=>x!==b); c.setAttribute("aria-pressed",String(on)); }},b); bbox.append(c); });
+  const calmWrap=$("#calmWrap"); calmWrap.style.display=editing?"none":"block";
+  const sc=$("#calmStart"); sc.innerHTML="";
+  for(let v=1;v<=5;v++){ const b=el("button",{type:"button","aria-pressed":String(pick===v),"aria-label":"Mức "+v,onclick:()=>{ pick=v; sc.querySelectorAll("button").forEach((x,k)=>x.setAttribute("aria-pressed",String(k+1===v))); check(); }},String(v)); sc.append(b); }
+  const go=$("#startGo"); go.textContent=editing?"Lưu và về bản đồ":"Lên đường";
+  const pv=$("#preview");
+  function preview(){ pv.innerHTML=""; if(!age) return; const keep={age:S.age,gender:S.gender,name:S.name}; S.age=age; S.gender=gender||"khac"; S.name=nameIn.value.trim()||"bạn"; pv.append(bubble(AGES[age].hello)); Object.assign(S,keep); }
+  function check(){ go.disabled=!(nameIn.value.trim()&&age&&gender&&(editing||pick)); }
+  nameIn.oninput=()=>{ preview(); check(); };
+  preview(); check();
+  go.onclick=()=>{ S.name=nameIn.value.trim(); S.age=age; S.gender=gender; if(!editing) S.calm=[pick]; S.started=true; save(); renderMap(); show("sMap"); };
+}
+
+/* ===================== BẢN ĐỒ ===================== */
+function renderMap(){
+  setLight();
+  const done=hoiCount(), a=AGES[S.age]||AGES.tre;
+  $("#mapHello").textContent=fx(done===0?"{N} ơi, con đường bắt đầu từ đây":(done<HOI.length?"{N} đã đi được "+done+" hồi":"{N} ơi, sen đã nở trọn"));
+  const intro=$("#mapIntro"); intro.innerHTML="";
+  const lines={0:"Mỗi hồi có ba cửa: Nghe, Ngẫm và Hành. Qua đủ ba cửa, một cánh sen nở và sương mù tan bớt. {Bc} chọn hồi đầu tiên nhé!",7:"{Bc} đi hết bảy hồi rồi! Muốn sống lại cánh cửa nào thì cứ chạm vào nhé."};
+  intro.append(bubble(lines[done]||("Giỏi lắm! Sương mù đã tan "+Math.round(gatesDone()/(HOI.length*3)*100)+"%. Hồi tiếp theo đang hé lộ kìa.")));
+  const lb=$("#lotusBox"); lb.innerHTML=""; lb.append(lotus(done));
+  const path=$("#path"); path.innerHTML="";
+  HOI.forEach((h,i)=>{
+    const isDone=hoiDone(i), isOpen=unlocked(i), isNow=isOpen&&!isDone;
+    let tease="";
+    if(!isOpen) tease="Còn chìm trong sương. Đi hết hồi trước để vén màn.";
+    else if(isNow&&i>0) tease=fx(HOI[i-1].teaser);
+    else if(isDone) tease="Cánh sen: "+h.petal;
+    const st=el("button",{class:"station"+(isDone?" done":"")+(isNow?" now":"")+(!isOpen?" locked":""),type:"button",onclick:()=>{ if(isOpen){ renderHoi(i); show("sHoi"); } }},
+      el("span",{class:"dot","aria-hidden":"true"},isDone?"✓":String(i+1)),
+      el("span",{class:"txt"},el("span",{class:"hoi",text:h.num}),el("span",{class:"name",text:isOpen?h.name:"• • • • •"}),tease?el("span",{class:"tease",text:tease}):null));
+    if(!isOpen) st.disabled=true;
+    path.append(st);
+  });
+  const tools=$("#mapTools"); tools.innerHTML="";
+  if(done===HOI.length) tools.append(el("button",{class:"btn gold",onclick:()=>{renderEnd();show("sEnd");}},"Xem hồi kết của bạn"));
+  tools.append(el("button",{class:"btn ghost",onclick:()=>{renderStart();show("sStart");}},"Đổi bạn đồng hành"));
+}
+
+/* ===================== MỘT HỒI ===================== */
+const GATES=[["nghe","Cửa Nghe","Nghe chuyện cùng bạn đồng hành"],["ngam","Cửa Ngẫm","Gỡ một tình huống đời thường"],["hanh","Cửa Hành","Trải nghiệm và tự soi lòng"]];
+function renderHoi(i){
+  curHoi=i;
+  const h=C(i), st=H(i), root=$("#sHoi"); root.innerHTML="";
+  root.append(el("div",{class:"hoi-head"},el("div",{class:"num",text:h.num}),el("h2",{text:h.name}),el("p",{class:"couplet"},el("span",{text:h.couplet[0]}),el("span",{text:h.couplet[1]})),docLai(i)));
+  const firstOpen=GATES.findIndex(g=>!st.gates[g[0]]);
+  GATES.forEach(([key,title,sub],gi)=>{
+    const isDone=!!st.gates[key], isActive=gi===firstOpen, isLocked=!isDone&&!isActive;
+    const gate=el("section",{class:"gate"+(isDone?" done":"")+(isLocked?" locked":"")+(isActive?" open":"")});
+    const head=el("div",{class:"gh"},el("span",{class:"gi","aria-hidden":"true"},isDone?"✓":String(gi+1)),el("div",{},el("div",{class:"gt",text:title}),el("div",{class:"gs",text:isLocked?"Mở sau khi qua cửa trước":sub})));
+    if(isDone){ head.style.cursor="pointer"; head.setAttribute("role","button"); head.setAttribute("tabindex","0"); head.onclick=()=>gate.classList.toggle("open"); head.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();gate.classList.toggle("open");}}; }
+    gate.append(head);
+    const body=el("div",{class:"gb"});
+    if(key==="nghe") buildNghe(body,h,i,isDone);
+    if(key==="ngam") buildNgam(body,h,i,isDone);
+    if(key==="hanh") buildHanh(body,h,i);
+    gate.append(body); root.append(gate);
+  });
+  root.append(el("div",{class:"row",style:"justify-content:center;margin-top:24px"},el("button",{class:"btn ghost",onclick:()=>{renderMap();show("sMap");}},"Về bản đồ")));
+}
+function passGate(i,key){ H(i).gates[key]=true; save(); setLight(); renderHoi(i); const g=document.querySelector("#sHoi .gate.open"); if(g) g.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"}); }
+
+function buildNghe(body,h,i,isDone){
+  const all=[...h.lines, ...(h.scene.length?["Giờ thì nghe chuyện này nè:",...h.scene]:[])];
+  const talk=el("div",{class:"talk","aria-live":"polite"}); body.append(talk);
+  let k=0;
+  const nextBtn=el("button",{class:"btn",type:"button"},"Nghe tiếp");
+  const skip=el("button",{class:"btn ghost",type:"button"},"Hiện hết");
+  const doneRow=el("div",{class:"row"},el("button",{class:"btn",onclick:()=>passGate(i,"nghe")},fx("{Bc} nghe xong rồi")));
+  const ctl=el("div",{class:"row"},nextBtn,skip);
+  function step(){ if(k<all.length){ const b=bubble(all[k]); talk.append(b); k++; if(!reduce) b.classList.add("pop"); } if(k>=all.length){ ctl.remove(); if(!isDone) body.append(doneRow); } else if(k>1) b2(); }
+  function b2(){ const last=talk.lastElementChild; if(last&&!reduce) last.scrollIntoView({behavior:"smooth",block:"nearest"}); }
+  nextBtn.onclick=step; skip.onclick=()=>{ while(k<all.length) step(); };
+  if(isDone){ while(k<all.length) step(); } else { body.append(ctl); step(); step(); }
+}
+function buildNgam(body,h,i,isDone){
+  const q=h.quiz;
+  body.append(bubble(q.q));
+  const fb=el("div",{class:"fb",style:"display:none"});
+  const opts=el("div");
+  const next=el("div",{class:"row",style:"display:none"},el("button",{class:"btn",onclick:()=>passGate(i,"ngam")},"Qua cửa này"));
+  q.opts.forEach(([t,ok,f])=>{
+    const b=el("button",{class:"opt",type:"button",onclick:()=>{
+      b.classList.add(ok?"right":"wrong"); fb.style.display="block"; fb.className="fb "+(ok?"ok":"no"); fb.textContent=fx(f); if(!ok){ const g=docLai(i,"sai"); if(g) fb.append(g); }
+      if(ok){ opts.querySelectorAll(".opt").forEach(x=>x.disabled=true); next.style.display="flex"; }
+      else if(!reduce){ b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),400); }
+    }},fx(t));
+    if(isDone&&ok) b.classList.add("right");
+    opts.append(b);
+  });
+  body.append(opts,fb);
+  if(!isDone) body.append(next);
+}
+function buildHanh(body,h,i){
+  const st=H(i);
+  let miniDone=!h.mini||st.mini;
+  const markMini=()=>{ st.mini=true; miniDone=true; save(); refresh(); };
+  if(h.mini==="bag") body.append(miniBag(h.bag,markMini,st.mini));
+  if(h.mini==="match") body.append(miniMatch(markMini,st.mini));
+  if(h.mini==="breath") body.append(miniBreath(markMini,st.mini));
+  if(h.mini==="lamp") body.append(miniLamp(markMini,st.mini));
+  if(h.mini==="pass") body.append(miniPass(markMini,st.mini));
+  if(h.mini==="rope") body.append(miniRope(markMini,st.mini));
+
+  body.append(bubble(h.prompt));
+  const ta=el("textarea",{id:"refl"+i,"aria-label":fx(h.prompt),placeholder:"Viết thật lòng. Chỉ mình bạn đọc được."}); ta.value=st.reflection||"";
+  ta.oninput=()=>{ st.reflection=ta.value; save(); refresh(); };
+  body.append(ta);
+
+  const guide=el("div",{class:"guide"+(st.guide?" on":""),"aria-live":"polite"}); guide.textContent=st.guide||"";
+  const askBtn=el("button",{class:"btn ghost",type:"button",style:"display:none",onclick:()=>askGuide(i,ta.value,guide,askBtn)},"Nghe "+AGES[S.age].comp+" đáp lời");
+  body.append(el("div",{class:"row"},askBtn),guide);
+  const canAsk=()=>{ askBtn.style.display=(sampleFn&&navigator.onLine)?"inline-flex":"none"; };
+  canAsk(); setTimeout(canAsk,1500); setTimeout(canAsk,6000);
+
+  body.append(el("div",{class:"task"},el("b",{text:"Bài tập mang về đời sống"}),fx(h.task)));
+  const cb=el("input",{type:"checkbox",id:"cm"+i}); cb.checked=!!st.commit; cb.onchange=()=>{ st.commit=cb.checked; save(); refresh(); };
+  body.append(el("label",{class:"check",for:"cm"+i},cb,el("span",{text:"Mình hứa với chính mình sẽ thực hành điều này trong những ngày tới."})));
+  const fin=el("button",{class:"btn gold",onclick:()=>{ st.gates.hanh=true; st.done=true; save(); setLight(); finishHoi(i); }},i===HOI.length-1?"Hoàn thành hành trình":"Khép lại hồi này");
+  const hint=el("p",{class:"muted",style:"font-size:.85rem;margin-top:8px"});
+  if(!st.gates.hanh) body.append(el("div",{class:"row"},fin),hint);
+  function refresh(){ const ok=miniDone&&ta.value.trim().length>=10&&cb.checked; fin.disabled=!ok; hint.textContent=ok?"":(!miniDone?"Chơi hết phần trải nghiệm ở trên trước đã.":ta.value.trim().length<10?"Viết ít nhất một câu cho riêng mình.":"Đánh dấu lời hứa thực hành để khép hồi."); }
+  refresh();
+}
+
+/* ===================== BẠN ĐỒNG HÀNH ĐÁP LỜI (cần mạng) ===================== */
+async function askGuide(i,text,box,btn){
+  if(!sampleFn) return;
+  if(text.trim().length<10){ box.classList.add("on"); box.textContent="Hãy viết vài dòng trước nhé."; return; }
+  const h=C(i), a=AGES[S.age], p=P();
+  const kid=S.age==="nhi"||S.age==="teen";
+  const prompt=`Bạn đóng vai “${a.comp}”, bạn đồng hành trong trò chơi học sống an vui dựa trên tinh thần Phật pháp nhập môn. Tính cách: ${a.bio}
+Xưng “${p.T}”, gọi người chơi là “${p.B}”. Người chơi tên ${p.N}, thuộc nhóm ${a.label} (${a.range}). Điều họ đang mang trong lòng: ${S.burdens.join(", ")||"không nói"}.
+Họ đang ở ${h.num} “${h.name}”. Ý chính của hồi: ${fx(h.lines.join(" "))}
+Câu hỏi tự soi lòng: ${fx(h.prompt)}
+Họ viết: <<<${text.slice(0,2000)}>>>
+
+Hãy trả lời bằng tiếng Việt đời thường, đúng giọng nhân vật, khoảng ${kid?"60 đến 100":"90 đến 140"} chữ, một đoạn văn: phản chiếu lại điều họ viết, nối với ý chính của hồi bằng một hình ảnh gần gũi${kid?" phù hợp lứa tuổi":""}, rồi gợi một bước nhỏ cụ thể cho hôm nay. Không giảng dài, không phán xét, không chẩn đoán, không hứa phép màu. Nếu họ có dấu hiệu khủng hoảng, bị bắt nạt, bị tổn thương hoặc muốn làm hại bản thân, hãy nhẹ nhàng khuyên họ nói ngay với ${kid?"bố mẹ, thầy cô hoặc một người lớn tin cậy":"người thân tin cậy, hoặc tìm đến chuyên gia, đường dây hỗ trợ nơi họ sống"}. Chỉ trả về đoạn văn, không tiêu đề.`;
+  btn.disabled=true; box.classList.add("on"); box.textContent=a.comp+" đang lắng nghe…";
+  try{
+    const r=await sampleFn(prompt,{onText:({text})=>{ box.textContent=text; }});
+    box.textContent=r.text; H(i).guide=r.text; save();
+  }catch(e){
+    if(e&&e.code==="not_granted"){ box.textContent="Không sao cả. Lời {B} viết vẫn là lời quý nhất.".replace("{B}",p.B); btn.style.display="none"; }
+    else if(e&&e.code==="rate_limited") box.textContent="Bạn đồng hành cần nghỉ một chút. Thử lại sau ít phút nhé.";
+    else box.textContent="Chưa kết nối được lúc này. Lời bạn viết đã được lưu lại.";
+  }finally{ btn.disabled=false; }
+}
+
+/* ===================== TRÒ CHƠI NHỎ ===================== */
+function shake(b){ if(!reduce){ b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),400); } }
+function miniBag(items,done,already){
+  const all=[...items,"Hơi thở lúc này"].sort(()=>Math.random()-.5);
+  const box=el("div",{class:"mini"},el("h4",{text:"Dọn cái bị"}),el("p",{class:"muted",text:"Chạm vào món nào không giúp mình hay ai an vui để đặt nó xuống."}));
+  const count=el("p",{style:"font-weight:500"}), bag=el("div",{class:"bag"}), msg=el("p",{class:"muted",style:"margin-top:10px"});
+  let left=already?0:items.length;
+  const upd=()=>{ count.textContent=left>0?"Bị còn nặng "+left+" món":"Bị đã nhẹ tênh. Chỉ còn lại hơi thở."; };
+  if(!already) all.forEach(t=>{ const b=el("button",{class:"item",type:"button",onclick:()=>{
+      if(t==="Hơi thở lúc này"){ msg.textContent="Món này không phải rác. Nó là nơi mình đang sống. Giữ lại nhé!"; shake(b); return; }
+      b.classList.add("gone"); b.disabled=true; left--; upd(); if(left===0){ msg.textContent=fx("{Bc} vừa làm điều mà nhiều người mất cả đời chưa làm được: đặt xuống."); done(); }
+    }},t); bag.append(b); });
+  else bag.append(el("span",{class:"item",text:"Hơi thở lúc này"}));
+  upd(); box.append(count,bag,msg); return box;
+}
+function miniMatch(done,already){
+  const box=el("div",{class:"mini"},el("h4",{text:"Ghép Cửa với Khách"}),el("p",{class:"muted",text:"Chọn một cánh cửa, rồi chọn vị khách hay gõ cửa ấy. Ghép đúng, anh Phiên Dịch sẽ lộ mặt."}));
+  const grid=el("div",{class:"match"}), L1=el("div",{class:"col"}), R1=el("div",{class:"col"}); grid.append(L1,R1);
+  const msg=el("p",{class:"muted",style:"margin-top:10px"});
+  let sel=null, got=already?MATCH.length:0;
+  MATCH.forEach(p=>{ const b=el("button",{class:"mc"+(already?" ok":""),type:"button"},p[0]); if(already) b.append(el("small",{text:"Phiên dịch: "+p[2]})); b.onclick=()=>{ if(b.classList.contains("ok")) return; L1.querySelectorAll(".mc").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); sel={p,b}; }; L1.append(b); });
+  [...MATCH].sort(()=>Math.random()-.5).forEach(p=>{ const b=el("button",{class:"mc"+(already?" ok":""),type:"button"},p[1]); b.onclick=()=>{ if(!sel||b.classList.contains("ok")) return; if(sel.p===p){ sel.b.classList.remove("sel"); sel.b.classList.add("ok"); b.classList.add("ok"); sel.b.append(el("small",{text:"Phiên dịch: "+p[2]})); sel=null; got++; if(got===MATCH.length){ msg.textContent="Cửa gặp khách, anh Phiên Dịch liền lên tiếng. Từ nay nghe bản dịch nào, nhớ hỏi lại một câu: có thật vậy không?"; done(); } } else shake(b); }; R1.append(b); });
+  box.append(grid,msg); return box;
+}
+function miniBreath(done,already){
+  const box=el("div",{class:"mini"},el("h4",{text:"Ba hơi thở tìm chìa khóa"}),el("p",{class:"muted",text:"Ngồi yên. Thở theo quả cầu sáng: phồng lên là thở vào, thu lại là thở ra."}));
+  const orb=el("div",{class:"orb"}), label=el("p",{text:already?"":"Sẵn sàng"}), key=el("div",{class:"keyline"+(already?" on":""),text:fx("🗝️ Chìa khóa vẫn nằm trong tay {B}, từ đầu đến giờ.")});
+  const btn=el("button",{class:"btn",type:"button"},"Bắt đầu ba hơi thở");
+  btn.onclick=()=>{ btn.disabled=true; let step=0; const tick=()=>{ if(step>=6){ orb.classList.remove("in"); label.textContent="Mình đã ngồi xuống được rồi."; key.classList.add("on"); btn.style.display="none"; done(); return; } const inhale=step%2===0; orb.classList.toggle("in",inhale); label.textContent=(inhale?"Thở vào… ":"Thở ra… ")+"("+(Math.floor(step/2)+1)+"/3)"; step++; setTimeout(tick,4000); }; tick(); };
+  box.append(el("div",{class:"breath"},orb,label),key); if(!already) box.append(el("div",{class:"row",style:"justify-content:center"},btn)); return box;
+}
+function miniLamp(done,already){
+  const box=el("div",{class:"mini"},el("h4",{text:"Thắp bốn ngọn đèn"}),el("p",{class:"muted",text:"Trong góc tối có một thứ cuộn tròn. Thắp lần lượt bốn ngọn đèn để soi nó."}));
+  const ns="http://www.w3.org/2000/svg", svg=document.createElementNS(ns,"svg");
+  svg.setAttribute("viewBox","0 0 320 180"); svg.setAttribute("class","scene"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","Một thứ cuộn tròn trong bóng tối");
+  svg.innerHTML=`<defs><radialGradient id="lg" cx="50%" cy="40%"><stop offset="0" stop-color="#F2C14E" stop-opacity=".85"/><stop offset="1" stop-color="#F2C14E" stop-opacity="0"/></radialGradient></defs><circle id="lglow" cx="160" cy="70" r="150" fill="url(#lg)" opacity="0"/><path id="coil" d="M100 140 C 100 110, 220 110, 220 135 C 220 160, 120 162, 120 138 C 120 122, 200 122, 200 136 C 200 148, 140 150, 142 138 C 144 130, 178 130, 176 137" fill="none" stroke="#3b3f63" stroke-width="9" stroke-linecap="round"/><g id="head"><ellipse cx="96" cy="142" rx="12" ry="7" fill="#3b3f63"/><circle cx="91" cy="140" r="1.8" fill="#c84b4b"/></g>`;
+  const lamps=el("div",{class:"lamps"}), say=el("div",{class:"contemp","aria-live":"polite"}); let lit=already?4:0;
+  const paint=()=>{ svg.querySelector("#lglow").setAttribute("opacity",String(lit/4*.9)); if(lit>=4){ const c=svg.querySelector("#coil"); c.setAttribute("stroke","#C9A46A"); c.setAttribute("stroke-dasharray","6 3"); svg.querySelector("#head").style.display="none"; svg.setAttribute("aria-label","Một sợi dây cuộn tròn dưới ánh đèn"); } };
+  Object.keys(LAMPS).forEach(k=>{ const b=el("button",{type:"button","aria-pressed":String(already)},k); b.onclick=()=>{ say.textContent=LAMPS[k]; if(b.getAttribute("aria-pressed")==="true") return; b.setAttribute("aria-pressed","true"); lit++; paint(); if(lit===4) setTimeout(()=>{ say.textContent="Dưới ánh đèn, “con rắn” chỉ là một sợi dây phơi đồ. Nó vẫn luôn là sợi dây."; done(); },reduce?0:2600); }; lamps.append(b); });
+  if(already) say.textContent="Chỉ là một sợi dây phơi đồ thôi.";
+  paint(); box.append(svg,lamps,say); return box;
+}
+const ROPES = [["Thấy bạn khoe nhà mới, tự nhiên muốn có cái to hơn", "Tham"], ["Bị chen ngang lúc xếp hàng, mặt nóng bừng", "Sân"], ["Xem một clip là tin ngay, chia sẻ liền, không kiểm lại", "Si"], ["Thấy mình hiểu đạo hơn hẳn mấy người kia", "Mạn"], ["Ai nói gì cũng cho là có ý xấu, nhưng không chịu hỏi lại", "Nghi"]];
+function miniRope(done,already){
+  const box=el("div",{class:"mini"},el("h4",{text:"Gọi tên sợi dây"}),el("p",{class:"muted",text:"Mỗi tình huống có một sợi dây đang kéo. Chạm vào đúng tên nó: Tham, Sân, Si, Mạn hay Nghi."}));
+  const msg=el("p",{class:"muted",style:"margin-top:10px"}); let got=already?ROPES.length:0;
+  ROPES.forEach(([t,ok])=>{ const row=el("div",{class:"rope"},el("p",{style:"margin:10px 0 6px;font-weight:500",text:t})); const bs=el("div",{class:"row",style:"gap:6px;flex-wrap:wrap"});
+    ["Tham","Sân","Si","Mạn","Nghi"].forEach(n=>{ const b=el("button",{class:"chip",type:"button","aria-pressed":String(already&&n===ok)},n);
+      b.onclick=()=>{ if(row.dataset.ok) return; if(n===ok){ b.setAttribute("aria-pressed","true"); row.dataset.ok="1"; got++; if(got===ROPES.length){ msg.textContent="Năm sợi dây đã lộ mặt. Thấy được dây là đã bớt bị kéo một nửa."; done(); } } else { shake(b); } };
+      bs.append(b); });
+    if(already) row.dataset.ok="1"; row.append(bs); box.append(row); });
+  box.append(msg); return box;
+}
+function miniPass(done,already){
+  const box=el("div",{class:"mini"},el("h4",{text:"Truyền đèn"}),el("p",{class:"muted",text:"Gọi tên một người mình muốn trao chút ánh sáng hôm nay."}));
+  const f1=el("div",{class:"flame lit"}), f2=el("div",{class:"flame"+(already?" lit":"")});
+  const inp=el("input",{type:"text",maxlength:"40","aria-label":"Tên người nhận đèn",placeholder:"Ví dụ: mẹ, bạn thân, đứa cháu…"});
+  const cap2=el("p",{class:"muted",style:"text-align:center"});
+  const btn=el("button",{class:"btn",type:"button"},"Truyền đèn");
+  btn.onclick=()=>{ const n=inp.value.trim(); if(!n){ inp.focus(); return; } btn.disabled=true; setTimeout(()=>{ f2.classList.add("lit"); cap2.textContent="Đèn của mình không tối đi khi thắp cho "+n+". Nó chỉ làm đêm sáng thêm."; done(); },reduce?0:900); };
+  box.append(el("div",{class:"flames"},f1,f2),cap2); if(!already) box.append(inp,el("div",{class:"row"},btn)); else cap2.textContent="Đèn đã được truyền đi.";
+  return box;
+}
+
+/* ===================== KHÉP HỒI & GỢI TÒ MÒ ===================== */
+function finishHoi(i){
+  const h=HOI[i], sheet=$("#sheet"); sheet.innerHTML="";
+  const n=hoiCount();
+  sheet.append(el("div",{class:"petalwin"},lotus(n)),el("h2",{id:"veilTitle",text:"Cánh sen thứ "+n+" đã nở"}),el("p",{class:"muted",text:"“"+h.petal+"”. Sương mù quanh bạn vừa tan thêm một lớp."}),el("p",{class:"field",style:"font-weight:500",text:"Sau hồi này, lòng bạn an đến đâu?"}));
+  const sc=el("div",{class:"scale"}); const prev=S.calm[S.calm.length-1]||0; let pick=0;
+  for(let v=1;v<=5;v++){ sc.append(el("button",{type:"button","aria-pressed":"false","aria-label":"Mức "+v,onclick:(e)=>{ pick=v; sc.querySelectorAll("button").forEach((x,k)=>x.setAttribute("aria-pressed",String(k+1===v))); reveal(); }},String(v))); }
+  sheet.append(sc,el("div",{class:"scale-legend"},el("span",{text:"Rất rối"}),el("span",{text:"Rất an"})));
+  const say=el("div",{class:"teaserwrap"}), cl=el("div",{class:"close-line"}), act=el("div",{class:"row",style:"justify-content:center;margin-top:18px"});
+  sheet.append(say,cl,act);
+  let revealed=false;
+  function reveal(){
+    if(revealed) return; revealed=true; S.calm.push(pick); save();
+    if(pick<=2||(prev&&pick<prev)){ const g=docLai(i,"roi"); if(g) say.append(g); }
+    if(prev&&pick>prev) say.append(el("p",{style:"color:var(--leaf);font-weight:500",text:"Lòng bạn đã an hơn lúc trước: từ "+prev+" lên "+pick+"."}));
+    const b=bubble(""); const tz=b.querySelector(".say"); say.append(b);
+    const txt=h.teaser?fx(h.teaser):fx("Bảy cánh sen nở hết rồi! Sương mù tan rồi! Nhưng đây đâu phải kết thúc, {B} ơi. Đây là ngày đầu tiên {B} tự đi trên con đường của mình.");
+    typeOut(tz,AGES[S.age].comp,txt,()=>{
+      if(h.teaser){ cl.textContent=fx(h.close); cl.classList.add("on");
+        act.append(el("button",{class:"btn gold",onclick:()=>{ closeVeil(); renderHoi(i+1); show("sHoi"); }},"Mở "+HOI[i+1].num.toLowerCase()),
+                   el("button",{class:"btn ghost",onclick:()=>{ closeVeil(); renderMap(); show("sMap"); }},"Để lòng lắng lại, mai đi tiếp"));
+      } else act.append(el("button",{class:"btn gold",onclick:()=>{ closeVeil(); renderEnd(); show("sEnd"); }},"Xem hồi kết của bạn"));
+    });
+  }
+  $("#veil").classList.add("on"); sheet.scrollTop=0; sc.querySelector("button").focus();
+}
+function closeVeil(){ $("#veil").classList.remove("on"); }
+function typeOut(node,who,text,cb){
+  node.innerHTML=""; const w=el("span",{class:"who",text:who}), t=document.createTextNode(""); node.append(w,t);
+  if(reduce){ t.textContent=text; cb&&cb(); return; }
+  let k=0; const step=()=>{ k+=2; t.textContent=text.slice(0,k); if(k<text.length) setTimeout(step,28); else cb&&cb(); }; step();
+}
+
+/* ===================== HỒI KẾT ===================== */
+function renderEnd(){
+  setLight();
+  const root=$("#sEnd"); root.innerHTML="";
+  const first=S.calm[0]||0, last=S.calm[S.calm.length-1]||0;
+  root.append(el("div",{class:"hoi-head"},el("div",{class:"num",text:"Hồi kết"}),el("h2",{text:fx("{N} ơi, đây là con đường của bạn")}),el("p",{class:"couplet"},el("span",{text:"Đi hết đường xa mới hay nhà ở cạnh"}),el("span",{text:"Đèn trong tay mình, sáng tự bao giờ"}))));
+  root.append(el("div",{class:"lotusbox"},lotus(hoiCount())));
+  root.append(bubble("{Bc} biết không, ngày đầu gặp nhau sương dày tới mức {T} chẳng thấy mặt {B}. Giờ thì sáng trưng rồi. Cảm ơn {B} đã đi cùng {T} tới tận đây!"));
+  root.append(el("div",{class:"panel"},el("h3",{text:"Lòng bạn qua bảy hồi"}),el("div",{class:"compare"},el("div",{},String(first),el("small",{text:"Lúc lên đường"})),el("div",{},String(last),el("small",{text:"Hôm nay"}))),
+    el("p",{class:"muted",style:"text-align:center",text:last>first?"Bạn đã đi từ chỗ rối hơn đến chỗ an hơn. Điều đó là của bạn, không ai trao cho bạn.":"Con số không quan trọng bằng việc bạn đã thôi chạy ra ngoài ngõ tìm chìa khóa."})));
+  const rec=el("div",{class:"panel recap"},el("h3",{text:"Những dòng bạn đã viết"}));
+  HOI.forEach((h,i)=>{ const r=S.hoi[i]&&S.hoi[i].reflection; if(r) rec.append(el("div",{class:"ref"},el("small",{text:h.num+": "+h.name}),r)); });
+  root.append(rec);
+  root.append(el("div",{class:"panel"},el("h3",{text:"Bảy điều mang theo"}),
+    el("ol",{class:"keep"},...["Biết mình đi tìm gì trước khi bước.","Không mang rác về nhà, không xả rác ra đường.","Đừng tin ngay anh Phiên Dịch.","Chìa khóa bình an nằm trong tay mình.","Gọi đúng tên sợi dây đang kéo mình.","Thấy rõ thì hết sợ, không cần chiến đấu.","Đèn mình sáng rồi thì thắp cho người."].map(t=>el("li",{text:t})))));
+  root.append(el("div",{class:"panel"},el("h3",{text:"Ôn lại từng bước"}),el("p",{class:"muted",text:"Đi xong một lần chưa phải là xong. Bước nào thấy mình còn chông chênh, đọc lại bài tương ứng rồi chơi lại hồi ấy."}),
+    el("ol",{class:"keep"},...DOC_LAI.map(d=>el("li",{},aLink("../hoc-phap/tu-buoc.html#"+d[0],d[1])))),
+    el("p",{class:"muted",style:"margin-top:8px"},aLink("../hoc-phap/hai-con-duong.html","Cách học theo Văn, Tư, Tu: đọc, nghĩ, làm, kiểm chứng"))));
+  root.append(el("div",{class:"row",style:"justify-content:center;margin-top:20px"},
+    el("button",{class:"btn ghost",onclick:()=>{renderMap();show("sMap");}},"Về bản đồ"),
+    el("button",{class:"btn ghost",onclick:()=>{ if(confirm("Đi lại từ hồi thứ nhất? Những dòng bạn đã viết sẽ bị xóa.")){ const keep={name:S.name,age:S.age,gender:S.gender,burdens:S.burdens}; S=Object.assign(fresh(),keep); save(); setLight(); renderStart(); show("sStart"); } }},"Đi lại từ đầu")));
+}
+
+/* ===================== KHỞI CHẠY ===================== */
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("#veil").classList.contains("on")){ closeVeil(); renderMap(); show("sMap"); } });
+addEventListener("online",()=>{ if(current==="sHoi"&&curHoi!=null) renderHoi(curHoi); });
+setLight(); renderWelcome(); initCloud();
+
+</script>
+<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+<script>(function(){try{var st=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;if(st||!/^https?:/.test(location.protocol))return;var h;try{h=localStorage.getItem('pwa-hide-an-vui')}catch(e){}if(h)return;
+var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),dp=null;
+function show(){if(document.getElementById('pwa-tip'))return;var d=document.createElement('div');d.id='pwa-tip';d.setAttribute('role','dialog');
+d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;background:#fff;color:#222;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:12px 14px;font:15px/1.45 "Be Vietnam Pro",system-ui,-apple-system,sans-serif;display:flex;gap:10px;align-items:center;border-left:6px solid #C2577A';
+d.innerHTML='<img src="icons/icon-192.png" alt="" style="width:40px;height:40px;border-radius:9px"><div style="flex:1"><b>Cài lên điện thoại</b><br><span>'+(ios?'Bấm <b>Chia sẻ</b> rồi chọn <b>Thêm vào MH chính</b> để mở như app và dùng offline.':'Bấm <b>Cài đặt</b> để thêm vào màn hình chính và dùng offline.')+'</span></div>'+(dp?'<button id="pwa-in" style="border:0;background:#C2577A;color:#fff;border-radius:999px;padding:8px 12px;font:inherit">Cài đặt</button>':'')+'<button id="pwa-x" aria-label="Ẩn" style="border:0;background:none;font-size:20px;color:#888">✕</button>';
+document.body.appendChild(d);document.getElementById('pwa-x').onclick=function(){d.remove();try{localStorage.setItem('pwa-hide-an-vui','1')}catch(e){}};
+var b=document.getElementById('pwa-in');if(b)b.onclick=function(){dp.prompt();dp.userChoice.finally(function(){d.remove()})}}
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var o=document.getElementById('pwa-tip');if(o)o.remove();show()});
+if(ios)addEventListener('load',function(){setTimeout(show,2500)})}catch(e){}})();</script>
+</body>
+</html>
