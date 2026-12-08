@@ -1,0 +1,23 @@
+{
+ "name": "Định Tâm Đường",
+ "short_name": "Định Tâm Đường",
+ "description": "Một khu vườn nhỏ cho tâm: thở chậm lại, học Phật pháp từ gốc, tập nhìn rõ điều mình đang nghe, đang tin.",
+ "lang": "vi",
+ "id": "/",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#F3F5F0",
+ "theme_color": "#2F5E3F",
+ "icons": [
+  {"src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "/img/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ],
+ "shortcuts": [
+  {"name": "Học Phật pháp", "url": "/hoc-phap/"},
+  {"name": "Lộ trình của riêng bạn", "url": "/hoc-phap/ke-hoach.html"},
+  {"name": "Truyện Giang Hồ Loạn Kê", "url": "/van-chuong/"},
+  {"name": "Đường Về An Vui", "url": "/an-vui/"}
+ ]
+}

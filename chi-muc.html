@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head><link rel="stylesheet" href="css/phong.css">
+<head><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2F5E3F"><link rel="apple-touch-icon" href="img/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Định Tâm Đường"><link rel="stylesheet" href="css/phong.css">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chỉ mục clip và số liệu kênh · Định Tâm Đường</title>
@@ -366,5 +366,5 @@ fetch('data/doan.json').then(r => r.json()).then(G => {
 }).catch(() => { document.getElementById('segSrc').textContent = 'Chưa tải được chỉ mục theo đoạn.'; });
 </script>
 <script src="js/dem.js"></script>
-<script src="js/clip-mat.js" defer></script></body>
+<script src="js/clip-mat.js" defer></script><script src="js/cai-dat.js" defer></script></body>
 </html>
