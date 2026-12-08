@@ -162,3 +162,7 @@ table.ss td.n,table.ss th.n{text-align:right}
 @media (max-width:560px){.dong{grid-template-columns:110px 1fr}.tc .tm{font-size:8.5px}}
 
 .tho-them{font-size:14px;color:var(--chu-2);margin:10px 0 0}.nut-tho-day-du{display:inline-block;margin-top:6px;font-weight:600;color:var(--reu);border:1px solid var(--reu);border-radius:999px;padding:6px 14px;text-decoration:none}
+
+.hop.gm{border-left:4px solid #6FA06A;background:linear-gradient(135deg,rgba(168,203,152,.18),rgba(251,227,234,.18))}
+.hop.gm .gm-nho{font-size:13.5px;color:var(--chu-2);margin-top:4px}.gm-mam{font-size:1.1em}
+.kh-gm{border:1px solid #A8CB98;border-radius:14px;padding:12px 16px;margin:0 0 14px;background:rgba(168,203,152,.14);font-size:15.5px}.kh-gm ul{margin:6px 0 0;padding-left:20px}

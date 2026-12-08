@@ -78,9 +78,9 @@
 <li><b>Cuối tuần tự kiểm chứng.</b> Không chấm điểm mình giỏi hay dở; chỉ xem tham, sân, si, sợ trong mình có nhẹ đi chút nào không. Nếu chưa, quay lại bước Văn của tuần ấy và đọc chậm hơn.</li>
 <li><b>Không cần ai xác nhận.</b> Bạn là người duy nhất thấy được tâm mình. Người hướng dẫn tốt chỉ đường, không giữ chìa khóa.</li>
 <li><b>Hết bốn tuần,</b> quay lại trả lời tám câu hỏi lần nữa. Câu trả lời đổi đi chính là dấu hiệu mình đang đi.</li>
-<li><b>Khi khó quá,</b> nhất là mất ngủ kéo dài, buồn nặng hoặc có ý nghĩ làm hại bản thân, hãy tìm tới thầy thuốc hoặc người thân tin cậy. Học đạo không thay cho chữa bệnh.</li>
+<li><b>Khi khó quá,</b> nhất là mất ngủ kéo dài, buồn nặng hoặc có ý nghĩ làm hại bản thân, hãy tìm tới thầy thuốc hoặc người thân tin cậy. Học đạo không thay cho chữa bệnh. Muốn hiểu thêm về giấc ngủ, vi chất, khám định kỳ, ghé <a href="https://gieomamsuckhoe.com/" target="_blank" rel="noopener">Gieo Mầm Sức Khỏe</a>.</li>
 </ul>
-<script>(function(){
+<script>window.DTD_GM={met:[['bai-viet/mat-ngu-vi-chat-giup-duoc-den-dau.html','Mất ngủ: vi chất giúp được đến đâu, khi nào phải đi khám'],['bai-viet/tho-4-7-8-truoc-khi-ngu.html','Thở 4–7–8 trước khi ngủ']],lo_so:[['bai-viet/tho-4-7-8-truoc-khi-ngu.html','Thở 4–7–8 trước khi ngủ'],['bai-viet/song-ky-luat-van-mang-sieu-thi-benh.html','Stress kéo dài làm thân hao mòn ra sao']],gian:[['bai-viet/song-ky-luat-van-mang-sieu-thi-benh.html','Stress kéo dài làm thân hao mòn ra sao'],['#tam','Góc Tâm an: thở, thiền, cảm xúc']],tham:[['bai-viet/thuoc-bo-nao-co-that-khong.html','“Thuốc bổ não” có thật không? Ba nhóm người dễ mua nhầm'],['bai-viet/mua-vi-chat-o-dau-cho-yen-tam.html','Mua vi chất ở đâu cho yên tâm']],nghi:[['bai-viet/thuoc-bo-nao-co-that-khong.html','“Thuốc bổ não” có thật không?'],['bai-viet/khan-gia-hoi-bac-si.html','20 câu khán giả hỏi bác sĩ nhiều nhất']],it:[['#than','Góc Thân khoẻ: vận động, giấc ngủ, dinh dưỡng'],['mam-hieu/','Mầm Hiểu: sổ tay hiểu vi chất']],cao:[['bai-viet/kham-suc-khoe-dinh-ky-xet-nghiem-gi.html','Khám sức khoẻ định kỳ: xét nghiệm gì'],['bai-viet/uong-nhieu-thuoc-va-vi-chat-cung-luc.html','Uống nhiều thuốc và vi chất cùng lúc']]};(function(){
 var K='dtd-ke-hoach',KD='dtd-ke-hoach-ngay';
 var f=document.getElementById('kh-form'),out=document.getElementById('kh-ket-qua');if(!f||!out)return;
 var B={
@@ -124,6 +124,8 @@ function ve(d){
   +'<p>Gánh nặng đang mang: <b>'+TEN_GANH[d.ganh]+'</b>. Thời gian mỗi ngày: <b>'+d.tg+' phút</b>, chia ra: thở '+tg.tho+' phút, đọc '+tg.doc+' phút, làm và ghi '+tg.tu+' phút.</p>'
   +'<div class="kh-the-nho"><b>Mở đầu mỗi ngày: '+th[1]+'</b> '+th[2]+'. '+(d.tg==='5'?'Thở hai phút trên trang chủ cũng được.':'')+' <a class="nut-tho-day-du" href="https://tho.hlvsuckhoe.com/?kt='+th[0]+'" target="_blank" rel="noopener">Mở bài '+th[1]+' →</a></div></div>';
  if(d.nhom==='ap_luc')h+='<div class="kh-canh"><b>Một điều nên biết trước khi đi tiếp.</b> Một con đường lành không bắt bạn góp tiền để được an, không doạ phạt khi bạn hỏi lại. Bạn không cần rời ai ngay, chỉ cần đọc chậm '+a('hai-con-duong.html#d4','ba dấu hiệu cần dừng lại')+' rồi tự xem. Đức Phật dặn người Kalama hãy tự mình thấy, không tin chỉ vì người nói là thầy mình.</div>';
+ var gm=(window.DTD_GM||{})[d.ganh]||[];if(cao&&window.DTD_GM)gm=gm.concat(window.DTD_GM.cao);
+ if(gm.length)h+='<div class="kh-gm"><b>🌱 Viên thuốc hiểu biết cho phần thân.</b> Tâm và thân đi cùng nhau. Bên trang anh em Gieo Mầm Sức Khỏe có mấy bài hợp với điều bạn đang mang:<ul>'+gm.map(function(x){return '<li><a href="https://gieomamsuckhoe.com/'+x[0]+'" target="_blank" rel="noopener">'+x[1]+'</a></li>';}).join('')+'</ul></div>';
  var hinh=['🌱','🌿','🪷','🕯️'];
  w.forEach(function(x,i){var b=B[x.b],o='';
   for(var n=1;n<=7;n++){var id='t'+(i+1)+'n'+n;o+='<label class="kh-o"><input type="checkbox" data-o="'+id+'"'+(ngay[id]?' checked':'')+'><span>'+n+'</span></label>';}
