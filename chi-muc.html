@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head>
+<head><link rel="stylesheet" href="css/phong.css">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chỉ mục clip và số liệu kênh · Định Tâm Đường</title>
@@ -18,7 +18,7 @@
   --accent:#7fb2ef;--series-1:#338ced;--series-hover:#62a7f3;--grid:#26292d;--note-bg:#2a2414;--note-line:#7a6326;
 }}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text-primary);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text-primary);font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 a{color:var(--accent)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
 header.top{background:var(--surface-1);border-bottom:1px solid var(--line)}
@@ -105,7 +105,7 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
 
   <section aria-labelledby="h-trang" class="hero">
     <h1 id="h-trang">Định Tâm Đường · quan sát độc lập</h1>
-    <p class="lead">Nơi gom lại số liệu công khai, lời người xem và những bài viết quanh các kênh YouTube bàn chuyện tu hành, tâm linh, để mỗi người tự nghe, tự đối chiếu và tự suy xét. Cùng một thước đo cho mọi bên.</p>
+    <p class="lead">Nơi gom lại số liệu công khai, lời người xem và những bài viết quanh hai kênh YouTube và hai con người đứng sau hai kênh ấy, để mỗi người tự nghe, tự đối chiếu và tự suy xét. Cùng một thước đo cho mọi bên.</p>
     <div class="cards" id="chuyen-muc">
       <a class="card" href="#chi-muc"><b>Chỉ mục clip</b><span>Tra hơn 1.000 buổi phát của kênh Trương Dũng theo tiêu đề và theo đoạn.</span></a>
       <a class="card" href="nguoi-xem.html"><b>Người xem nói gì</b><span>Bình luận của khán giả hai kênh, đếm cùng một cách, không nêu tên.</span></a><a class="card" href="xep-hang.html"><b>Bảng xếp hạng bình luận</b><span>Top 10, 20, 50 tài khoản bình luận nhiều nhất, bình luận được thích và được trả lời nhiều nhất. Tên che bớt.</span></a><a class="card" href="phan-tich-mot-nam.html"><b>Một năm bình luận ở hai kênh</b><span>Bài phân tích có biểu đồ: ai viết, viết gì, thay đổi ra sao từ 12/2025 đến 11/2026.</span></a>
@@ -366,5 +366,5 @@ fetch('data/doan.json').then(r => r.json()).then(G => {
 }).catch(() => { document.getElementById('segSrc').textContent = 'Chưa tải được chỉ mục theo đoạn.'; });
 </script>
 <script src="js/dem.js"></script>
-</body>
+<script src="js/clip-mat.js" defer></script></body>
 </html>

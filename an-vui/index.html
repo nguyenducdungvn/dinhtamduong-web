@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
-<head>
+<head><link rel="stylesheet" href="../css/phong.css">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Trò chơi chương hồi giúp mỗi người tìm lại sự an vui tự thân, dựa trên tinh thần Phật pháp nhập môn, kể bằng ngôn ngữ đời thường cho mọi lứa tuổi.">
@@ -16,7 +16,7 @@
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  --serif:"Cormorant Garamond", "Noto Serif", Georgia, serif;
+  --serif:"Lora", "Lora","Noto Serif", Georgia, serif;
   --sans:"Be Vietnam Pro", "Segoe UI", Roboto, Arial, sans-serif;
 }
 @media (prefers-color-scheme:dark){
@@ -614,6 +614,15 @@ const LAMPS = {
   "Quan niệm":"Những điều mình tin chắc như “phải thế này mới đúng”: chúng từ đâu ra? Là sự thật, hay chỉ là cách mình quen gọi tên?"
 };
 
+const DOC_LAI=[["b1","Bước 1. Biết mình đi về đâu","c3","Bốn cảnh và câu hỏi lớn"],["b2","Bước 2. Đặt cái bị rác xuống","c10","Bốn mươi lăm năm đi giữa đời"],["b3","Bước 3. Nhận mặt anh Phiên Dịch","c10","Mũi tên thứ hai"],["b4","Bước 4. An bên trong, ổn bên ngoài","c7","Ký ức dưới gốc cây hồng táo"],["b5","Bước 5. Tháo những sợi dây xỏ mũi","c8","Đêm dưới cội bồ đề"],["b6","Bước 6. Thắp đèn soi bốn chỗ","c12","Vậy con đường ấy là gì?"],["b7","Bước 7. Truyền đèn và chăm vườn","c11","Lời cuối: tự thắp đuốc"]];
+const LINK_ST="color:#8a5a00;text-decoration:underline;text-underline-offset:3px";
+function aLink(href,text){ return el("a",{href:href,target:"_blank",rel:"noopener",style:LINK_ST,text:text}); }
+function docLai(i,kieu){ const d=DOC_LAI[i]; if(!d) return null;
+  const w=el("p",{class:"doclai",style:"font-size:14px;margin:10px 0 0;line-height:1.6"}), T=t=>document.createTextNode(t);
+  if(kieu==="sai") w.append(T("Gợi ý: đọc lại "),aLink("../hoc-phap/tu-buoc.html#"+d[0],d[1]),T(" rồi chọn lại nhé."));
+  else if(kieu==="roi") w.append(T("Lòng còn rối cũng không sao. Trước khi đi tiếp, có thể đọc lại "),aLink("../hoc-phap/tu-buoc.html#"+d[0],d[1]),T(", hoặc chặng "),aLink("../hoc-phap/cuoc-doi-duc-phat.html#"+d[2],d[3]),T(" trong cuộc đời Đức Phật."));
+  else w.append(T("📖 Hồi này đi cùng "),aLink("../hoc-phap/tu-buoc.html#"+d[0],d[1]),T(". Muốn hiểu sâu hơn, đọc thêm chặng "),aLink("../hoc-phap/cuoc-doi-duc-phat.html#"+d[2],d[3]),T("."));
+  return w; }
 /* ===================== TRẠNG THÁI & LƯU TRỮ ===================== */
 const KEY="duong-ve-an-vui-v3";
 const fresh=()=>({name:"",gender:"",age:"",burdens:[],calm:[],hoi:{},started:false,updatedAt:0});
@@ -773,7 +782,7 @@ const GATES=[["nghe","Cửa Nghe","Nghe chuyện cùng bạn đồng hành"],["n
 function renderHoi(i){
   curHoi=i;
   const h=C(i), st=H(i), root=$("#sHoi"); root.innerHTML="";
-  root.append(el("div",{class:"hoi-head"},el("div",{class:"num",text:h.num}),el("h2",{text:h.name}),el("p",{class:"couplet"},el("span",{text:h.couplet[0]}),el("span",{text:h.couplet[1]}))));
+  root.append(el("div",{class:"hoi-head"},el("div",{class:"num",text:h.num}),el("h2",{text:h.name}),el("p",{class:"couplet"},el("span",{text:h.couplet[0]}),el("span",{text:h.couplet[1]})),docLai(i)));
   const firstOpen=GATES.findIndex(g=>!st.gates[g[0]]);
   GATES.forEach(([key,title,sub],gi)=>{
     const isDone=!!st.gates[key], isActive=gi===firstOpen, isLocked=!isDone&&!isActive;
@@ -812,7 +821,7 @@ function buildNgam(body,h,i,isDone){
   const next=el("div",{class:"row",style:"display:none"},el("button",{class:"btn",onclick:()=>passGate(i,"ngam")},"Qua cửa này"));
   q.opts.forEach(([t,ok,f])=>{
     const b=el("button",{class:"opt",type:"button",onclick:()=>{
-      b.classList.add(ok?"right":"wrong"); fb.style.display="block"; fb.className="fb "+(ok?"ok":"no"); fb.textContent=fx(f);
+      b.classList.add(ok?"right":"wrong"); fb.style.display="block"; fb.className="fb "+(ok?"ok":"no"); fb.textContent=fx(f); if(!ok){ const g=docLai(i,"sai"); if(g) fb.append(g); }
       if(ok){ opts.querySelectorAll(".opt").forEach(x=>x.disabled=true); next.style.display="flex"; }
       else if(!reduce){ b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),400); }
     }},fx(t));
@@ -955,6 +964,7 @@ function finishHoi(i){
   let revealed=false;
   function reveal(){
     if(revealed) return; revealed=true; S.calm.push(pick); save();
+    if(pick<=2||(prev&&pick<prev)){ const g=docLai(i,"roi"); if(g) say.append(g); }
     if(prev&&pick>prev) say.append(el("p",{style:"color:var(--leaf);font-weight:500",text:"Lòng bạn đã an hơn lúc trước: từ "+prev+" lên "+pick+"."}));
     const b=bubble(""); const tz=b.querySelector(".say"); say.append(b);
     const txt=h.teaser?fx(h.teaser):fx("Bảy cánh sen nở hết rồi! Sương mù tan rồi! Nhưng đây đâu phải kết thúc, {B} ơi. Đây là ngày đầu tiên {B} tự đi trên con đường của mình.");
@@ -989,6 +999,9 @@ function renderEnd(){
   root.append(rec);
   root.append(el("div",{class:"panel"},el("h3",{text:"Bảy điều mang theo"}),
     el("ol",{class:"keep"},...["Biết mình đi tìm gì trước khi bước.","Không mang rác về nhà, không xả rác ra đường.","Đừng tin ngay anh Phiên Dịch.","Chìa khóa bình an nằm trong tay mình.","Gọi đúng tên sợi dây đang kéo mình.","Thấy rõ thì hết sợ, không cần chiến đấu.","Đèn mình sáng rồi thì thắp cho người."].map(t=>el("li",{text:t})))));
+  root.append(el("div",{class:"panel"},el("h3",{text:"Ôn lại từng bước"}),el("p",{class:"muted",text:"Đi xong một lần chưa phải là xong. Bước nào thấy mình còn chông chênh, đọc lại bài tương ứng rồi chơi lại hồi ấy."}),
+    el("ol",{class:"keep"},...DOC_LAI.map(d=>el("li",{},aLink("../hoc-phap/tu-buoc.html#"+d[0],d[1])))),
+    el("p",{class:"muted",style:"margin-top:8px"},aLink("../hoc-phap/hai-con-duong.html","Cách học theo Văn, Tư, Tu: đọc, nghĩ, làm, kiểm chứng"))));
   root.append(el("div",{class:"row",style:"justify-content:center;margin-top:20px"},
     el("button",{class:"btn ghost",onclick:()=>{renderMap();show("sMap");}},"Về bản đồ"),
     el("button",{class:"btn ghost",onclick:()=>{ if(confirm("Đi lại từ hồi thứ nhất? Những dòng bạn đã viết sẽ bị xóa.")){ const keep={name:S.name,age:S.age,gender:S.gender,burdens:S.burdens}; S=Object.assign(fresh(),keep); save(); setLight(); renderStart(); show("sStart"); } }},"Đi lại từ đầu")));
@@ -1004,7 +1017,7 @@ setLight(); renderWelcome(); initCloud();
 <script>(function(){try{var st=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;if(st||!/^https?:/.test(location.protocol))return;var h;try{h=localStorage.getItem('pwa-hide-an-vui')}catch(e){}if(h)return;
 var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),dp=null;
 function show(){if(document.getElementById('pwa-tip'))return;var d=document.createElement('div');d.id='pwa-tip';d.setAttribute('role','dialog');
-d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;background:#fff;color:#222;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:12px 14px;font:15px/1.45 system-ui,-apple-system,sans-serif;display:flex;gap:10px;align-items:center;border-left:6px solid #C2577A';
+d.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;background:#fff;color:#222;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:12px 14px;font:15px/1.45 "Be Vietnam Pro",system-ui,-apple-system,sans-serif;display:flex;gap:10px;align-items:center;border-left:6px solid #C2577A';
 d.innerHTML='<img src="icons/icon-192.png" alt="" style="width:40px;height:40px;border-radius:9px"><div style="flex:1"><b>Cài lên điện thoại</b><br><span>'+(ios?'Bấm <b>Chia sẻ</b> rồi chọn <b>Thêm vào MH chính</b> để mở như app và dùng offline.':'Bấm <b>Cài đặt</b> để thêm vào màn hình chính và dùng offline.')+'</span></div>'+(dp?'<button id="pwa-in" style="border:0;background:#C2577A;color:#fff;border-radius:999px;padding:8px 12px;font:inherit">Cài đặt</button>':'')+'<button id="pwa-x" aria-label="Ẩn" style="border:0;background:none;font-size:20px;color:#888">✕</button>';
 document.body.appendChild(d);document.getElementById('pwa-x').onclick=function(){d.remove();try{localStorage.setItem('pwa-hide-an-vui','1')}catch(e){}};
 var b=document.getElementById('pwa-in');if(b)b.onclick=function(){dp.prompt();dp.userChoice.finally(function(){d.remove()})}}
