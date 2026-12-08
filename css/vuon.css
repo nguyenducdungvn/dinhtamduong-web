@@ -93,6 +93,59 @@ ol.duong li.dang .tram{background:var(--sen);border-color:var(--sen);color:#fff}
 table.ss{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}table.ss th,table.ss td{border-bottom:1px solid var(--vien);padding:9px 8px;text-align:left;vertical-align:top}table.ss th{background:var(--be-mat)}
 .doc-lai{margin-top:10px;font-size:14px}
 
+figure.mh svg{box-shadow:0 6px 20px rgba(31,42,35,.10)}
+@media (prefers-reduced-motion:no-preference){
+.mh .toa{animation:mh-toa 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.mh .chop{animation:mh-chop 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.mh .lung{animation:mh-lung 7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.mh .may{animation:mh-may 18s ease-in-out infinite alternate}
+.mh .sao{animation:mh-sao 3s ease-in-out infinite}.mh .sao:nth-of-type(2n){animation-delay:1.2s}.mh .sao:nth-of-type(3n){animation-delay:2s}
+.mh .sao-mai{animation:mh-sao 2.4s ease-in-out infinite}
+.mh .song{animation:mh-song 5s ease-in-out infinite alternate}
+.mh .chay{animation:mh-chay 6s linear infinite}
+.mh .xoay{animation:mh-xoay 40s linear infinite;transform-box:fill-box;transform-origin:center}
+.mh .nhun{animation:mh-nhun 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.mh .khoi{animation:mh-may 6s ease-in-out infinite alternate}
+.mh .chim{animation:mh-chim 9s ease-in-out infinite alternate}
+}
+@keyframes mh-toa{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes mh-chop{0%,100%{transform:scale(1,1)}30%{transform:scale(.92,1.08) skewX(2deg)}60%{transform:scale(1.04,.96) skewX(-2deg)}}
+@keyframes mh-lung{0%,100%{transform:rotate(0)}50%{transform:rotate(1.6deg)}}
+@keyframes mh-may{from{transform:translateX(0)}to{transform:translateX(16px)}}
+@keyframes mh-sao{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes mh-song{from{transform:translateX(0)}to{transform:translateX(10px)}}
+@keyframes mh-chay{to{stroke-dashoffset:-110}}
+@keyframes mh-xoay{to{transform:rotate(360deg)}}
+@keyframes mh-nhun{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes mh-chim{from{transform:translate(0,0)}to{transform:translate(30px,-6px)}}
+
+.kh-form fieldset{border:1px solid var(--vien);border-radius:14px;padding:12px 16px 10px;margin:0 0 14px;background:var(--be-mat)}
+.kh-form fieldset.thieu{border-color:var(--sen);box-shadow:0 0 0 2px rgba(214,94,133,.18)}
+.kh-form legend{font-weight:600;padding:0 6px;display:flex;gap:8px;align-items:center}.kh-form legend span{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--reu);color:#fff;font-size:13px;align-items:center;justify-content:center;flex:none}
+.kh-form label{display:block;padding:7px 10px;border-radius:10px;cursor:pointer;font-size:16px}.kh-form label:hover{background:rgba(127,168,134,.14)}
+.kh-form input[type=radio]{accent-color:var(--reu);margin-right:8px;transform:scale(1.15)}
+.kh-form label:has(input:checked){background:rgba(127,168,134,.22);font-weight:500}
+.kh-ten{margin:6px 0 4px}.kh-ten input{display:block;margin-top:6px;width:min(320px,100%);padding:9px 12px;border:1px solid var(--vien);border-radius:10px;font:inherit;background:var(--trang);color:var(--chu)}
+.kh-nut button{font:600 16px/1 "Be Vietnam Pro",system-ui,sans-serif;border:0;border-radius:999px;background:var(--reu);color:#fff;padding:12px 22px;cursor:pointer;margin:6px 6px 0 0}
+.kh-nut button.phu{background:transparent;color:var(--reu);border:1px solid var(--reu)}
+.kh-thieu{color:var(--sen);font-size:14px}.kh-cho{color:var(--chu-2);font-style:italic}
+.kh-dau{border-radius:18px;padding:18px 20px;background:linear-gradient(135deg,#FBE3EA,#EAF3E6);color:#1F2A23;margin:10px 0 18px}
+.kh-dau h3{font-family:Lora,serif;font-size:22px;margin:2px 0 8px}.kh-nho{margin:0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#7A4A5A}
+.kh-the-nho{background:rgba(255,255,255,.7);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:15px}.kh-dau a{color:#2F5E3F}
+.kh-canh{border-left:4px solid #D99A1E;background:#FFF4D6;color:#4A3A10;border-radius:0 12px 12px 0;padding:12px 16px;margin:0 0 18px;font-size:15.5px}.kh-canh a{color:#7A4A00}
+.kh-tuan{border:1px solid var(--vien);border-radius:16px;padding:14px 18px;margin:0 0 14px;background:var(--be-mat);position:relative}
+.kh-tuan:not(:last-of-type):after{content:"";position:absolute;left:38px;bottom:-15px;height:14px;border-left:3px dashed var(--la)}
+.kh-tuan-dau{display:flex;gap:12px;align-items:center;margin-bottom:6px}.kh-so{font-size:28px;width:44px;height:44px;border-radius:50%;background:var(--nen);display:flex;align-items:center;justify-content:center;border:2px solid var(--la)}
+.kh-tuan-dau small{display:block;font-size:12.5px;color:var(--chu-2);text-transform:uppercase;letter-spacing:.08em}.kh-tuan-dau b{font-family:Lora,serif;font-size:19px}
+.kh-tuan dl{margin:6px 0 4px;display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:15.5px}.kh-tuan dt{font-weight:600;color:var(--reu)}.kh-tuan dd{margin:0}
+.kh-ngay{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px;color:var(--chu-2)}
+.kh-o input{position:absolute;opacity:0}.kh-o span{display:inline-flex;width:30px;height:30px;border-radius:50%;border:2px solid var(--la);align-items:center;justify-content:center;font-size:13px;cursor:pointer;color:var(--chu)}
+.kh-o input:checked+span{background:var(--reu);border-color:var(--reu);color:#fff}.kh-o input:focus-visible+span{outline:2px solid var(--sen)}
+.kh-meo{background:var(--be-mat);border:1px dashed var(--la);border-radius:14px;padding:12px 16px;font-size:15.5px}
+@media (max-width:560px){.kh-tuan dl{grid-template-columns:1fr}.kh-tuan dt{margin-top:6px}}
+@media print{header.dau,footer.cuoi,.nut-so-do,.ban-do-nho,.so-do,figure.mh,#k1,#k1+p,#k2,.kh-form,#k4,#k4+ul,.tiep,.kh-nut,.mo,article.bai>h1,.lead,.ve-so-do{display:none!important}
+body{background:#fff}.kh-tuan{break-inside:avoid}.kh-dau{background:#fff;border:1px solid #ccc}}
+
 .cot{margin:10px 0 18px}.dong{display:grid;grid-template-columns:minmax(120px,240px) 1fr;gap:10px;align-items:center;margin:5px 0;font-size:14.5px}
 .dong .nh{color:var(--chu-2)}.dong .th{position:relative;display:flex;align-items:center;gap:8px;min-width:0}.dong .th i{display:block;height:14px;border-radius:0 5px 5px 0;min-width:2px;flex:none;max-width:70%}
 .dong .th em{font-style:normal;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
