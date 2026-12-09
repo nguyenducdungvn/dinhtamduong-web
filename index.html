@@ -4,7 +4,37 @@
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/vuon.css"></head><body>
 <header class="dau"><div class="wrap"><a class="ten" href="./"><img src="img/logo-dtd.svg" alt=""><span><b>Định Tâm Đường</b><small>Quan sát độc lập hai kênh YouTube</small></span></a>
 <nav class="chinh" aria-label="Lối đi"><a href="hai-kenh-noi-gi.html">Hai kênh nói gì</a><a href="chi-muc.html">Chỉ mục clip</a><a href="nguoi-xem.html">Người xem nói gì</a><a href="phan-tich-mot-nam.html">Một năm bình luận</a><a href="xep-hang.html">Xếp hạng</a><a href="van-chuong/">Truyện</a><a href="bai-hoc-thuc-te.html">Bài học rút ra</a></nav></div></header>
-<main>
+<main><section class="ghim" id="binh-chon" aria-labelledby="h-ghim"><div class="wrap">
+<p class="ghim-nhan">📌 Đang ghim · Mời bạn góp ý</p>
+<h2 id="h-ghim">Bình chọn: có nên đầu tư làm chỉ mục đầy đủ?</h2>
+<p>Chỉ mục đầy đủ nghĩa là chép lời hơn 1.100 giờ phát, chia đoạn theo chủ đề, gắn mốc phút để bấm là nghe đúng đoạn, và một sổ ghi chú đối chiếu cho các thông tin cần kiểm chứng. Việc này tốn nhiều công và chi phí máy, nên người làm muốn biết ý mọi người trước.</p>
+<div class="ghim-2"><form id="voteForm" class="vote">
+<label><input type="radio" name="vote" value="1" data-ten="Rất đáng, nên làm đầy đủ" required> <span><b>Rất đáng, nên làm đầy đủ</b><br><small>Tôi sẽ dùng để tra cứu thường xuyên.</small></span></label>
+<label><input type="radio" name="vote" value="2" data-ten="Chỉ nên làm phần Phật pháp, tu tập"> <span><b>Chỉ nên làm phần Phật pháp, tu tập</b><br><small>Bỏ qua phần bình luận vụ việc.</small></span></label>
+<label><input type="radio" name="vote" value="3" data-ten="Chỉ mục theo tiêu đề là đủ"> <span><b>Chỉ mục theo tiêu đề là đủ</b><br><small>Không cần làm sâu hơn.</small></span></label>
+<label><input type="radio" name="vote" value="4" data-ten="Không cần"> <span><b>Không cần</b></span></label>
+<label for="voteNote" class="ghi">Bạn muốn tra cứu chủ đề nào nhất? (không bắt buộc)<textarea id="voteNote" name="note" maxlength="500" placeholder="Ví dụ: cách nhận biết lừa đảo nhân danh tâm linh…"></textarea></label>
+<div><button class="nut" type="submit">Gửi bình chọn</button></div>
+<p class="src" id="voteMsg" aria-live="polite"></p>
+</form><div id="voteKq" class="vote-kq" aria-live="polite"></div></div>
+</div></section>
+<script>
+(function(){const API=()=>((window.DTD||{}).API||'https://dtd-dem.nddzungx.workers.dev');
+const vm=document.getElementById('voteMsg'),prev=localStorage.getItem('dtd_vote'),kqEl=document.getElementById('voteKq');
+const ten=v=>(document.querySelector('#voteForm input[value="'+v+'"]')||{dataset:{}}).dataset.ten||v;
+const kq=' <a href="thong-ke.html">Xem kết quả và lượt xem</a>.';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(prev){vm.innerHTML='Bạn đã chọn: “'+esc(ten(prev))+'”. Có thể chọn lại nếu đổi ý.'+kq;const r=document.querySelector('#voteForm input[value="'+prev+'"]');if(r)r.checked=true;}
+const tai=()=>fetch(API()+'/binh-chon').then(r=>r.json()).then(j=>{const t=j.tong||0,mine=localStorage.getItem('dtd_vote');
+kqEl.innerHTML='<div class="t">'+t.toLocaleString('vi-VN')+' người đã bình chọn</div>'+j.ket_qua.map(x=>{const pc=t?x.so*100/t:0,m=String(x.ma)===mine;
+return '<div class="r'+(m?' minh':'')+'"><span>'+esc(x.ten)+(m?' (bạn chọn)':'')+'</span><span><b>'+pc.toFixed(1).replace('.',',')+'%</b> · '+Number(x.so).toLocaleString('vi-VN')+' người</span><div class="bar"><i style="width:'+pc.toFixed(1)+'%"></i></div></div>';}).join('');}).catch(()=>{});
+tai();
+document.getElementById('voteForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),v=f.get('vote'),note=(f.get('note')||'').toString().slice(0,500);
+const b=e.target.querySelector('button');b.disabled=true;vm.textContent='Đang gửi…';const D=window.DTD||{};
+fetch(API()+'/binh-chon',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({vid:D.vid||localStorage.getItem('dtd_vid'),chon:Number(v),y_kien:note})})
+.then(r=>r.json()).then(j=>{if(!j.ok)throw 0;localStorage.setItem('dtd_vote',v);vm.innerHTML='Cảm ơn bạn, bình chọn đã được ghi nhận.'+kq;tai();})
+.catch(()=>{vm.textContent='Chưa gửi được, bạn thử lại sau nhé.';}).finally(()=>{b.disabled=false;});});})();
+</script>
 <div class="wrap hero dtd-hero">
 <div class="chu-hero"><p class="mo">Quan sát độc lập, do một người xem tự làm</p>
 <h1>Hai kênh YouTube,<br>một thước đo.</h1>
