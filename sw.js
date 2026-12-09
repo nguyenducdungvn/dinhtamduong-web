@@ -1,5 +1,5 @@
 // Định Tâm Đường: chạy được khi mất mạng. Trang: lấy mạng trước, mất mạng thì dùng bản đã lưu.
-const CACHE = 'dtd-1426ff31ae';
+const CACHE = 'dtd-5eefa77ef5';
 const CORE = ['/', '/index.html', '/hai-kenh-noi-gi.html', '/chi-muc.html', '/nguoi-xem.html', '/phan-tich-mot-nam.html', '/xep-hang.html',
   '/bai-hoc-thuc-te.html', '/van-chuong/', '/css/vuon.css', '/css/phong.css', '/img/logo-dtd.svg', '/js/dem.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE).catch(() => {}))); self.skipWaiting(); });
