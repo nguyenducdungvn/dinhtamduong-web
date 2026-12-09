@@ -97,10 +97,26 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
 <body>
 <header class="top"><div class="wrap">
   <div class="brand">dinhtamduong.com<small>Quan sát độc lập, do một người xem tự làm</small></div>
-  <nav aria-label="Mục lục"><a href="./">Khu vườn</a><a href="bai-hoc-thuc-te.html">Bài học thực tế</a><a href="#so-lieu">Số liệu</a><a href="#chi-muc">Chỉ mục</a><a href="#theo-doan">Theo đoạn</a><a href="#binh-chon">Bình chọn</a><a href="thong-ke.html">Kết quả</a><a href="nguoi-xem.html">Người xem</a><a href="phan-tich-mot-nam.html">Một năm</a><a href="xep-hang.html">Xếp hạng</a><a href="van-chuong/">Văn chương</a><a href="#mien-tru">Miễn trừ</a></nav>
+  <nav aria-label="Mục lục"><a href="./">Trang chủ</a><a href="bai-hoc-thuc-te.html">Bài học rút ra</a><a href="#so-lieu">Số liệu</a><a href="#chi-muc">Chỉ mục</a><a href="#theo-doan">Theo đoạn</a><a href="#binh-chon">Bình chọn</a><a href="thong-ke.html">Kết quả</a><a href="nguoi-xem.html">Người xem</a><a href="phan-tich-mot-nam.html">Một năm</a><a href="xep-hang.html">Xếp hạng</a><a href="van-chuong/">Văn chương</a><a href="#mien-tru">Miễn trừ</a></nav>
 </div></header>
 
 <main class="wrap">
+
+  <section id="binh-chon" aria-labelledby="h-binh-chon">
+    <p style="margin:0;font-weight:600;color:#9a6a12">📌 Đang ghim</p><h2 id="h-binh-chon">Bình chọn: có nên đầu tư làm chỉ mục đầy đủ?</h2>
+    <p class="lead">Chỉ mục đầy đủ nghĩa là chép lời hơn 1.100 giờ phát, chia đoạn theo chủ đề, gắn mốc phút để bấm là nghe đúng đoạn, và một sổ ghi chú đối chiếu cho các thông tin cần kiểm chứng. Việc này tốn nhiều công và chi phí máy, nên người làm muốn biết ý mọi người trước.</p>
+    <form id="voteForm" class="vote">
+      <label><input type="radio" name="vote" value="1" data-ten="Rất đáng, nên làm đầy đủ" required> <span><b>Rất đáng, nên làm đầy đủ</b><br><small>Tôi sẽ dùng để tra cứu thường xuyên.</small></span></label>
+      <label><input type="radio" name="vote" value="2" data-ten="Chỉ nên làm phần Phật pháp, tu tập"> <span><b>Chỉ nên làm phần Phật pháp, tu tập</b><br><small>Bỏ qua phần bình luận vụ việc.</small></span></label>
+      <label><input type="radio" name="vote" value="3" data-ten="Chỉ mục theo tiêu đề là đủ"> <span><b>Chỉ mục theo tiêu đề là đủ</b><br><small>Không cần làm sâu hơn.</small></span></label>
+      <label><input type="radio" name="vote" value="4" data-ten="Không cần"> <span><b>Không cần</b></span></label>
+      <label for="voteNote" style="display:block;border:0;padding:0;cursor:default">Bạn muốn tra cứu chủ đề nào nhất? (không bắt buộc)
+        <textarea id="voteNote" name="note" maxlength="500" placeholder="Ví dụ: cách nhận biết lừa đảo nhân danh tâm linh…"></textarea></label>
+      <div><button class="btn" type="submit">Gửi bình chọn</button></div>
+      <p class="src" id="voteMsg" aria-live="polite"></p>
+    </form>
+    <div id="voteKq" class="vote-kq" aria-live="polite"></div>
+  </section>
   <div class="notice" role="note"><strong>Lưu ý:</strong> Đây là <strong>trang cá nhân</strong> của một người xem, <strong>không phải kênh hay trang của ông Trương Dũng</strong>, không do chủ kênh lập, duyệt hay tài trợ. Người làm trang là thành viên nhóm Facebook Định Tâm Đường và nói rõ điều này để bạn đọc tự cân nhắc. Trang gom số liệu công khai, dùng cùng một thước đo cho mọi kênh được nhắc tới. <a href="#mien-tru">Đọc tuyên bố miễn trừ</a>.</div>
 
   <section aria-labelledby="h-trang" class="hero">
@@ -173,22 +189,6 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
     <div id="segClips"></div>
     <p class="src" id="segSrc"></p>
     <p class="src">Tóm tắt do máy gắn nhãn từ phụ đề tự động, <b>chưa có người duyệt</b>, có thể sai. Tóm tắt chỉ tường thuật “chủ kênh nói về…”, không phải nhận định của trang này. Với đoạn bình luận về người hoặc vụ việc cụ thể, trang <b>không tóm tắt lại</b> các nhận định đó; mời bạn nghe trực tiếp trong clip và tự suy xét. Lời chép đầy đủ không được đăng lên trang.</p>
-  </section>
-
-  <section id="binh-chon" aria-labelledby="h-binh-chon">
-    <h2 id="h-binh-chon">Bình chọn: có nên đầu tư làm chỉ mục đầy đủ?</h2>
-    <p class="lead">Chỉ mục đầy đủ nghĩa là chép lời hơn 1.100 giờ phát, chia đoạn theo chủ đề, gắn mốc phút để bấm là nghe đúng đoạn, và một sổ ghi chú đối chiếu cho các thông tin cần kiểm chứng. Việc này tốn nhiều công và chi phí máy, nên người làm muốn biết ý mọi người trước.</p>
-    <form id="voteForm" class="vote">
-      <label><input type="radio" name="vote" value="1" data-ten="Rất đáng, nên làm đầy đủ" required> <span><b>Rất đáng, nên làm đầy đủ</b><br><small>Tôi sẽ dùng để tra cứu thường xuyên.</small></span></label>
-      <label><input type="radio" name="vote" value="2" data-ten="Chỉ nên làm phần Phật pháp, tu tập"> <span><b>Chỉ nên làm phần Phật pháp, tu tập</b><br><small>Bỏ qua phần bình luận vụ việc.</small></span></label>
-      <label><input type="radio" name="vote" value="3" data-ten="Chỉ mục theo tiêu đề là đủ"> <span><b>Chỉ mục theo tiêu đề là đủ</b><br><small>Không cần làm sâu hơn.</small></span></label>
-      <label><input type="radio" name="vote" value="4" data-ten="Không cần"> <span><b>Không cần</b></span></label>
-      <label for="voteNote" style="display:block;border:0;padding:0;cursor:default">Bạn muốn tra cứu chủ đề nào nhất? (không bắt buộc)
-        <textarea id="voteNote" name="note" maxlength="500" placeholder="Ví dụ: cách nhận biết lừa đảo nhân danh tâm linh…"></textarea></label>
-      <div><button class="btn" type="submit">Gửi bình chọn</button></div>
-      <p class="src" id="voteMsg" aria-live="polite"></p>
-    </form>
-    <div id="voteKq" class="vote-kq" aria-live="polite"></div>
   </section>
 
   <section id="mien-tru" class="disc" aria-labelledby="h-mien-tru">
