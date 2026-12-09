@@ -201,6 +201,10 @@ table.ss td.n,table.ss th.n{text-align:right}
 
 .tho-them{font-size:14px;color:var(--chu-2);margin:10px 0 0}.nut-tho-day-du{display:inline-block;margin-top:6px;font-weight:600;color:var(--reu);border:1px solid var(--reu);border-radius:999px;padding:6px 14px;text-decoration:none}
 
-.hop.gm{border-left:4px solid #6FA06A;background:linear-gradient(135deg,rgba(168,203,152,.18),rgba(251,227,234,.18))}
-.hop.gm .gm-nho{font-size:13.5px;color:var(--chu-2);margin-top:4px}.gm-mam{font-size:1.1em}
-.kh-gm{border:1px solid #A8CB98;border-radius:14px;padding:12px 16px;margin:0 0 14px;background:rgba(168,203,152,.14);font-size:15.5px}.kh-gm ul{margin:6px 0 0;padding-left:20px}
+/* dinhtamduong.com sau khi tách */
+.dtd-hero{align-items:start}
+.dtd-pv{background:#F7FAF4;border-left:4px solid #6E9B62;border-radius:0 14px 14px 0;padding:18px 20px;font-size:15.5px}
+.dtd-pv b{display:block;margin:0 0 4px;color:var(--reu,#2F5E3F)}.dtd-pv p{margin:0 0 14px;color:var(--chu-2,#3b463e)}.dtd-pv p:last-child{margin:0}
+.o-nho.dtd-o{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:18px}
+.dtd-ban{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid rgba(0,0,0,.08)}
+.dtd-ban b{display:block;font-size:19px;margin-bottom:4px}.dtd-ban span{color:var(--chu-3,#5b675e)}

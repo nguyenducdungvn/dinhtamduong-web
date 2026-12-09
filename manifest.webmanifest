@@ -1,7 +1,7 @@
 {
  "name": "Định Tâm Đường",
  "short_name": "Định Tâm Đường",
- "description": "Một khu vườn nhỏ cho tâm: thở chậm lại, học Phật pháp từ gốc, tập nhìn rõ điều mình đang nghe, đang tin.",
+ "description": "Quan sát độc lập hai kênh YouTube bằng cùng một thước đo: chỉ mục clip, hai kênh đã nói gì, bình luận người xem, số liệu.",
  "lang": "vi",
  "id": "/",
  "start_url": "/",
@@ -10,14 +10,39 @@
  "background_color": "#F3F5F0",
  "theme_color": "#2F5E3F",
  "icons": [
-  {"src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
-  {"src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png"},
-  {"src": "/img/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  {
+   "src": "/img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/img/icon-512-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
  ],
  "shortcuts": [
-  {"name": "Học Phật pháp", "url": "/hoc-phap/"},
-  {"name": "Lộ trình của riêng bạn", "url": "/hoc-phap/ke-hoach.html"},
-  {"name": "Truyện Giang Hồ Loạn Kê", "url": "/van-chuong/"},
-  {"name": "Đường Về An Vui", "url": "/an-vui/"}
+  {
+   "name": "Hai kênh đã nói gì",
+   "url": "/hai-kenh-noi-gi.html"
+  },
+  {
+   "name": "Chỉ mục clip",
+   "url": "/chi-muc.html"
+  },
+  {
+   "name": "Người xem nói gì",
+   "url": "/nguoi-xem.html"
+  },
+  {
+   "name": "Truyện Giang Hồ Loạn Kê",
+   "url": "/van-chuong/"
+  }
  ]
 }
