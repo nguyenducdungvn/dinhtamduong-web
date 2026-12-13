@@ -166,7 +166,7 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
   </section>
 
   <section id="theo-doan" aria-labelledby="h-theo-doan">
-    <h2 id="h-theo-doan">Chỉ mục theo đoạn <span class="tag">thử nghiệm 5 clip</span></h2>
+    <h2 id="h-theo-doan">Chỉ mục theo đoạn <span class="tag">đang làm dần, cả hai kênh</span></h2>
     <p class="lead">Mỗi clip được chia thành các đoạn theo chủ đề. Bấm mốc thời gian để mở clip trên YouTube <b>đúng đoạn đó</b>. Lọc theo nhóm để tìm nhanh phần Phật pháp hoặc hỏi đáp.</p>
     <div class="chips" id="chipsSeg" role="group" aria-label="Nhóm đoạn"></div>
     <div id="segClips"></div>
@@ -350,7 +350,7 @@ fetch('data/doan.json').then(r => r.json()).then(G => {
     G.clip.forEach(c => {
       const ds = c.doan.filter(d => !pick || d.nhom===pick); if (!ds.length) return;
       const det = el('details',{class:'clipcard'}); if (pick) det.open = true;
-      const sum = el('summary'); sum.append(c.tieu_de_kenh+' ', el('small',{}, `· ${dmy(c.ngay)} · ${dur(c.thoi_luong)} · ${ds.length} đoạn · tiêu đề của kênh`)); det.append(sum);
+      const sum = el('summary'); sum.append(c.tieu_de_kenh+' ', el('small',{}, `· ${c.kenh ? 'kênh '+c.kenh+' · ' : ''}${dmy(c.ngay)} · ${dur(c.thoi_luong)} · ${ds.length} đoạn · tiêu đề của kênh`)); det.append(sum);
       const ul = el('ul',{class:'seglist'});
       ds.forEach(d => { const li = el('li'); const a = el('a',{class:'t',href:`https://youtu.be/${c.id}?t=${d.bd}`,target:'_blank',rel:'noopener'}, hms(d.bd));
         const tx = el('div'); tx.append(el('span',{class:'tag'}, SEGN[d.nhom]||d.nhom), ' ', d.tom_tat);
@@ -361,7 +361,7 @@ fetch('data/doan.json').then(r => r.json()).then(G => {
     });
   }
   draw();
-  document.getElementById('segSrc').textContent = `${G.clip.length} clip mẫu, ${all.length} đoạn · dựng ${dmy(G.dung)}. ${G.ghi_chu}`;
+  document.getElementById('segSrc').textContent = `${G.clip.length} clip, ${all.length} đoạn · dựng ${dmy(G.dung)}. ${G.ghi_chu}`;
 }).catch(() => { document.getElementById('segSrc').textContent = 'Chưa tải được chỉ mục theo đoạn.'; });
 </script>
 <script src="js/dem.js"></script>
