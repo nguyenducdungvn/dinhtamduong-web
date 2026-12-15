@@ -96,7 +96,7 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
 <body>
 <header class="top"><div class="wrap">
   <div class="brand">dinhtamduong.com<small>Quan sát độc lập, do một người xem tự làm</small></div>
-  <nav aria-label="Mục lục"><a href="./">Trang chủ</a><a href="bai-hoc-thuc-te.html">Bài học rút ra</a><a href="#so-lieu">Số liệu</a><a href="#chi-muc">Chỉ mục</a><a href="#theo-doan">Theo đoạn</a><a href="#binh-chon">Bình chọn</a><a href="thong-ke.html">Kết quả</a><a href="nguoi-xem.html">Người xem</a><a href="phan-tich-mot-nam.html">Một năm</a><a href="xep-hang.html">Xếp hạng</a><a href="van-chuong/">Văn chương</a><a href="#mien-tru">Miễn trừ</a></nav>
+  <nav aria-label="Mục lục"><a href="./">Trang chủ</a><a href="tim-kiem.html">🔍 Tìm kiếm</a><a href="bai-hoc-thuc-te.html">Bài học rút ra</a><a href="#so-lieu">Số liệu</a><a href="#chi-muc">Chỉ mục</a><a href="#theo-doan">Theo đoạn</a><a href="nguoi-xem.html">Người xem</a><a href="phan-tich-mot-nam.html">Một năm</a><a href="xep-hang.html">Xếp hạng</a><a href="van-chuong/">Văn chương</a><a href="#mien-tru">Miễn trừ</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -172,23 +172,6 @@ footer{color:var(--text-secondary);font-size:14px;padding:10px 0 40px}
     <div id="segClips"></div>
     <p class="src" id="segSrc"></p>
     <p class="src">Tóm tắt do máy gắn nhãn từ phụ đề tự động, <b>chưa có người duyệt</b>, có thể sai. Tóm tắt chỉ tường thuật “chủ kênh nói về…”, không phải nhận định của trang này. Với đoạn bình luận về người hoặc vụ việc cụ thể, trang <b>không tóm tắt lại</b> các nhận định đó; mời bạn nghe trực tiếp trong clip và tự suy xét. Lời chép đầy đủ không được đăng lên trang.</p>
-  </section>
-
-
-  <section id="binh-chon" aria-labelledby="h-binh-chon">
-    <h2 id="h-binh-chon">Bình chọn: có nên đầu tư làm chỉ mục đầy đủ?</h2>
-    <p class="lead">Chỉ mục đầy đủ nghĩa là chép lời hơn 1.100 giờ phát, chia đoạn theo chủ đề, gắn mốc phút để bấm là nghe đúng đoạn, và một sổ ghi chú đối chiếu cho các thông tin cần kiểm chứng. Việc này tốn nhiều công và chi phí máy, nên người làm muốn biết ý mọi người trước.</p>
-    <form id="voteForm" class="vote">
-      <label><input type="radio" name="vote" value="1" data-ten="Rất đáng, nên làm đầy đủ" required> <span><b>Rất đáng, nên làm đầy đủ</b><br><small>Tôi sẽ dùng để tra cứu thường xuyên.</small></span></label>
-      <label><input type="radio" name="vote" value="2" data-ten="Chỉ nên làm phần Phật pháp, tu tập"> <span><b>Chỉ nên làm phần Phật pháp, tu tập</b><br><small>Bỏ qua phần bình luận vụ việc.</small></span></label>
-      <label><input type="radio" name="vote" value="3" data-ten="Chỉ mục theo tiêu đề là đủ"> <span><b>Chỉ mục theo tiêu đề là đủ</b><br><small>Không cần làm sâu hơn.</small></span></label>
-      <label><input type="radio" name="vote" value="4" data-ten="Không cần"> <span><b>Không cần</b></span></label>
-      <label for="voteNote" style="display:block;border:0;padding:0;cursor:default">Bạn muốn tra cứu chủ đề nào nhất? (không bắt buộc)
-        <textarea id="voteNote" name="note" maxlength="500" placeholder="Ví dụ: cách nhận biết lừa đảo nhân danh tâm linh…"></textarea></label>
-      <div><button class="btn" type="submit">Gửi bình chọn</button></div>
-      <p class="src" id="voteMsg" aria-live="polite"></p>
-    </form>
-    <div id="voteKq" class="vote-kq" aria-live="polite"></div>
   </section>
   <section id="mien-tru" class="disc" aria-labelledby="h-mien-tru">
     <h2 id="h-mien-tru">Tuyên bố miễn trừ</h2>
@@ -310,31 +293,6 @@ fetch('data/kenh.json').then(r => r.json()).then(D => {
   render();
 }).catch(() => { document.getElementById('tiles').textContent = 'Không tải được dữ liệu (data/kenh.json). Hãy mở trang qua máy chủ web, không mở trực tiếp tệp.'; });
 
-/* Bình chọn: lưu ở dịch vụ đếm (Cloudflare), mỗi trình duyệt một phiếu, gửi lại thì thay phiếu cũ. */
-const vm = document.getElementById('voteMsg'), prev = localStorage.getItem('dtd_vote');
-const tenChon = v => document.querySelector(`#voteForm input[value="${v}"]`)?.dataset.ten || v;
-const kq = ' <a href="thong-ke.html">Xem kết quả bình chọn</a>.';
-if (prev) vm.innerHTML = `Bạn đã chọn: “${tenChon(prev)}”. Có thể chọn lại nếu đổi ý.` + kq;
-
-const voteKq = document.getElementById('voteKq');
-const taiKq = () => fetch(((window.DTD||{}).API||'https://dtd-dem.nddzungx.workers.dev') + '/binh-chon').then(r => r.json()).then(j => {
-  const t = j.tong || 0, mine = localStorage.getItem('dtd_vote');
-  voteKq.innerHTML = `<div class="t">${t.toLocaleString('vi-VN')} người đã bình chọn</div>` + j.ket_qua.map(x => {
-    const pc = t ? x.so * 100 / t : 0;
-    return `<div class="r${String(x.ma) === mine ? ' minh' : ''}"><span>${x.ten}${String(x.ma) === mine ? ' (bạn chọn)' : ''}</span><span><b>${pc.toFixed(1).replace('.', ',')}%</b> · ${x.so.toLocaleString('vi-VN')} người</span><div class="bar"><i style="width:${pc.toFixed(1)}%"></i></div></div>`;
-  }).join('');
-}).catch(() => {});
-taiKq();
-document.getElementById('voteForm').addEventListener('submit', e => {
-  e.preventDefault(); const f = new FormData(e.target), v = f.get('vote'), note = (f.get('note')||'').toString().slice(0,500);
-  const btn = e.target.querySelector('button'); btn.disabled = true; vm.textContent = 'Đang gửi…';
-  const D = window.DTD || {};
-  fetch((D.API||'https://dtd-dem.nddzungx.workers.dev') + '/binh-chon', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({vid: D.vid || localStorage.getItem('dtd_vid'), chon: Number(v), y_kien: note})})
-    .then(r => r.json()).then(j => { if (!j.ok) throw 0; localStorage.setItem('dtd_vote', v); vm.innerHTML = 'Cảm ơn bạn, bình chọn đã được ghi nhận.' + kq; taiKq(); })
-    .catch(() => { vm.textContent = 'Chưa gửi được, bạn thử lại sau nhé.'; })
-    .finally(() => { btn.disabled = false; });
-});
-
 /* Chỉ mục theo đoạn (data/doan.json, dựng bằng 99_Cong-cu/dung_chi_muc.py) */
 const SEGN = {'phat-phap':'Phật pháp, tu tập','hoi-dap':'Hỏi đáp','canh-bao':'Cảnh báo','binh-luan':'Bình luận vụ việc','doi-song':'Đời sống, trò chuyện','am-nhac':'Âm nhạc','khac':'Khác'};
 const hms = s => { const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0'); };
@@ -366,5 +324,5 @@ fetch('data/doan.json').then(r => r.json()).then(G => {
 </script>
 <script src="js/dem.js"></script>
 <script src="js/clip-mat.js" defer></script><script src="js/cai-dat.js" defer></script><!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b0db6bc3543845b496b99398d4cbdcde"}'></script><!-- End Cloudflare Web Analytics -->
-</body>
+<script src="js/len-dau.js" defer></script></body>
 </html>
