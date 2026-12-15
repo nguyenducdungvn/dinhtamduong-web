@@ -224,3 +224,33 @@ table.ss td.n,table.ss th.n{text-align:right}
 .vote-kq .bar{grid-column:1/-1;height:10px;border-radius:5px;background:#E8E2D2;overflow:hidden}
 .vote-kq .bar i{display:block;height:100%;background:#2F5E3F}.vote-kq .r.minh .bar i{background:#D9A441}
 .vote label.ghi{font-family:inherit;font-style:normal;color:inherit;font-size:15px}
+
+/* 15/12: ô tìm kiếm trang chủ, trang Tìm kiếm */
+.an-chu{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tim-o{display:flex;gap:8px;margin:18px 0 6px;max-width:560px}
+.tim-o input{flex:1;min-width:0;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--vien);border-radius:10px;background:var(--trang);color:var(--chu)}
+.tim-o input:focus{outline:2px solid var(--reu);outline-offset:1px;border-color:var(--reu)}
+.tim-goi{font-size:14px;color:var(--chu-3);margin:0 0 16px}.tim-goi a{color:var(--reu)}
+nav.chinh a.nav-tim,nav.chinh a[href$="tim-kiem.html"]{font-weight:600;color:var(--reu)}
+.tk h1{font-size:clamp(26px,4vw,36px);margin:0 0 6px}
+.tk .tim-o{max-width:720px}
+.tk-loc{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:10px 0 6px;font-size:14px;color:var(--chu-3)}
+.tk-loc .nhom{display:inline-flex;flex-wrap:wrap;gap:6px}
+.tk-loc button{font:inherit;font-size:14px;border:1px solid var(--vien);background:var(--trang);color:var(--chu);border-radius:999px;padding:5px 12px;cursor:pointer}
+.tk-loc button[aria-pressed=true]{background:var(--reu);border-color:var(--reu);color:#fff}
+.tk-loc button i{font-style:normal;opacity:.75;margin-left:4px;font-variant-numeric:tabular-nums}
+#tk-tt{font-size:14px;color:var(--chu-3);margin:8px 0 4px}
+.tk-ds{list-style:none;padding:0;margin:6px 0 0}
+.tk-ds>li{border-top:1px solid var(--vien);padding:12px 0;display:grid;grid-template-columns:72px 1fr;gap:12px}
+.tk-ds>li.k{grid-template-columns:1fr}
+.tk-ds .tk-moc{font-weight:700;font-variant-numeric:tabular-nums;text-decoration:none;color:var(--reu);white-space:nowrap}
+.tk-ds .nho{display:block;font-size:13px;color:var(--chu-3);margin-top:3px}
+.tk-ds .ch{display:block;font-style:italic;color:var(--chu-2);font-size:14px;margin-top:2px}
+.tk-ds .the{display:inline-block;font-size:11.5px;border:1px solid var(--vien);border-radius:6px;padding:0 6px;color:var(--chu-3);margin-right:6px;white-space:nowrap}
+.tk-ds a.tt{font-weight:600;color:var(--chu);text-decoration:none}.tk-ds a.tt:hover{color:var(--reu);text-decoration:underline}
+.tk-ds mark{background:#F3E3B5;color:inherit;border-radius:3px;padding:0 1px}
+.tk-ds button.mo-doan{font:inherit;font-size:13px;border:0;background:none;color:var(--reu);cursor:pointer;padding:0;margin-top:4px;text-decoration:underline}
+.tk-ds ul.doan{list-style:none;padding:0;margin:8px 0 0}.tk-ds ul.doan li{display:grid;grid-template-columns:64px 1fr;gap:10px;font-size:14px;padding:5px 0;border-top:1px dashed var(--vien)}
+.tk-them{margin:12px 0 0}
+.tk-mien{font-size:13.5px;color:var(--chu-3);border-left:3px solid var(--vien);padding:4px 0 4px 12px;margin:26px 0 0}
+@media (prefers-color-scheme:dark){.tk-ds mark{background:#5a4a1e}}
