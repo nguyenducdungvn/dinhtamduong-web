@@ -3,7 +3,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Định Tâm Đường"><meta property="og:title" content="Tìm kiếm · Định Tâm Đường"><meta property="og:description" content="Tìm clip, đoạn nói có mốc phút và các bài trên dinhtamduong.com."><meta property="og:url" content="https://dinhtamduong.com/tim-kiem.html">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="css/vuon.css"></head><body>
 <header class="dau"><div class="wrap"><a class="ten" href="./"><img src="img/logo-dtd.svg" alt=""><span><b>Định Tâm Đường</b><small>Tĩnh tâm quan sát sự việc như nó đang là</small></span></a>
-<nav class="chinh" aria-label="Lối đi"><a href="hai-kenh-noi-gi.html">Hai kênh nói gì</a><a href="chi-muc.html">Chỉ mục clip</a><a href="nguoi-xem.html">Người xem nói gì</a><a href="phan-tich-mot-nam.html">Một năm bình luận</a><a href="xep-hang.html">Xếp hạng</a><a href="van-chuong/">Truyện</a><a href="tam-ly-dam-dong.html">Tâm lý đám đông</a><a href="doi-chieu.html">Đối chiếu</a><a href="dong-chay-tu-duy.html">Dòng chảy tư duy</a><a href="bai-hoc-thuc-te.html">Bài học rút ra</a><a href="tim-kiem.html" aria-current=page>🔍 Tìm kiếm</a></nav></div></header>
+<nav class="chinh" aria-label="Lối đi"><a href="hai-kenh-noi-gi.html">Hai kênh nói gì</a><a href="chi-muc.html">Chỉ mục clip</a><a href="chu-de.html">Theo chủ đề</a><a href="nguoi-xem.html">Người xem nói gì</a><a href="phan-tich-mot-nam.html">Một năm bình luận</a><a href="xep-hang.html">Xếp hạng</a><a href="van-chuong/">Truyện</a><a href="tam-ly-dam-dong.html">Tâm lý đám đông</a><a href="doi-chieu.html">Đối chiếu</a><a href="dong-chay-tu-duy.html">Dòng chảy tư duy</a><a href="bai-hoc-thuc-te.html">Bài học rút ra</a><a href="tim-kiem.html" aria-current=page>🔍 Tìm kiếm</a></nav></div></header>
 <main class="wrap khoang tk">
 <p class="mo">Tìm kiếm</p>
 <h1>Tìm trên Định Tâm Đường</h1>
@@ -14,7 +14,7 @@
 <div class="tk-loc"><span>Kênh:</span><span class="nhom" id="tk-kenh"></span></div>
 <p id="tk-tt" aria-live="polite">Đang tải chỉ mục…</p>
 <div id="tk-kq"></div>
-<p class="tk-mien">Tiêu đề clip là tiêu đề của kênh, giữ nguyên văn. Tóm tắt đoạn do máy viết từ lời chép tự động, chưa có người duyệt, chỉ để bạn tìm đúng chỗ; mời bấm mốc phút để tự nghe và tự suy xét. Những đoạn chủ kênh bình luận về người hay vụ việc, trang không tóm tắt lại nên không có trong kết quả đoạn. Trang này không phải của ông Trương Dũng, ông Đoàn Văn Báu hay kênh của hai ông.</p>
+<p class="tk-mien">Tiêu đề clip là tiêu đề của kênh, giữ nguyên văn. Tóm tắt đoạn do máy viết từ lời chép tự động, chưa có người duyệt, chỉ để bạn tìm đúng chỗ; mời bấm mốc phút để tự nghe và tự suy xét. Những đoạn chủ kênh bình luận về người hay vụ việc, trang không tóm tắt lại, chỉ tìm được theo chủ đề. Trang này không phải của ông Trương Dũng, ông Đoàn Văn Báu hay kênh của hai ông.</p>
 </main>
 <script src="js/clip-ngay.js"></script>
 <script>
@@ -27,7 +27,8 @@ const hms=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (
 const dmy=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'';
 const TEN={TD:'Trương Dũng',DVB:'Đoàn Văn Báu'};
 const NHOM={'phat-phap':'Phật pháp, tu tập','hoi-dap':'Hỏi đáp','canh-bao':'Cảnh báo','binh-luan':'Bình luận vụ việc','doi-song':'Đời sống, trò chuyện','am-nhac':'Âm nhạc','khac':'Khác'};
-const CHUNG='Chủ kênh bình luận về một vụ việc hoặc nhân vật';
+const CHUNG=/^Chủ kênh (bình luận về một vụ việc hoặc nhân vật|nói về một chủ đề cảnh báo|nói về nội dung có nhắc tới người)/;
+const THE={};
 const LOAI=[['tat-ca','Tất cả'],['doan','Đoạn trong clip'],['clip','Tiêu đề clip'],['trang','Bài và mục']];
 const KENH=[['','Cả hai'],['TD','Trương Dũng'],['DVB','Đoàn Văn Báu']];
 const CLIP=[],DOAN=[],TRANG=[],THEO_CLIP={};
@@ -37,10 +38,10 @@ CLIP.sort((x,y)=>y.d.localeCompare(x.d));
 const P=new URLSearchParams(location.search);
 let q=P.get('q')||'',loai=P.get('loai')||'tat-ca',kenh=P.get('kenh')||'',san=false,soHien={doan:20,clip:20,trang:12};
 $('tk-q').value=q;
-Promise.all([fetch('data/doan.json').then(r=>r.json()).catch(()=>null),fetch('data/trang.json').then(r=>r.json()).catch(()=>[])]).then(([G,T])=>{
+fetch('data/the.json').then(r=>r.json()).catch(()=>[]).then(N=>{N.forEach(g=>g[2].forEach(t=>THE[t[0]]=t[1]));return Promise.all([fetch('data/doan.json').then(r=>r.json()).catch(()=>null),fetch('data/trang.json').then(r=>r.json()).catch(()=>[])]);}).then(([G,T])=>{
   if(G)G.clip.forEach(c=>{const k=c.kenh==='Trương Dũng'?'TD':'DVB';THEO_CLIP[c.id]=c;
-    c.doan.forEach(d=>{if((d.tom_tat||'').startsWith(CHUNG))return;const x=(d.tom_tat||'')+' '+(d.cau_hoi||'')+' '+(d.tu_khoa||[]).join(' · ')+' '+(c.tieu_de_kenh||'');
-      DOAN.push({id:c.id,k,ct:c.tieu_de_kenh||'',d:c.ngay||'',bd:d.bd,nh:d.nhom,tt:d.tom_tat||'',ch:d.cau_hoi||'',kw:(d.tu_khoa||[]).join(', '),a:bo(x),b:thuong(x)});});});
+    c.doan.forEach(d=>{const tn=[...(d.the||[]).map(t=>THE[t]).filter(Boolean),...(d.noi||[])];if(CHUNG.test(d.tom_tat||'')){if(!tn.length)return;const x=tn.join(' · ');DOAN.push({id:c.id,k,ct:c.tieu_de_kenh||'',d:c.ngay||'',bd:d.bd,nh:d.nhom,tt:'Đoạn bình luận về người hoặc vụ việc, trang không tóm tắt lại. Mời tự nghe.',ch:'',kw:'',tn:x,a:bo(x),b:thuong(x)});return;}const x=tn.join(' · ')+' '+(d.tom_tat||'')+' '+(d.cau_hoi||'')+' '+(d.tu_khoa||[]).join(' · ')+' '+(c.tieu_de_kenh||'');
+      DOAN.push({id:c.id,k,ct:c.tieu_de_kenh||'',d:c.ngay||'',bd:d.bd,nh:d.nhom,tt:d.tom_tat||'',ch:d.cau_hoi||'',tn:tn.join(' · '),kw:(d.tu_khoa||[]).join(', '),a:bo(x),b:thuong(x)});});});
   DOAN.sort((x,y)=>y.d.localeCompare(x.d)||x.bd-y.bd);
   (T||[]).forEach(p=>{const x=p.t+' '+(p.m||'');TRANG.push({u:p.u,t:p.t,m:p.m||'',a:bo(x),b:thuong(x)});
     (p.h||[]).forEach(([h,id])=>TRANG.push({u:p.u+(id?'#'+id:''),t:h,m:'Trong bài: '+p.t,a:bo(h),b:thuong(h)}));});
@@ -73,7 +74,7 @@ function ve(){
     let s=`<h2 style="font-size:20px;margin:22px 0 4px">${ten} <small style="font-weight:400;color:var(--chu-3)">(${arr.length.toLocaleString('vi-VN')})</small></h2><ul class="tk-ds">`+arr.slice(0,m).map(f).join('')+'</ul>';
     if(arr.length>m)s+=`<p class="tk-them"><button type="button" class="nut vien" data-them="${k}">Xem thêm</button></p>`;return s;};
   h+=nhom('trang','Bài và mục trên trang',T,o=>`<li class="k"><div><a class="tt" href="${esc(o.u)}">${to(o.t,ts,co)}</a><span class="nho">${esc(o.m)}</span></div></li>`);
-  h+=nhom('doan','Đoạn trong clip',D,o=>`<li><a class="tk-moc" href="https://youtu.be/${o.id}?t=${o.bd}" target="_blank" rel="noopener" title="Mở clip tại phút này">${hms(o.bd)}</a><div><span class="the">${esc(NHOM[o.nh]||o.nh||'')}</span>${to(o.tt,ts,co)}${o.ch?`<span class="ch">Câu hỏi: ${to(o.ch,ts,co)}</span>`:''}<span class="nho">${o.kw?'Từ khoá: '+to(o.kw,ts,co)+' · ':''}${to(o.ct,ts,co)} (tiêu đề của kênh) · kênh ${TEN[o.k]} · ${dmy(o.d)}</span></div></li>`);
+  h+=nhom('doan','Đoạn trong clip',D,o=>`<li><a class="tk-moc" href="https://youtu.be/${o.id}?t=${o.bd}" target="_blank" rel="noopener" title="Mở clip tại phút này">${hms(o.bd)}</a><div><span class="the">${esc(NHOM[o.nh]||o.nh||'')}</span>${to(o.tt,ts,co)}${o.ch?`<span class="ch">Câu hỏi: ${to(o.ch,ts,co)}</span>`:''}<span class="nho">${o.tn?'Chủ đề: '+to(o.tn,ts,co)+' · ':''}${o.kw?'Từ khoá: '+to(o.kw,ts,co)+' · ':''}${to(o.ct,ts,co)} (tiêu đề của kênh) · kênh ${TEN[o.k]} · ${dmy(o.d)}</span></div></li>`);
   h+=nhom('clip','Tiêu đề clip',C,o=>{const c=THEO_CLIP[o.id];return `<li class="k"><div><a class="tt" href="https://youtu.be/${o.id}" target="_blank" rel="noopener">${to(o.t,ts,co)}</a><span class="nho">Tiêu đề của kênh · kênh ${TEN[o.k]||''} · ${dmy(o.d)}</span>${c?`<button type="button" class="mo-doan" data-clip="${o.id}" aria-expanded="false">Xem ${c.doan.length} đoạn có mốc phút</button>`:''}</div></li>`;});
   $('tk-kq').innerHTML=h;
 }
